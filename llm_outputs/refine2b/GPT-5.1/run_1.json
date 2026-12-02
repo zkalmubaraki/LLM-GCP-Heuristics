@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702741-JyJItCjaTU7j6gNMpkCz",
+ "object": "chat.completion",
+ "created": 1795702741,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition:  \n  On the graphs where the original heuristic lost, DSATUR’s pure focus on saturation seemed to help a bit more, especially in relatively uniform-degree, highly clustered WS and moderately dense ER graphs. Variant A therefore:\n  - Increases the weight on saturation to adhere more closely to DSATUR’s main strength.\n  - Slightly increases the emphasis on degree to better target dense or near-clique regions (important in ER/WS cases).\n  - Reduces the influence of local clustering (which can be misleading in already highly clustered WS graphs).\n  - Keeps a small role for two-hop neighbors as a light lookahead, but weaker than before.\n\n- Formula:  \n  score(v) = 7.5 * saturation(v)  \n       + 0.40 * degree(v)  \n       + 0.40 * number_of_uncolored_neighbors(v)  \n       + 0.10 * local_clustering_coefficient(v)  \n       + 0.0015 * two_hop_neighbors(v)\n\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger degree(v)  \n  3) Larger number_of_uncolored_neighbors(v)  \n  4) Larger local_clustering_coefficient(v)  \n  5) Larger two_hop_neighbors(v)  \n  6) Finally, break any remaining ties by vertex ID (or input order).\n\n\nVariant B:\n- Intuition:  \n  The BA “failure” suggests that in very heterogeneous-degree graphs, we should pay more attention to hubs and their immediate neighborhoods, while in highly clustered WS graphs we should be careful not to overemphasize global lookahead. Variant B therefore:\n  - Still increases saturation weight, but slightly less than Variant A to preserve the original heuristic’s behavior where it was clearly winning.\n  - Strongly emphasizes the number of uncolored neighbors to prioritize vertices whose choices still heavily constrain the future.\n  - Uses a moderate degree term to prefer structurally central vertices (helpful in BA).\n  - Keeps clustering and two-hop neighbors, but with small, stabilizing weights.\n\n- Formula:  \n  score(v) = 6.5 * saturation(v)  \n       + 0.30 * degree(v)  \n       + 0.80 * number_of_uncolored_neighbors(v)  \n       + 0.20 * local_clustering_coefficient(v)  \n       + 0.0010 * two_hop_neighbors(v)\n\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger number_of_uncolored_neighbors(v)  \n  3) Larger degree(v)  \n  4) Larger local_clustering_coefficient(v)  \n  5) Larger two_hop_neighbors(v)  \n  6) Finally, break any remaining ties by vertex ID (or input order).",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 779,
+  "completion_tokens": 636,
+  "total_tokens": 1415,
+  "cost": 0.00733375,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00733375,
+   "upstream_inference_prompt_cost": 0.00097375,
+   "upstream_inference_completions_cost": 0.00636
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/GPT-5.1.txt",
+  "utc": "2026-11-26T14:19:10Z"
+ }
+}

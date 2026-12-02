@@ -1,0 +1,37 @@
+Variant A:
+- Intuition:  
+  The four “fail” cases are all relatively dense and/or highly clustered, and DSATUR’s advantage there comes from being more “purely saturation-driven” once the graph is fairly dense and degree variation is moderate. Variant A shifts more weight to saturation, slightly reduces the influence of pure degree, and modestly increases the preference for highly clustered vertices so that tightly knit regions are colored earlier with a more DSATUR-like priority, while preserving the original strengths on sparse and scale-free graphs.
+
+- Formula:  
+  score(v) = 8.0 * saturation(v)  
+      + 1.5 * local_clustering_coefficient(v)  
+      + 0.15 * degree(v)  
+      + 0.0015 * two_hop_neighbors(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger degree(v)  
+  3) Larger number_of_uncolored_neighbors(v)  
+  4) Larger local_clustering_coefficient(v)  
+  5) Larger two_hop_neighbors(v)  
+  6) If still tied, break by vertex id (e.g., smallest id first)
+
+
+Variant B:
+- Intuition:  
+  The BA large and ER medium failures suggest that when there are strong hubs or dense regions, the algorithm should more aggressively prioritize vertices that are both highly saturated and still “influential” on the yet-uncolored portion of the graph. Variant B combines higher saturation weight with an explicit term for number_of_uncolored_neighbors, and further upweights two-hop reach to better front‑load vertices that control large local neighborhoods, while slightly de-emphasizing raw degree and clustering compared to A.
+
+- Formula:  
+  score(v) = 7.0 * saturation(v)  
+      + 0.40 * number_of_uncolored_neighbors(v)  
+      + 0.80 * local_clustering_coefficient(v)  
+      + 0.10 * degree(v)  
+      + 0.003 * two_hop_neighbors(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger number_of_uncolored_neighbors(v)  
+  3) Larger degree(v)  
+  4) Larger two_hop_neighbors(v)  
+  5) Larger local_clustering_coefficient(v)  
+  6) If still tied, break by vertex id (e.g., smallest id first)

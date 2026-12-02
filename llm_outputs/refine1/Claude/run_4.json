@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795701824-GwCRCa3nP0kmuAYauAUV",
+ "object": "chat.completion",
+ "created": 1795701824,
+ "model": "anthropic/claude-sonnet-4.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "Looking at the failure patterns, I notice:\n\n1. **BA large graphs**: All 4 failures are on large BA graphs with high degree variation (CV 1.16-1.28) and very low clustering (0.011-0.012). The current heuristic penalizes clustering, but when clustering is already near-zero, this penalty is ineffective.\n\n2. **ER medium/large graphs**: 5 failures on denser ER graphs (degrees 34-66) with moderate degree variation (CV 0.12-0.16) and low clustering (0.020-0.050). These graphs need stronger saturation priority.\n\n3. **Pattern**: The current formula works well on small graphs and WS graphs (high clustering), but struggles with:\n   - Large BA graphs where hub structure dominates\n   - Medium-to-large ER graphs where density creates complex saturation patterns\n\nThe key insight: DSATUR's pure saturation-first approach excels when graphs are dense or have complex degree distributions. We need to boost saturation's influence relative to other features, especially at scale.\n\n---\n\n**Variant A:**\n- **Intuition**: Increase saturation dominance significantly to handle dense ER graphs and large BA graphs better. Reduce clustering penalty since it's ineffective on low-clustering graphs anyway. Add two_hop_neighbors to help distinguish vertices in dense regions where local structure matters. This makes the heuristic more DSATUR-like while retaining degree-based refinement.\n- **Formula**: score(v) = 25 * saturation(v) - 8 * local_clustering_coefficient(v) + 2 * degree(v) + 1 * two_hop_neighbors(v)\n- **Tie-breaking**: highest degree, then lowest clustering coefficient\n\n---\n\n**Variant B:**\n- **Intuition**: Make saturation even more dominant (closer to pure DSATUR) but use number_of_uncolored_neighbors as a secondary signal that naturally decreases as coloring progresses. This helps prioritize constrained vertices in dense graphs. Keep minimal clustering penalty and degree boost. The uncolored neighbors feature helps handle the dynamic nature of medium/large graph coloring where the remaining subgraph structure evolves significantly.\n- **Formula**: score(v) = 30 * saturation(v) + 5 * number_of_uncolored_neighbors(v) - 5 * local_clustering_coefficient(v) + 2 * degree(v)\n- **Tie-breaking**: highest number_of_uncolored_neighbors, then highest degree",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1267,
+  "completion_tokens": 585,
+  "total_tokens": 1852,
+  "cost": 0.012576,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.012576,
+   "upstream_inference_prompt_cost": 0.003801,
+   "upstream_inference_completions_cost": 0.008775
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "anthropic/claude-sonnet-4.5",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/Claude.txt",
+  "utc": "2026-11-26T14:03:58Z"
+ }
+}

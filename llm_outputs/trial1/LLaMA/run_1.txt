@@ -1,0 +1,30 @@
+
+
+Here are five different vertex-ordering heuristics, each with a unique intuition, score formula, and tie-breaking rule:
+
+Heuristic #1:
+- Intuition: This heuristic prioritizes vertices with a high degree and a high number of uncolored neighbors, as these vertices are likely to be in densely connected regions of the graph.
+- Formula: score(v) = 0.6 * degree(v) + 0.4 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Break ties by preferring vertices with higher saturation(v), then by vertex ID.
+
+Heuristic #2:
+- Intuition: This heuristic focuses on vertices with a high local clustering coefficient, which are likely to be part of densely connected communities, and also considers the number of two-hop neighbors to capture long-range connectivity.
+- Formula: score(v) = 0.7 * local_clustering_coefficient(v) + 0.3 * two_hop_neighbors(v)
+- Tie-breaking: Break ties by preferring vertices with higher degree(v), then by saturation(v).
+
+Heuristic #3:
+- Intuition: This heuristic targets vertices with a high saturation level, as these vertices have the most restrictive color constraints, and also considers the number of uncolored neighbors to focus on densely connected regions.
+- Formula: score(v) = 0.8 * saturation(v) + 0.2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Break ties by preferring vertices with higher local_clustering_coefficient(v), then by vertex ID.
+
+Heuristic #4:
+- Intuition: This heuristic prioritizes vertices with a high degree and a high number of two-hop neighbors, which can help to quickly propagate color constraints across the graph.
+- Formula: score(v) = 0.5 * degree(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: Break ties by preferring vertices with higher saturation(v), then by local_clustering_coefficient(v).
+
+Heuristic #5:
+- Intuition: This heuristic balances the importance of vertex degree, saturation, and local clustering coefficient, aiming to capture a mix of short-range and long-range connectivity.
+- Formula: score(v) = 0.4 * degree(v) + 0.3 * saturation(v) + 0.3 * local_clustering_coefficient(v)
+- Tie-breaking: Break ties by preferring vertices with higher number_of_uncolored_neighbors(v), then by vertex ID.
+
+Each heuristic uses a unique combination of features and assigns different weights to them, ensuring that they are meaningfully different.

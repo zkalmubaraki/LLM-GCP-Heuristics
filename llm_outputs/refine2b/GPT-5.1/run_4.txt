@@ -1,0 +1,34 @@
+Variant A:
+- Intuition: Put substantially more weight on saturation (to reduce extra colors on dense ER/WS cases), give a bit more importance to raw degree (to better handle high-degree hubs in BA), and downweight two-hop neighbors which likely over-emphasized extended structure where DSATUR already performs well. Keep clustering, but reduce its relative influence so it doesn’t cause us to defer critical high-saturation / high-degree vertices in well-clustered WS graphs.
+
+- Formula:  
+  score(v) = 8.0 * saturation(v)  
+      + 0.75 * degree(v)  
+      + 0.5 * number_of_uncolored_neighbors(v)  
+      + 0.5 * local_clustering_coefficient(v)  
+      + 0.001 * two_hop_neighbors(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger degree(v)  
+  3) Larger number_of_uncolored_neighbors(v)  
+  4) Larger local_clustering_coefficient(v)  
+  5) Larger two_hop_neighbors(v)  
+  6) Finally, break any remaining ties by vertex id (e.g., smaller id first).
+
+
+Variant B:
+- Intuition: Make the selection rule even closer in spirit to DSATUR while preserving the beneficial structural bias: saturation dominates strongly; then we focus on vertices that “block” the future search most (many uncolored neighbors and large degree). Use clustering only as a weak secondary preference and drop the two-hop term entirely, since it appears less crucial on graphs where DSATUR is already near-optimal and our heuristic slipped by 1 color.
+
+- Formula:  
+  score(v) = 10.0 * saturation(v)  
+      + 1.0 * number_of_uncolored_neighbors(v)  
+      + 0.5 * degree(v)  
+      + 0.25 * local_clustering_coefficient(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger number_of_uncolored_neighbors(v)  
+  3) Larger degree(v)  
+  4) Larger local_clustering_coefficient(v)  
+  5) Finally, break any remaining ties by vertex id (e.g., smaller id first).

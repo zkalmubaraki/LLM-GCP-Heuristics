@@ -1,0 +1,17 @@
+Based on the analysis, the heuristic struggles primarily with ER graphs (especially large/medium ones) and occasionally with WS small graphs. The common patterns in failure cases are high average degree and relatively low clustering. Here are two refined variants:
+
+Variant A:
+- Intuition: Address ER failures by reducing over-reliance on degree in high-density graphs while amplifying the importance of saturation. Also, incorporate local clustering to better handle clustered regions where DSATUR excels.
+- Formula: score(v) = 0.5 * degree(v) + 3 * saturation(v) - 0.5 * number_of_uncolored_neighbors(v) + 2 * local_clustering_coefficient(v)
+- Tie-breaking: Prefer vertices with higher two_hop_neighbors (more constrained neighborhoods).
+
+Variant B:
+- Intuition: Counteract ER weaknesses by dynamically balancing degree and saturation influence based on graph density (via uncolored neighbors), while using two-hop neighborhood size to anticipate future constraints.
+- Formula: score(v) = degree(v) + 2.5 * saturation(v) - number_of_uncolored_neighbors(v) + 0.8 * two_hop_neighbors(v)
+- Tie-breaking: Prefer vertices with higher local clustering coefficient.
+
+Key adjustments:
+1. Reduced degree weight in Variant A for dense ER graphs
+2. Added clustering term to better compete with DSATUR in clustered regions
+3. Introduced two-hop neighborhood awareness in Variant B for better constraint propagation
+4. Maintained strong saturation focus (now weighted higher than original) to preserve BA/WS performance

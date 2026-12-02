@@ -1,0 +1,26 @@
+
+
+Heuristic #1:
+- Intuition: Prioritize vertices with high degree and high local clustering coefficient, as they are likely to be part of dense subgraphs.
+- Formula: score(v) = 2 * degree(v) + 0.5 * local_clustering_coefficient(v)
+- Tie-breaking: If scores are equal, choose the vertex with the highest saturation(v), then the highest degree(v), then the highest number_of_uncolored_neighbors(v).
+
+Heuristic #2:
+- Intuition: Focus on vertices with many two-hop neighbors, as they are likely to be central in the graph, and also consider the number of uncolored neighbors.
+- Formula: score(v) = 1.5 * two_hop_neighbors(v) + 0.75 * number_of_uncolored_neighbors(v)
+- Tie-breaking: If scores are equal, choose the vertex with the highest local_clustering_coefficient(v), then the highest degree(v), then the vertex with the smallest ID.
+
+Heuristic #3:
+- Intuition: Balance the degree and saturation of a vertex, as a high degree vertex with low saturation may be easier to color.
+- Formula: score(v) = degree(v) - 0.25 * saturation(v)
+- Tie-breaking: If scores are equal, choose the vertex with the highest number_of_uncolored_neighbors(v), then the vertex with the highest two_hop_neighbors(v), then the vertex with the smallest ID.
+
+Heuristic #4:
+- Intuition: Prioritize vertices with high local clustering coefficient and many uncolored neighbors, as they are likely to be part of dense subgraphs that need attention.
+- Formula: score(v) = 1.25 * local_clustering_coefficient(v) + 0.75 * number_of_uncolored_neighbors(v)
+- Tie-breaking: If scores are equal, choose the vertex with the highest degree(v), then the vertex with the highest saturation(v), then the vertex with the smallest ID.
+
+Heuristic #5:
+- Intuition: Focus on vertices with many two-hop neighbors and high degree, but also consider the saturation to avoid over-constraining the graph.
+- Formula: score(v) = 1.2 * two_hop_neighbors(v) + 0.8 * degree(v) - 0.2 * saturation(v)
+- Tie-breaking: If scores are equal, choose the vertex with the highest local_clustering_coefficient(v), then the vertex with the highest number_of_uncolored_neighbors(v), then the vertex with the smallest ID.

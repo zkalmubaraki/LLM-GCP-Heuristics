@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795701762-goa2FV6gBMZX5EjYZ39H",
+ "object": "chat.completion",
+ "created": 1795701762,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition:  \n  The failures are all fairly dense (medium) or very large BA/ER/WS graphs where DSATUR’s pure saturation focus does slightly better. In those regimes, local clustering is less informative, and we want to:\n  - Lean more heavily into saturation so we behave closer to DSATUR when many conflicts are present.\n  - Reduce the weight of local clustering (especially for low-clustering BA/ER graphs where it’s noisy).\n  - Add a modest preference for vertices that “reach” many others (via two-hop neighbors) so we resolve globally constrained regions earlier.\n  This aims to keep the good performance on ER/WS/BA generally, but be less prone to over-coloring in medium/large, relatively dense graphs.\n\n- Formula:  \n  Use all five features but re-balance toward saturation and global reach:\n\n  score(v) = 6.0 * saturation(v)  \n      + 0.1 * degree(v)  \n      + 0.2 * number_of_uncolored_neighbors(v)  \n      + 0.8 * local_clustering_coefficient(v)  \n      + 0.004 * two_hop_neighbors(v)\n\n- Tie-breaking:  \n  1) Higher saturation(v).  \n  2) Higher number_of_uncolored_neighbors(v).  \n  3) Higher degree(v).  \n  4) Higher two_hop_neighbors(v).  \n  5) Arbitrary (e.g., lowest vertex ID).\n\n\nVariant B:\n- Intuition:  \n  The large BA and medium ER/WS graphs where the original heuristic lost have:\n  - Either very low clustering (BA/ER) or very high clustering but almost-regular degree (WS).\n  In both cases, emphasizing local clustering can mis-prioritize vertices. This variant:\n  - Completely removes local_clustering_coefficient from the score to avoid that noise.\n  - Strongly couples saturation with local “pressure” (uncolored neighbors) so we quickly resolve high-impact vertices.\n  - Uses degree and two-hop neighbors as secondary structure cues, but with smaller weights than saturation and uncolored-neighbor pressure.\n  This makes the behavior closer to a refined DSATUR that better respects local and near-local scope, which should directly target the cases where DSATUR still wins.\n\n- Formula:  \n  score(v) = 5.0 * saturation(v)  \n      + 0.4 * number_of_uncolored_neighbors(v)  \n      + 0.15 * degree(v)  \n      + 0.003 * two_hop_neighbors(v)\n\n  (No local_clustering_coefficient term.)\n\n- Tie-breaking:  \n  1) Higher saturation(v).  \n  2) Higher number_of_uncolored_neighbors(v).  \n  3) Higher degree(v).  \n  4) Higher two_hop_neighbors(v).  \n  5) Arbitrary (e.g., lowest vertex ID).",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 936,
+  "completion_tokens": 649,
+  "total_tokens": 1585,
+  "cost": 0.00766,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00766,
+   "upstream_inference_prompt_cost": 0.00117,
+   "upstream_inference_completions_cost": 0.00649
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/GPT-5.1.txt",
+  "utc": "2026-11-26T14:02:51Z"
+ }
+}

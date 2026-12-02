@@ -1,0 +1,15 @@
+Looking at the performance data, the heuristic struggles mainly with:
+1. **Large BA graphs** (4 failures): High degree variation (CV 1.16-1.28), very low clustering (0.011-0.017), hub-dominated structure
+2. **Medium ER graphs** (5 failures): Moderate-high density, uniform degree distribution (low CV 0.14-0.16), low clustering (0.05)
+
+The current formula over-penalizes clustering, which hurts on medium ER graphs where clustering is uniformly low and uninformative. It also doesn't adapt well to the scale-free structure of large BA graphs where hubs need earlier coloring.
+
+**Variant A:**
+- Intuition: Reduce the clustering penalty to make it less dominant on dense ER graphs where clustering is uniformly low and uninformative. Increase the degree component to better prioritize high-degree vertices (hubs) in BA graphs. Keep saturation as the primary driver since it works well overall. The two-hop neighborhood size helps identify vertices in dense local regions that constrain future choices.
+- Formula: score(v) = 15 * saturation(v) - 8 * local_clustering_coefficient(v) + 5 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prioritize the vertex with higher degree, then higher saturation.
+
+**Variant B:**
+- Intuition: Address BA large graphs by strongly weighting degree to ensure hubs are colored early in scale-free networks. Use uncolored neighbors instead of total degree to be more dynamic during the coloring process. Drastically reduce clustering coefficient weight since it's causing problems on both ER (uniformly low, uninformative) and large BA graphs (very low throughout). The two-hop feature helps capture constraint propagation in dense graphs.
+- Formula: score(v) = 18 * saturation(v) - 4 * local_clustering_coefficient(v) + 7 * degree(v) + 2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: If scores are equal, prioritize the vertex with more uncolored neighbors, then higher degree.

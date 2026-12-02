@@ -1,0 +1,28 @@
+
+
+Here are five different vertex-ordering heuristics for the graph coloring problem:
+
+Heuristic #1:
+- Intuition: Prioritize vertices with high degree and high local clustering coefficient, as they are likely to be part of a dense community.
+- Formula: score(v) = 2 * degree(v) + 3 * local_clustering_coefficient(v)
+- Tie-breaking: Break ties by choosing the vertex with the highest saturation(v), then by the highest number_of_uncolored_neighbors(v), and finally by the highest vertex ID.
+
+Heuristic #2:
+- Intuition: Focus on vertices with many uncolored neighbors, as coloring them first can help reduce the number of colors needed.
+- Formula: score(v) = 3 * number_of_uncolored_neighbors(v) + degree(v)
+- Tie-breaking: Break ties by choosing the vertex with the highest local_clustering_coefficient(v), then by the highest saturation(v), and finally by the lowest vertex ID.
+
+Heuristic #3:
+- Intuition: Balance the importance of degree and saturation by using a weighted sum, and add a bonus for vertices with many two-hop neighbors.
+- Formula: score(v) = 1.5 * degree(v) + 2 * saturation(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: Break ties by choosing the vertex with the highest number_of_uncolored_neighbors(v), then by the highest local_clustering_coefficient(v), and finally by the highest vertex ID.
+
+Heuristic #4:
+- Intuition: Prioritize vertices that are part of a dense community (high local clustering coefficient) and have many uncolored neighbors.
+- Formula: score(v) = 2 * local_clustering_coefficient(v) + 2 * number_of_uncolored_neighbors(v) + degree(v)
+- Tie-breaking: Break ties by choosing the vertex with the highest saturation(v), then by the highest two_hop_neighbors(v), and finally by the lowest vertex ID.
+
+Heuristic #5:
+- Intuition: Use a weighted sum of degree, saturation, and two-hop neighbors, with a higher weight on saturation to encourage early coloring of vertices with many colored neighbors.
+- Formula: score(v) = degree(v) + 2.5 * saturation(v) + 1.5 * two_hop_neighbors(v)
+- Tie-breaking: Break ties by choosing the vertex with the highest number_of_uncolored_neighbors(v), then by the highest local_clustering_coefficient(v), and finally by the highest vertex ID.

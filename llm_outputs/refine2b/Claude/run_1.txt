@@ -1,0 +1,19 @@
+Looking at the failure patterns, I notice:
+
+1. **BA large graphs (0/4 wins)**: All 4 large BA graphs in the top-10 failures. These have high degree variation (CV 1.16-1.28) and very low clustering (0.011-0.017). The heuristic is using 6 colors vs DSATUR's 5.
+
+2. **WS medium/large graphs**: 3 WS graphs in top-10 failures. These have high clustering (0.511-0.525), uniform degree (CV 0.07), and need 1 extra color.
+
+3. **ER medium graphs**: 2 ER graphs failing, both dense (degree 42-48), needing 1 extra color.
+
+The current formula over-penalizes clustering (-5 coefficient) which may hurt on WS graphs, and doesn't leverage two_hop_neighbors which could help distinguish vertices in scale-free networks.
+
+**Variant A:**
+- Intuition: Reduce the clustering penalty to avoid hurting performance on high-clustering WS graphs. Increase the weight on uncolored neighbors to be more aggressive about constraining the search space early. Add two-hop information to better handle the hub structure in BA graphs—vertices near hubs create more distant constraints.
+- Formula: score(v) = 30 * saturation(v) + 8 * number_of_uncolored_neighbors(v) - 2 * local_clustering_coefficient(v) + 2 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prefer the vertex with higher degree, then higher saturation.
+
+**Variant B:**
+- Intuition: For BA graphs, the problem is distinguishing between high-degree hubs and their neighbors. Two-hop neighbors capture the "shadow" of hubs—vertices connected to hubs have many two-hop neighbors. Increase this weight significantly. Keep clustering penalty minimal since it helps ER/WS but hurts BA. Boost saturation dominance to ensure we always prioritize the most constrained vertices first, which is critical in scale-free networks.
+- Formula: score(v) = 35 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 1 * local_clustering_coefficient(v) + 1 * degree(v) + 3 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prefer the vertex with higher two_hop_neighbors, then higher degree.

@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702750-Qr2rWitUCk0uIpswT6sV",
+ "object": "chat.completion",
+ "created": 1795702750,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition:  \n  The four “fail” graphs are all moderately/highly clustered and relatively degree-homogeneous compared to the BA graphs where the original heuristic excelled. DSATUR’s advantage there comes from being more “color-driven” and less distracted by fine structural details when degrees are similar. Variant A shifts the balance toward saturation and uncolored-neighbor pressure, and slightly *reduces* the weight of clustering and long-range structure so that, in almost-regular, clustered graphs (like the WS and ER failures), it behaves closer to a strong DSATUR variant while still keeping some of the original structural bias that worked well on BA.\n\n- Formula:  \n  Use:\n  - saturation(v) with stronger emphasis  \n  - number_of_uncolored_neighbors(v) to approximate “future constraint”  \n  - degree(v) mainly as a tie-breaker proxy  \n  - local_clustering_coefficient(v) and two_hop_neighbors(v) with reduced impact\n\n  Concretely:\n  \\[\n  \\text{score}(v) = 8.0 \\cdot \\text{saturation}(v)\n                  + 1.5 \\cdot \\text{number\\_of\\_uncolored\\_neighbors}(v)\n                  + 0.20 \\cdot \\text{degree}(v)\n                  + 0.50 \\cdot \\text{local\\_clustering\\_coefficient}(v)\n                  + 0.001 \\cdot \\text{two\\_hop\\_neighbors}(v)\n  \\]\n\n- Tie-breaking:  \n  If scores are equal, break ties by:\n  1. Higher saturation(v)  \n  2. Then higher degree(v)  \n  3. Then higher number_of_uncolored_neighbors(v)  \n  4. Then smaller vertex id (or input index)\n\n\nVariant B:\n- Intuition:  \n  The WS failures suggest that overemphasizing clustering can make the heuristic focus too much on tightly knit, low-variance neighborhoods, which may delay coloring crucial vertices that determine the global chromatic number. At the same time, long-range structure (two-hop reach) and immediate degree pressure both matter more on ER/WS than on highly skewed BA graphs. Variant B explicitly downweights local clustering, upweights two-hop reach and degree, and keeps saturation dominant. The intent is to prioritize vertices that (a) are already color-constrained and (b) have a large two-step footprint in the still-uncolored region, mitigating the extra-color issue on ER/WS while maintaining performance on BA.\n\n- Formula:  \n  Use:\n  - saturation(v) as the primary driver  \n  - degree(v) and two_hop_neighbors(v) as strong structural signals  \n  - number_of_uncolored_neighbors(v) as a mid-level adjustment  \n  - local_clustering_coefficient(v) with only a light weight\n\n  Concretely:\n  \\[\n  \\text{score}(v) = 7.0 \\cdot \\text{saturation}(v)\n                  + 0.40 \\cdot \\text{degree}(v)\n                  + 0.0025 \\cdot \\text{two\\_hop\\_neighbors}(v)\n                  + 1.0 \\cdot \\text{number\\_of\\_uncolored\\_neighbors}(v)\n                  + 0.20 \\cdot \\text{local\\_clustering\\_coefficient}(v)\n  \\]\n\n- Tie-breaking:  \n  If scores are equal, break ties by:\n  1. Higher saturation(v)  \n  2. Then higher number_of_uncolored_neighbors(v)  \n  3. Then higher degree(v)  \n  4. Then smaller vertex id (or input index)",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 779,
+  "completion_tokens": 791,
+  "total_tokens": 1570,
+  "cost": 0.00888375,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00888375,
+   "upstream_inference_prompt_cost": 0.00097375,
+   "upstream_inference_completions_cost": 0.00791
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/GPT-5.1.txt",
+  "utc": "2026-11-26T14:19:21Z"
+ }
+}

@@ -1,0 +1,40 @@
+Here are five distinct vertex-ordering heuristics for graph coloring, adhering strictly to your constraints:
+
+---
+
+**Heuristic #1:**
+- Intuition: Prioritize vertices with high local clustering (dense neighborhoods) and many uncolored neighbors to reduce backtracking.
+- Formula: `score(v) = 2 * local_clustering_coefficient(v) + number_of_uncolored_neighbors(v)`
+- Tie-breaking: Prefer higher `saturation(v)`, then higher `degree(v)`, then lower vertex ID.
+
+---
+
+**Heuristic #2:**
+- Intuition: Focus on vertices with many two-hop neighbors (potentially constrained by distant conflicts) and high saturation.
+- Formula: `score(v) = two_hop_neighbors(v) + 3 * saturation(v)`
+- Tie-breaking: Prefer higher `degree(v)`, then higher `local_clustering_coefficient(v)`, then lower vertex ID.
+
+---
+
+**Heuristic #3:**
+- Intuition: Balance degree and saturation to address both immediate and future constraints.
+- Formula: `score(v) = degree(v) + 2 * saturation(v) - number_of_uncolored_neighbors(v)`
+- Tie-breaking: Prefer higher `local_clustering_coefficient(v)`, then lower `two_hop_neighbors(v)`, then lower vertex ID.
+
+---
+
+**Heuristic #4:**
+- Intuition: Penalize vertices with many uncolored neighbors (deferring uncertainty) while rewarding high saturation.
+- Formula: `score(v) = saturation(v) - 0.5 * number_of_uncolored_neighbors(v)`
+- Tie-breaking: Prefer higher `two_hop_neighbors(v)`, then higher `degree(v)`, then lower vertex ID.
+
+---
+
+**Heuristic #5:**
+- Intuition: Prioritize vertices with sparse local neighborhoods (low clustering) and high degree to break symmetry early.
+- Formula: `score(v) = degree(v) - local_clustering_coefficient(v)`
+- Tie-breaking: Prefer higher `saturation(v)`, then lower `number_of_uncolored_neighbors(v)`, then lower vertex ID.
+
+---
+
+Each heuristic is simple, uses only the allowed features, and includes a deterministic tie-breaking rule. None replicate DSATUR or RLF, and all formulas are linear combinations.

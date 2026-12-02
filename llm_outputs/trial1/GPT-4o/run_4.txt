@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices with high degrees and diverse neighbor colors to quickly constrain coloring options for remaining vertices.
+- Formula: score(v) = 2 * degree(v) + 3 * saturation(v)
+- Tie-breaking: Choose the vertex with the highest saturation(v), then degree(v), then lowest vertex ID.
+
+Heuristic #2:
+- Intuition: Target vertices with many uncolored neighbors to maximize the impact of coloring on reducing future options.
+- Formula: score(v) = 4 * number_of_uncolored_neighbors(v) + saturation(v)
+- Tie-breaking: Choose the vertex with the highest number_of_uncolored_neighbors(v), then saturation(v), then lowest vertex ID.
+
+Heuristic #3:
+- Intuition: Focus on vertices with a high local clustering coefficient, which indicates tightly-knit neighborhoods where coloring decisions can propagate quickly.
+- Formula: score(v) = 5 * local_clustering_coefficient(v) + degree(v)
+- Tie-breaking: Choose the vertex with the highest local_clustering_coefficient(v), then degree(v), then lowest vertex ID.
+
+Heuristic #4:
+- Intuition: Balance between local structure and broader network impact by considering both clustering and two-hop reach.
+- Formula: score(v) = 3 * local_clustering_coefficient(v) + 2 * two_hop_neighbors(v)
+- Tie-breaking: Choose the vertex with the highest two_hop_neighbors(v), then local_clustering_coefficient(v), then lowest vertex ID.
+
+Heuristic #5:
+- Intuition: Leverage the two-hop neighborhood to prioritize vertices that influence a wider area of the graph.
+- Formula: score(v) = 2 * two_hop_neighbors(v) + number_of_uncolored_neighbors(v)
+- Tie-breaking: Choose the vertex with the highest two_hop_neighbors(v), then number_of_uncolored_neighbors(v), then lowest vertex ID.

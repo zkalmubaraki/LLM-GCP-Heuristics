@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702777-vJJ2QDOt1OLD9Sb0fjOv",
+ "object": "chat.completion",
+ "created": 1795702777,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition: Put more weight back on saturation (to behave more like DSATUR where needed), slightly down-weight clustering, and add a mild penalty for “locally easy” vertices (low degree + many already colored neighbors). This aims to fix the few cases where the original rule postponed tough vertices too long, costing one extra color.\n- Formula:  \n  score(v) = 8.0 * saturation(v)  \n      + 0.15 * degree(v)  \n      + 0.10 * number_of_uncolored_neighbors(v)  \n      + 0.50 * local_clustering_coefficient(v)  \n      + 0.0015 * two_hop_neighbors(v)\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger degree(v)  \n  3) Larger number_of_uncolored_neighbors(v)  \n  4) Larger two_hop_neighbors(v)  \n  5) Larger local_clustering_coefficient(v)  \n  6) Finally, lowest vertex ID (or any fixed deterministic ordering)\n\n\nVariant B:\n- Intuition: Target high-degree, low-clustering “hub” vertices more aggressively (especially for BA and dense ER) while still keeping saturation dominant. Compared to A, this variant further boosts degree and range (two-hop neighbors), and treats clustering only as a mild modifier so that vertices central to many potential conflicts are colored earlier.\n- Formula:  \n  score(v) = 7.0 * saturation(v)  \n      + 0.35 * degree(v)  \n      + 0.15 * number_of_uncolored_neighbors(v)  \n      + 0.25 * local_clustering_coefficient(v)  \n      + 0.0030 * two_hop_neighbors(v)\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger degree(v)  \n  3) Larger two_hop_neighbors(v)  \n  4) Larger number_of_uncolored_neighbors(v)  \n  5) Larger local_clustering_coefficient(v)  \n  6) Finally, lowest vertex ID (or any fixed deterministic ordering)",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 779,
+  "completion_tokens": 492,
+  "total_tokens": 1271,
+  "cost": 0.00589375,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00589375,
+   "upstream_inference_prompt_cost": 0.00097375,
+   "upstream_inference_completions_cost": 0.00492
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/GPT-5.1.txt",
+  "utc": "2026-11-26T14:19:43Z"
+ }
+}

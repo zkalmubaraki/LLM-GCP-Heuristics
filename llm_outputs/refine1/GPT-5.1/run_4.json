@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795701781-ehG2LN5sEDP4pbAVWIrd",
+ "object": "chat.completion",
+ "created": 1795701781,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition:  \n  The failures mostly occur on:\n  - Large BA graphs with high degree heterogeneity (where we need to be more DSATUR-like and less clustering-driven).\n  - Medium ER/WS graphs with relatively high average degree and moderate variance (where local density and future conflict potential matter).\n\n  This variant:\n  - Increases the weight on saturation to behave more like DSATUR in “hard” regions of the search space.\n  - Downweights clustering so it doesn’t override saturation on large sparse scale-free graphs.\n  - Adds a modest penalty for many uncolored neighbors and two-hop neighbors, to prioritize vertices that “control” more of the remaining uncolored territory and whose color choice will constrain many others.\n\n- Formula:  \n\n  Let:\n  - sat(v)  = saturation(v)  \n  - deg(v)  = degree(v)  \n  - unc(v)  = number_of_uncolored_neighbors(v)  \n  - c(v)    = local_clustering_coefficient(v)  \n  - hop2(v) = two_hop_neighbors(v)\n\n  Define:\n  \\[\n  \\text{score}(v) = 6.0 \\cdot sat(v)\\;+\\;0.20 \\cdot deg(v)\\;+\\;0.15 \\cdot unc(v)\\;+\\;0.10 \\cdot c(v)\\;+\\;0.002 \\cdot hop2(v)\n  \\]\n\n- Tie-breaking:  \n  1) Higher saturation(v)  \n  2) Higher degree(v)  \n  3) Higher number_of_uncolored_neighbors(v)  \n  4) Higher two_hop_neighbors(v)  \n  5) Higher local_clustering_coefficient(v)  \n  6) Finally, break any remaining ties by vertex ID (or input order).\n\n\nVariant B:\n- Intuition:  \n  This variant is more forward-looking and density-aware, tailored to the ER/WS medium cases where the original heuristic used one extra color:\n  - Keep strong emphasis on saturation, but lower than Variant A to leave more room for structural features.\n  - Use degree and uncolored neighbors more aggressively to focus on high-impact vertices early, especially in dense or moderately dense graphs.\n  - Rely more on two-hop neighbors as a proxy for “future conflict region” so that we color vertices in large high-density neighborhoods sooner.\n  - Use clustering with a small positive weight, just to mildly prefer vertices in tightly knit regions without letting it dominate.\n\n- Formula:  \n\n  Using the same notation:\n\n  \\[\n  \\text{score}(v) = 5.0 \\cdot sat(v)\\;+\\;0.25 \\cdot deg(v)\\;+\\;0.25 \\cdot unc(v)\\;+\\;0.05 \\cdot c(v)\\;+\\;0.004 \\cdot hop2(v)\n  \\]\n\n- Tie-breaking:  \n  1) Higher saturation(v)  \n  2) Higher number_of_uncolored_neighbors(v)  \n  3) Higher degree(v)  \n  4) Higher two_hop_neighbors(v)  \n  5) Higher local_clustering_coefficient(v)  \n  6) Finally, break any remaining ties by vertex ID (or input order).",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 936,
+  "completion_tokens": 690,
+  "total_tokens": 1626,
+  "cost": 0.00807,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00807,
+   "upstream_inference_prompt_cost": 0.00117,
+   "upstream_inference_completions_cost": 0.0069
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/GPT-5.1.txt",
+  "utc": "2026-11-26T14:03:07Z"
+ }
+}

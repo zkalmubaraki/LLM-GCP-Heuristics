@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that are highly connected both directly and indirectly to maximize early color constraints.
+- Formula: score(v) = 2 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: Sort by saturation(v), then by degree(v), then by vertex ID.
+
+Heuristic #2:
+- Intuition: Focus on vertices with high saturation and many uncolored neighbors to quickly increase constraints on the graph.
+- Formula: score(v) = 3 * saturation(v) + 1 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Sort by degree(v), then by number_of_uncolored_neighbors(v), then by vertex ID.
+
+Heuristic #3:
+- Intuition: Target vertices that are part of tight clusters to help control color choices in dense areas.
+- Formula: score(v) = 5 * local_clustering_coefficient(v) + 1 * degree(v)
+- Tie-breaking: Sort by saturation(v), then by local_clustering_coefficient(v), then by vertex ID.
+
+Heuristic #4:
+- Intuition: Select vertices with a large number of uncolored neighbors to quickly influence the largest part of the graph.
+- Formula: score(v) = 4 * number_of_uncolored_neighbors(v) + 1 * degree(v)
+- Tie-breaking: Sort by saturation(v), then by degree(v), then by vertex ID.
+
+Heuristic #5:
+- Intuition: Emphasize vertices with many two-hop neighbors to anticipate future constraints and potential conflicts.
+- Formula: score(v) = 3 * two_hop_neighbors(v) + 1 * saturation(v)
+- Tie-breaking: Sort by degree(v), then by number_of_uncolored_neighbors(v), then by vertex ID.

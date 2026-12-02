@@ -1,0 +1,11 @@
+
+
+Variant A:
+- Intuition: Increase the weight of the saturation feature to prioritize vertices with more colored neighbors and make the coloring more efficient in dense graphs, while also considering local clustering to avoid over-coloring in dense regions.
+- Formula: score(v) = 0.9 * saturation(v) + 0.05 * number_of_uncolored_neighbors(v) + 0.05 * local_clustering_coefficient(v)
+- Tie-breaking: In case of a tie, color the vertex with the higher degree.
+
+Variant B:
+- Intuition: Introduce a new feature, two_hop_neighbors(v), to capture the number of vertices at distance exactly 2 from v, and use it to penalize vertices with many two-hop neighbors, which are likely to require more colors in the future.
+- Formula: score(v) = 0.8 * saturation(v) + 0.15 * number_of_uncolored_neighbors(v) - 0.05 * two_hop_neighbors(v)
+- Tie-breaking: In case of a tie, color the vertex with the higher degree.

@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795701810-PtxCMC19WuJ4d0xKfIai",
+ "object": "chat.completion",
+ "created": 1795701810,
+ "model": "anthropic/claude-sonnet-4.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "Looking at the failure cases, I notice:\n\n1. **BA large graphs**: All 4 failures are on large BA graphs with high degree variation (CV 1.16-1.28) and very low clustering (0.011-0.012). The current heuristic uses 6 colors vs DSATUR's 5.\n\n2. **ER medium/large graphs**: 5 failures on dense ER graphs with moderate-to-high average degree (34-66), low clustering (0.020-0.050), and relatively uniform degree distribution (CV 0.12-0.16).\n\n3. **WS medium**: 1 failure on a high-clustering graph (0.511).\n\nThe current formula penalizes clustering heavily (-20 coefficient), which may hurt on low-clustering graphs where this feature provides little differentiation. For large BA graphs, we need better handling of hub structures. For dense ER graphs, we need stronger saturation emphasis.\n\n**Variant A:**\n- Intuition: Reduce the clustering penalty to make it less dominant, especially on graphs where clustering is uniformly low and provides little signal. Increase saturation weight to better handle dense graphs. Add two_hop_neighbors to better capture the \"reach\" of high-degree vertices in scale-free networks, helping to prioritize hubs earlier in BA graphs.\n- Formula: score(v) = 20 * saturation(v) - 10 * local_clustering_coefficient(v) + 4 * degree(v) + 0.5 * two_hop_neighbors(v)\n- Tie-breaking: lexicographic by vertex ID\n\n**Variant B:**\n- Intuition: Make saturation even more dominant (matching DSATUR's philosophy more closely) while keeping structural features as secondary tie-breakers. Use number_of_uncolored_neighbors instead of degree to focus on the current state of the coloring process rather than static structure. Reduce clustering penalty further and add two_hop_neighbors to help distinguish hubs in BA graphs where local clustering is uniformly low.\n- Formula: score(v) = 25 * saturation(v) + 5 * number_of_uncolored_neighbors(v) - 5 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v)\n- Tie-breaking: lexicographic by vertex ID",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1267,
+  "completion_tokens": 536,
+  "total_tokens": 1803,
+  "cost": 0.011841,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.011841,
+   "upstream_inference_prompt_cost": 0.003801,
+   "upstream_inference_completions_cost": 0.00804
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "anthropic/claude-sonnet-4.5",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/Claude.txt",
+  "utc": "2026-11-26T14:03:43Z"
+ }
+}

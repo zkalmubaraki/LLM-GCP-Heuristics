@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prefer vertices that are simultaneously highly saturated and still heavily connected to uncolored vertices, to quickly constrain the remaining search space.
+- Formula: score(v) = 3 * saturation(v) + 1 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Higher saturation(v), then higher degree(v), then higher local_clustering_coefficient(v), then smaller vertex ID.
+
+Heuristic #2:
+- Intuition: Target vertices that are central in the 2-hop neighborhood structure while also having many remaining uncolored neighbors, to influence a wider region of the graph early.
+- Formula: score(v) = 1 * two_hop_neighbors(v) + 2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Higher degree(v), then higher saturation(v), then smaller local_clustering_coefficient(v), then smaller vertex ID.
+
+Heuristic #3:
+- Intuition: Emphasize vertices that sit in dense local clusters and already see a diverse set of colors, to resolve tightly knit difficult subgraphs first.
+- Formula: score(v) = 4 * saturation(v) + 3 * local_clustering_coefficient(v) + 1 * degree(v)
+- Tie-breaking: Higher local_clustering_coefficient(v), then higher saturation(v), then higher number_of_uncolored_neighbors(v), then smaller vertex ID.
+
+Heuristic #4:
+- Intuition: Focus on structurally high-degree vertices that also have large two-hop neighborhoods, approximating high “global impact” vertices.
+- Formula: score(v) = 2 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: Higher number_of_uncolored_neighbors(v), then higher saturation(v), then higher degree(v), then smaller vertex ID.
+
+Heuristic #5:
+- Intuition: Prefer vertices that are still heavily unconstrained locally (many uncolored neighbors in relatively sparse areas), to color “easy” frontier regions before dense cores.
+- Formula: score(v) = 3 * number_of_uncolored_neighbors(v) - 2 * local_clustering_coefficient(v)
+- Tie-breaking: Lower saturation(v), then higher number_of_uncolored_neighbors(v), then lower local_clustering_coefficient(v), then smaller vertex ID.

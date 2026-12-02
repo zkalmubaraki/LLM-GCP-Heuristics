@@ -1,0 +1,40 @@
+Here are five distinct heuristics for vertex ordering in graph coloring, adhering to your constraints:
+
+---
+
+**Heuristic #1:**
+- Intuition: Prefer vertices with high local clustering (likely in dense communities) and many two-hop neighbors (central in their neighborhood).
+- Formula: `score(v) = 2 * local_clustering_coefficient(v) + two_hop_neighbors(v)`
+- Tie-breaking: Break ties by higher saturation(v), then higher degree(v), then lower vertex ID.
+
+---
+
+**Heuristic #2:**
+- Intuition: Balance between high saturation (constrained) and uncolored neighbors (propagate constraints).
+- Formula: `score(v) = saturation(v) + 0.5 * number_of_uncolored_neighbors(v)`
+- Tie-breaking: Break ties by higher local_clustering_coefficient(v), then higher degree(v), then lower vertex ID.
+
+---
+
+**Heuristic #3:**
+- Intuition: Prioritize vertices with many uncolored neighbors (propagate early) and high degree (central).
+- Formula: `score(v) = number_of_uncolored_neighbors(v) + degree(v)`
+- Tie-breaking: Break ties by lower saturation(v), then higher local_clustering_coefficient(v), then lower vertex ID.
+
+---
+
+**Heuristic #4:**
+- Intuition: Favor vertices with low local clustering (bridge-like) and high two-hop neighbors (spread constraints widely).
+- Formula: `score(v) = two_hop_neighbors(v) - local_clustering_coefficient(v)`
+- Tie-breaking: Break ties by higher degree(v), then higher number_of_uncolored_neighbors(v), then lower vertex ID.
+
+---
+
+**Heuristic #5:**
+- Intuition: Target vertices with high degree but low saturation (critical but not yet constrained).
+- Formula: `score(v) = degree(v) - saturation(v)`
+- Tie-breaking: Break ties by higher number_of_uncolored_neighbors(v), then higher local_clustering_coefficient(v), then lower vertex ID.
+
+--- 
+
+All heuristics are linear, deterministic, and avoid trivial reweightings of classic methods. Tie-breaking uses only the permitted features/IDs.

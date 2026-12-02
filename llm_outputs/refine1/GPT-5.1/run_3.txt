@@ -1,0 +1,54 @@
+Variant A:
+- Intuition: The heuristic loses to DSATUR only on relatively dense / moderately dense instances (medium ER/WS, large BA) where pure saturation is already strong. Those graphs have:
+  - Medium/high average degree
+  - Moderate clustering (ER) or quite high clustering (WS medium)
+  - Large hubs (BA large) where local clustering is very low
+  In these cases, my original heuristic over‑weights clustering and degree, distracting from saturation when conflicts matter most. Variant A therefore:
+  - Increases the weight of saturation so that in dense regions it behaves closer to DSATUR.
+  - Reduces the direct impact of clustering and degree.
+  - Uses number_of_uncolored_neighbors to favor vertices whose saturation is about to grow quickly (i.e., “saturation potential”) instead of static degree.
+  This aims to preserve the improvements seen on small/medium and ER/WS/BA overall, while reducing the risk of picking “harmless” high‑clustering vertices too early in the denser, harder cases.
+
+- Formula:  
+  Use all features except two_hop_neighbors, but rebalanced:
+
+  score(v) = 5.0 * saturation(v)  
+        + 1.0 * local_clustering_coefficient(v)  
+        + 0.15 * degree(v)  
+        + 0.20 * number_of_uncolored_neighbors(v)
+
+- Tie-breaking:
+  1) Higher saturation(v)  
+  2) Higher number_of_uncolored_neighbors(v)  
+  3) Higher degree(v)  
+  4) Higher local_clustering_coefficient(v)  
+  5) Finally, break any remaining ties by smallest vertex id (or any fixed, deterministic ordering).
+
+
+Variant B:
+- Intuition: The problematic instances are:
+  - BA large with heavy‑tailed degree, low clustering: need to prioritize high‑impact hubs and their two‑hop neighborhoods.
+  - Medium ER/WS with moderate/high density: need to see “beyond” immediate degree to where conflicts will spread.
+  Variant B:
+  - Uses a strong saturation term (close to A, still DSATUR‑like when needed).
+  - De‑emphasizes raw degree and clustering further.
+  - Introduces a modest weight on two_hop_neighbors to target vertices that sit in large radius‑2 neighborhoods (hubs and near‑hubs), which are particularly important in BA and reasonably helpful in ER/WS.
+  - Keeps a small number_of_uncolored_neighbors term to capture imminent conflict growth.
+  This variant should particularly address the BA‑large failures and the medium dense ER/WS cases by recognizing structurally central vertices earlier.
+
+- Formula:  
+  Use all five features with emphasis on saturation and two-hop reach:
+
+  score(v) = 5.0 * saturation(v)  
+        + 0.8 * local_clustering_coefficient(v)  
+        + 0.10 * degree(v)  
+        + 0.15 * number_of_uncolored_neighbors(v)  
+        + 0.002 * two_hop_neighbors(v)
+
+- Tie-breaking:
+  1) Higher saturation(v)  
+  2) Higher two_hop_neighbors(v)  
+  3) Higher number_of_uncolored_neighbors(v)  
+  4) Higher degree(v)  
+  5) Higher local_clustering_coefficient(v)  
+  6) Finally, break any remaining ties by smallest vertex id (or any fixed, deterministic ordering).

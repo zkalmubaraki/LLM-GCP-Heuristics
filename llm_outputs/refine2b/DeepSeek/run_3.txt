@@ -1,0 +1,27 @@
+Here are two refined variants designed to address the observed failures while preserving the strengths of the original heuristic:
+
+---
+
+**Variant A:**  
+- **Intuition:** The original heuristic struggled on high-density ER graphs and some WS graphs with high clustering. To address this, we reduce the weight on the local clustering coefficient (which may over-prioritize tightly connected clusters in dense graphs) and increase the emphasis on saturation and two-hop neighbors (to better account for longer-range dependencies in dense networks).  
+- **Formula:**  
+  \[
+  \text{score}(v) = 0.5 \cdot \text{degree}(v) + 4 \cdot \text{saturation}(v) - 0.5 \cdot \text{number\_of\_uncolored\_neighbors}(v) + 1 \cdot \text{local\_clustering\_coefficient}(v) + 0.3 \cdot \text{two\_hop\_neighbors}(v)
+  \]  
+- **Tie-breaking:** Prefer the vertex with the higher degree (if still tied, random).  
+
+**Variant B:**  
+- **Intuition:** The failures often involved graphs with high average degree and low clustering (ER) or high regularity (WS). This variant aggressively prioritizes saturation (to force early color constraints) and penalizes uncolored neighbors more heavily (to avoid local bottlenecks). The two-hop term is included to break symmetry in regular structures.  
+- **Formula:**  
+  \[
+  \text{score}(v) = 0.3 \cdot \text{degree}(v) + 5 \cdot \text{saturation}(v) - 1 \cdot \text{number\_of\_uncolored\_neighbors}(v) + 0.5 \cdot \text{local\_clustering\_coefficient}(v) + 0.2 \cdot \text{two\_hop\_neighbors}(v)
+  \]  
+- **Tie-breaking:** Prefer the vertex with the higher saturation (if still tied, higher degree).  
+
+---  
+
+**Key Adjustments:**  
+- **Variant A** moderates the clustering coefficient’s influence while adding a two-hop term to capture broader graph structure, which should help in dense ER and clustered WS graphs.  
+- **Variant B** strongly emphasizes saturation and penalizes uncolored neighbors, targeting the ER graphs where the original heuristic fell short. The reduced weight on degree avoids over-prioritizing high-degree nodes in regular graphs.  
+
+Both variants retain the original’s success on BA graphs (where degree and saturation dominate) while addressing the observed weaknesses.

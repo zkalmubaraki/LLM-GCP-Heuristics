@@ -1,0 +1,19 @@
+Looking at the failure patterns, I notice:
+
+1. **BA large graphs (0/4 wins)**: All 4 largest gaps are BA large graphs, consistently using 6 colors vs DSATUR's 5. These have high degree variation (CV 1.16-1.28) and very low clustering (0.011-0.017).
+
+2. **WS medium/large gaps**: 3 of the top 10 gaps are WS graphs with high clustering (0.511-0.525) and uniform degree (CV 0.07), where we use 1 extra color.
+
+3. **ER medium gaps**: 2 gaps on dense ER graphs (degree 42-48) where we use 1 extra color.
+
+The current formula penalizes clustering (-5 coefficient), which may hurt on BA graphs where low clustering is common but we need to focus more on the hub structure. The two_hop_neighbors feature is unused but could help identify vertices in dense neighborhoods.
+
+Variant A:
+- Intuition: Address BA large failures by reducing the clustering penalty (BA graphs have naturally low clustering, so penalizing it heavily may be counterproductive) and increasing the role of uncolored neighbors to better handle hub-and-spoke structures. Increase saturation dominance to match DSATUR's prioritization more closely in early stages. Add small two-hop term to break ties toward vertices in denser regions.
+- Formula: score(v) = 35 * saturation(v) + 8 * number_of_uncolored_neighbors(v) - 2 * local_clustering_coefficient(v) + 2 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prefer the vertex with higher degree; if still tied, prefer lower vertex ID.
+
+Variant B:
+- Intuition: The WS and ER failures suggest we're not aggressive enough on saturation in dense, high-degree contexts. BA large failures indicate we need better handling of scale-free structures. Boost saturation significantly (DSATUR uses only saturation), make uncolored neighbors the strong secondary signal, remove clustering penalty entirely (it correlates with graph type more than coloring difficulty), and use two_hop_neighbors to prioritize vertices embedded in denser subgraphs where conflicts propagate further.
+- Formula: score(v) = 40 * saturation(v) + 10 * number_of_uncolored_neighbors(v) + 3 * two_hop_neighbors(v) + 1 * degree(v)
+- Tie-breaking: If scores are equal, prefer the vertex with higher two_hop_neighbors; if still tied, prefer higher degree; if still tied, prefer lower vertex ID.

@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526792-vpksh7h1IIMju71cU5bM",
+ "object": "chat.completion",
+ "created": 1795526792,
+ "model": "meta-llama/llama-3.1-70b-instruct",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "\n\nHere are five vertex-ordering heuristics for the graph coloring problem:\n\nHeuristic #1:\n- Intuition: Prioritize vertices with high degree and high local clustering coefficient, as they are likely to be part of a dense subgraph.\n- Formula: score(v) = 0.7 * degree(v) + 0.3 * local_clustering_coefficient(v)\n- Tie-breaking: Break ties by preferring vertices with higher saturation(v), then higher number_of_uncolored_neighbors(v), and finally lower vertex ID.\n\nHeuristic #2:\n- Intuition: Focus on vertices with many uncolored neighbors, as coloring them first will reduce the number of available colors for their neighbors.\n- Formula: score(v) = 0.8 * number_of_uncolored_neighbors(v) + 0.2 * degree(v)\n- Tie-breaking: Break ties by preferring vertices with higher saturation(v), then higher local_clustering_coefficient(v), and finally lower vertex ID.\n\nHeuristic #3:\n- Intuition: Target vertices that are likely to be part of a clique or a dense subgraph, by considering their degree and two-hop neighbors.\n- Formula: score(v) = 0.5 * degree(v) + 0.3 * two_hop_neighbors(v) + 0.2 * local_clustering_coefficient(v)\n- Tie-breaking: Break ties by preferring vertices with higher number_of_uncolored_neighbors(v), then higher saturation(v), and finally lower vertex ID.\n\nHeuristic #4:\n- Intuition: Balance the number of colors used in the neighborhood of each vertex, by considering the saturation and number of uncolored neighbors.\n- Formula: score(v) = 0.6 * saturation(v) + 0.4 * number_of_uncolored_neighbors(v)\n- Tie-breaking: Break ties by preferring vertices with higher degree(v), then higher local_clustering_coefficient(v), and finally lower vertex ID.\n\nHeuristic #5:\n- Intuition: Prioritize vertices that are likely to be part of a long chain or a sparse subgraph, by considering their degree and two-hop neighbors.\n- Formula: score(v) = 0.4 * degree(v) + 0.4 * two_hop_neighbors(v) - 0.2 * local_clustering_coefficient(v)\n- Tie-breaking: Break ties by preferring vertices with higher number_of_uncolored_neighbors(v), then higher saturation(v), and finally lower vertex ID.\n\nNote that these heuristics are designed to be meaningfully different from each other, and are not simply reweightings of existing heuristics like DSATUR or RLF.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 412,
+  "completion_tokens": 540,
+  "total_tokens": 952,
+  "cost": 0.00068544,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00068544,
+   "upstream_inference_prompt_cost": 0.00029664,
+   "upstream_inference_completions_cost": 0.0003888
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "meta-llama/llama-3.1-70b-instruct",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:26:37Z"
+ }
+}

@@ -1,0 +1,57 @@
+Variant A:
+- Intuition:  
+  The failures mostly occur on:
+  - Large BA graphs with high degree heterogeneity (where we need to be more DSATUR-like and less clustering-driven).
+  - Medium ER/WS graphs with relatively high average degree and moderate variance (where local density and future conflict potential matter).
+
+  This variant:
+  - Increases the weight on saturation to behave more like DSATUR in “hard” regions of the search space.
+  - Downweights clustering so it doesn’t override saturation on large sparse scale-free graphs.
+  - Adds a modest penalty for many uncolored neighbors and two-hop neighbors, to prioritize vertices that “control” more of the remaining uncolored territory and whose color choice will constrain many others.
+
+- Formula:  
+
+  Let:
+  - sat(v)  = saturation(v)  
+  - deg(v)  = degree(v)  
+  - unc(v)  = number_of_uncolored_neighbors(v)  
+  - c(v)    = local_clustering_coefficient(v)  
+  - hop2(v) = two_hop_neighbors(v)
+
+  Define:
+  \[
+  \text{score}(v) = 6.0 \cdot sat(v)\;+\;0.20 \cdot deg(v)\;+\;0.15 \cdot unc(v)\;+\;0.10 \cdot c(v)\;+\;0.002 \cdot hop2(v)
+  \]
+
+- Tie-breaking:  
+  1) Higher saturation(v)  
+  2) Higher degree(v)  
+  3) Higher number_of_uncolored_neighbors(v)  
+  4) Higher two_hop_neighbors(v)  
+  5) Higher local_clustering_coefficient(v)  
+  6) Finally, break any remaining ties by vertex ID (or input order).
+
+
+Variant B:
+- Intuition:  
+  This variant is more forward-looking and density-aware, tailored to the ER/WS medium cases where the original heuristic used one extra color:
+  - Keep strong emphasis on saturation, but lower than Variant A to leave more room for structural features.
+  - Use degree and uncolored neighbors more aggressively to focus on high-impact vertices early, especially in dense or moderately dense graphs.
+  - Rely more on two-hop neighbors as a proxy for “future conflict region” so that we color vertices in large high-density neighborhoods sooner.
+  - Use clustering with a small positive weight, just to mildly prefer vertices in tightly knit regions without letting it dominate.
+
+- Formula:  
+
+  Using the same notation:
+
+  \[
+  \text{score}(v) = 5.0 \cdot sat(v)\;+\;0.25 \cdot deg(v)\;+\;0.25 \cdot unc(v)\;+\;0.05 \cdot c(v)\;+\;0.004 \cdot hop2(v)
+  \]
+
+- Tie-breaking:  
+  1) Higher saturation(v)  
+  2) Higher number_of_uncolored_neighbors(v)  
+  3) Higher degree(v)  
+  4) Higher two_hop_neighbors(v)  
+  5) Higher local_clustering_coefficient(v)  
+  6) Finally, break any remaining ties by vertex ID (or input order).

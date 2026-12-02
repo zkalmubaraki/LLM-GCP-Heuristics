@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that are highly constrained now (high saturation) but also have many uncolored neighbors that will become constrained soon, balancing immediate and future conflict.
+- Formula: score(v) = 10 * saturation(v) + 3 * number_of_uncolored_neighbors(v)
+- Tie-breaking: First by saturation(v) descending, then by number_of_uncolored_neighbors(v) descending, then by vertex ID ascending.
+
+Heuristic #2:
+- Intuition: Target vertices in dense local regions (high clustering) with many two-hop neighbors, as these create cascading constraints that are harder to satisfy later.
+- Formula: score(v) = 5 * local_clustering_coefficient(v) + 0.1 * two_hop_neighbors(v)
+- Tie-breaking: First by local_clustering_coefficient(v) descending, then by two_hop_neighbors(v) descending, then by degree(v) descending, then by vertex ID ascending.
+
+Heuristic #3:
+- Intuition: Combine degree (structural importance) with two-hop reach (indirect influence) while penalizing already-constrained vertices (high saturation) to explore different coloring paths.
+- Formula: score(v) = 2 * degree(v) + 0.2 * two_hop_neighbors(v) - 5 * saturation(v)
+- Tie-breaking: First by degree(v) descending, then by saturation(v) ascending, then by vertex ID ascending.
+
+Heuristic #4:
+- Intuition: Focus on vertices with many uncolored neighbors in sparse local neighborhoods (low clustering), as these may offer more color flexibility before constraints tighten.
+- Formula: score(v) = 4 * number_of_uncolored_neighbors(v) - 3 * local_clustering_coefficient(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by local_clustering_coefficient(v) ascending, then by vertex ID ascending.
+
+Heuristic #5:
+- Intuition: Prioritize vertices with high saturation and strong two-hop influence, reasoning that constrained vertices with wide indirect reach should be colored early to propagate constraints efficiently.
+- Formula: score(v) = 8 * saturation(v) + 0.15 * two_hop_neighbors(v) + 1 * degree(v)
+- Tie-breaking: First by saturation(v) descending, then by two_hop_neighbors(v) descending, then by degree(v) descending, then by vertex ID ascending.

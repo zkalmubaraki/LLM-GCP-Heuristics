@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to enhance the differentiation of vertices in highly clustered regions, which may help reduce the number of colors used in graphs with high clustering coefficients. By giving more weight to the local clustering coefficient and incorporating the degree of the vertex, we can prioritize vertices that might create large color classes if not colored early.
+- Formula: score(v) = 2 * saturation(v) + 1.5 * local_clustering_coefficient(v) + 0.5 * degree(v)
+- Tie-breaking: In case of a tie, choose the vertex with the highest saturation first, then the highest degree.
+
+Variant B:
+- Intuition: This variant is designed to address cases where vertices have many uncolored neighbors, which can lead to a higher number of colors if not handled properly. By considering the number of uncolored neighbors, this variant aims to minimize the potential for additional colors by coloring vertices that can quickly reduce the number of uncolored vertices.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * local_clustering_coefficient(v) + 0.5 * number_of_uncolored_neighbors(v)
+- Tie-breaking: In case of a tie, choose the vertex with the highest number of uncolored neighbors first, then the highest saturation.

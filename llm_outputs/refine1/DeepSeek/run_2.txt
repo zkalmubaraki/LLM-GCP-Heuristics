@@ -1,0 +1,28 @@
+Here are two refined variants that address the failures while preserving the strengths:
+
+---
+
+**Variant A:**
+- **Intuition:** The original heuristic struggles on ER graphs with high average degree and low clustering. These graphs have uniform degree distributions (low coefficient of variation), so degree-based terms are less discriminative. We boost the influence of saturation (critical for dense graphs) and add local clustering (likely near zero for ER graphs, acting as a tiebreaker). The two-hop term helps break symmetry in dense graphs.
+- **Formula:**  
+  `score(v) = 1 * degree(v) + 3 * saturation(v) - 0.5 * number_of_uncolored_neighbors(v) + 0.1 * local_clustering_coefficient(v) + 0.01 * two_hop_neighbors(v)`  
+- **Tie-breaking:** Higher degree first, then higher saturation.
+
+---
+
+**Variant B:**
+- **Intuition:** The largest gaps occur when DSATUR outperforms the original heuristic by 2–3 colors, often in ER graphs with medium-to-high density. This variant aggressively prioritizes saturation (penalizing uncolored neighbors less) and uses two-hop neighbors to anticipate future constraints. The local clustering term is omitted to avoid noise in low-clustering graphs.
+- **Formula:**  
+  `score(v) = 0.5 * degree(v) + 4 * saturation(v) - 0.1 * number_of_uncolored_neighbors(v) + 0.05 * two_hop_neighbors(v)`  
+- **Tie-breaking:** Higher saturation first, then higher degree.
+
+---
+
+**Key Adjustments:**  
+1. **Saturation weight increased** (from 2 to 3/4) to better handle dense ER graphs.  
+2. **Uncolored neighbors penalty reduced** (from -1 to -0.5/-0.1) to avoid over-prioritizing low-degree vertices in uniform graphs.  
+3. **Two-hop neighbors** added to break ties in dense regions (relevant for ER).  
+4. **Variant A** uses local clustering sparingly (small weight) to avoid interference in ER graphs while helping in WS/BA.  
+5. **Variant B** is more radical, nearly halving the degree weight to let saturation dominate.  
+
+Both variants preserve the original’s success in BA/WS graphs (where saturation and degree matter) while targeting ER weaknesses.

@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to enhance the performance on graphs where the heuristic previously used more colors than DSATUR, particularly focusing on graphs with high clustering coefficients. By giving more weight to the degree and uncolored neighbor count, we can better handle dense regions and ensure a more efficient coloring process.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * degree(v) + 0.75 * number_of_uncolored_neighbors(v) + 0.5 * local_clustering_coefficient(v)
+- Tie-breaking: Prefer the vertex with the higher degree.
+
+Variant B:
+- Intuition: This variant targets improvements on graphs with large variations in degree, such as the Barabási–Albert graphs, by emphasizing the potential impact of two-hop neighbors. This approach aims to minimize the future constraints by coloring vertices that influence a broader network area.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * two_hop_neighbors(v) + 0.5 * local_clustering_coefficient(v)
+- Tie-breaking: Prefer the vertex with the higher number of two-hop neighbors.

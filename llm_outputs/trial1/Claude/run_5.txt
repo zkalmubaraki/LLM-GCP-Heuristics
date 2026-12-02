@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices in dense local regions that will soon become constrained, balancing current saturation with future conflict potential.
+- Formula: score(v) = 3 * saturation(v) + 2 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: First by saturation(v) descending, then by local_clustering_coefficient(v) descending, then by vertex ID ascending.
+
+Heuristic #2:
+- Intuition: Target vertices that bridge dense clusters by combining uncolored neighborhood size with two-hop reach while penalizing already-constrained vertices.
+- Formula: score(v) = 5 * number_of_uncolored_neighbors(v) + 2 * two_hop_neighbors(v) - 3 * saturation(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by degree(v) descending, then by vertex ID ascending.
+
+Heuristic #3:
+- Intuition: Focus on vertices with high future constraint potential by emphasizing two-hop neighborhoods and clustering while keeping saturation as a secondary factor.
+- Formula: score(v) = 4 * two_hop_neighbors(v) + 3 * local_clustering_coefficient(v) + 1 * saturation(v)
+- Tie-breaking: First by two_hop_neighbors(v) descending, then by saturation(v) descending, then by vertex ID ascending.
+
+Heuristic #4:
+- Intuition: Balance immediate constraints with structural importance by combining degree and saturation while downweighting clustering to favor bridge vertices.
+- Formula: score(v) = 4 * saturation(v) + 3 * degree(v) - 2 * local_clustering_coefficient(v)
+- Tie-breaking: First by saturation(v) descending, then by degree(v) descending, then by vertex ID ascending.
+
+Heuristic #5:
+- Intuition: Prioritize vertices in sparse local structures with many uncolored neighbors to delay coloring of tightly-clustered regions.
+- Formula: score(v) = 6 * number_of_uncolored_neighbors(v) - 4 * local_clustering_coefficient(v) + 1 * degree(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by local_clustering_coefficient(v) ascending, then by vertex ID ascending.

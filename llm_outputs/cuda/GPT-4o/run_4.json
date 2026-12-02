@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795527249-sowt75FsQTvzilXSlIHv",
+ "object": "chat.completion",
+ "created": 1795527249,
+ "model": "openai/gpt-4o",
+ "provider": "OpenAI",
+ "system_fingerprint": "fp_936db6157f",
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Creating efficient parallel graph coloring heuristics for CUDA GPUs involves balancing the use of graph features to determine priority scores for vertex coloring. Here are five distinct heuristics with their formulations and a CUDA kernel implementation for one of them.\n\n### Heuristic 1: \"Degree-Saturation Prioritizer\"\n1. **Scoring Formula:**\n   \\[\n   \\text{score}(v) = 3 \\times \\text{degree}(v) + 2 \\times \\text{saturation}(v) + 1 \\times \\text{uncolored\\_neighbors}(v)\n   \\]\n2. **Design Intuition:** This heuristic prioritizes vertices with higher degrees and saturation, which often reduces the chance of conflicts.\n3. **Tie-breaking Rule:** Break ties using `clustering_coefficient(v)`; if still tied, use vertex identifier.\n\n### Heuristic 2: \"Saturation-Degree Maximizer\"\n1. **Scoring Formula:**\n   \\[\n   \\text{score}(v) = 4 \\times \\text{saturation}(v) + 2 \\times \\text{degree}(v)\n   \\]\n2. **Design Intuition:** Focuses on maximizing saturation, as coloring vertices with more distinct neighbors helps in reducing future conflicts.\n3. **Tie-breaking Rule:** Use `uncolored_neighbors(v)` for breaking ties, then vertex identifier.\n\n### Heuristic 3: \"Balanced Neighborhood Influence\"\n1. **Scoring Formula:**\n   \\[\n   \\text{score}(v) = 2 \\times \\text{degree}(v) + 2 \\times \\text{two\\_hop\\_neighbors}(v) + 1 \\times \\text{clustering\\_coefficient}(v)\n   \\]\n2. **Design Intuition:** Balances immediate neighborhood influence and two-hop neighbor effects for a broader view of the graph.\n3. **Tie-breaking Rule:** Use `saturation(v)` to break ties, then vertex identifier.\n\n### Heuristic 4: \"Clustering-Driven Prioritizer\"\n1. **Scoring Formula:**\n   \\[\n   \\text{score}(v) = 5 \\times \\text{clustering\\_coefficient}(v) + 1 \\times \\text{saturation}(v)\n   \\]\n2. **Design Intuition:** Utilizes the clustering coefficient to prioritize vertices in dense local subgraphs, often stabilizing large clusters.\n3. **Tie-breaking Rule:** Use `degree(v)` for breaking ties, then vertex identifier.\n\n### Heuristic 5: \"Two-Hop Saturation Blend\"\n1. **Scoring Formula:**\n   \\[\n   \\text{score}(v) = 3 \\times \\text{two\\_hop\\_neighbors}(v) + 2 \\times \\text{saturation}(v)\n   \\]\n2. **Design Intuition:** Leverages information from two-hop neighbors and saturation to guide color priorities, aiming for future proofing.\n3. **Tie-breaking Rule:** Use `degree(v)` for breaking ties, then vertex identifier.\n\nBelow is a CUDA C++ kernel implementing the \"Degree-Saturation Prioritizer\", the first heuristic described:\n\n```cuda\n#include <iostream>\n#include <fstream>\n#include <vector>\n#include <algorithm>\n#include <cuda.h>\n\n#define THREADS_PER_BLOCK 256\n\n__global__ void computeScoresAndColor(int n, int* csrRowPtr, int* csrColIdx, int* colors, float* scores) {\n    int idx = blockIdx.x * blockDim.x + threadIdx.x;\n    if (idx >= n) return;\n\n    int degree = csrRowPtr[idx + 1] - csrRowPtr[idx];\n    int saturation = 0;\n    int uncolored_neighbors = 0;\n    int two_hop_neighbors = 0;\n\n    int colorSet[256] = {0};  // Assuming max 256 colors for simplicity in saturation count\n\n    // Calculate saturation\n    for (int i = csrRowPtr[idx]; i < csrRowPtr[idx + 1]; ++i) {\n        int neighbor = csrColIdx[i];\n        if (colors[neighbor] >= 0 && colors[neighbor] < 256) {\n            colorSet[colors[neighbor]] = 1;\n        } else if (colors[neighbor] == -1) {\n            uncolored_neighbors++;\n        }\n    }\n    for (int i = 0; i < 256; ++i) if (colorSet[i]) saturation++;\n\n    // Calculate two_hop_neighbors\n    for (int i = csrRowPtr[idx]; i < csrRowPtr[idx + 1]; ++i) {\n        int neighbor = csrColIdx[i];\n        for (int j = csrRowPtr[neighbor]; j < csrRowPtr[neighbor + 1]; ++j) {\n            int two_hop = csrColIdx[j];\n            if (two_hop != idx) {\n                two_hop_neighbors++;\n            }\n        }\n    }\n\n    float clustering_coefficient = 0.0f;  // Simplified as this requires more computation\n    scores[idx] = 3.0f * degree + 2.0f * saturation + 1.0f * uncolored_neighbors;\n\n    // Determine if idx is a local maximum\n    bool is_local_max = true;\n    for (int i = csrRowPtr[idx]; i < csrRowPtr[idx + 1]; ++i) {\n        int neighbor = csrColIdx[i];\n        if (colors[neighbor] == -1 && scores[neighbor] >= scores[idx]) {\n            is_local_max = false;\n            break;\n        }\n    }\n\n    if (is_local_max) {\n        // Assign the smallest color not in the neighborhood\n        bool found = false;\n        int smallest_color = 0;\n        while (!found) {\n            found = true;\n            for (int i = csrRowPtr[idx]; i < csrRowPtr[idx + 1]; ++i) {\n                int neighbor = csrColIdx[i];\n                if (colors[neighbor] == smallest_color) {\n                    smallest_color++;\n                    found = false;\n                    break;\n                }\n            }\n        }\n        colors[idx] = smallest_color;\n    }\n}\n\nint main(int argc, char* argv[]) {\n    if (argc != 3) {\n        std::cerr << \"Usage: ./program <input_file> <output_file>\\n\";\n        return 1;\n    }\n\n    std::ifstream infile(argv[1]);\n    int n, m;\n    infile >> n >> m;\n\n    std::vector<int> edges(2 * m);\n    for (int i = 0; i < m; ++i) {\n        infile >> edges[2 * i] >> edges[2 * i + 1];\n    }\n    infile.close();\n\n    std::vector<int> csrRowPtr(n + 1, 0);\n    std::vector<int> csrColIdx(2 * m);\n\n    // Build CSR representation\n    for (int i = 0; i < m; ++i) {\n        csrRowPtr[edges[2 * i]]++;\n        csrRowPtr[edges[2 * i + 1]]++;\n    }\n    for (int i = 1; i <= n; ++i) {\n        csrRowPtr[i] += csrRowPtr[i - 1];\n    }\n    std::vector<int> counter = csrRowPtr;\n    for (int i = 0; i < m; ++i) {\n        int u = edges[2 * i];\n        int v = edges[2 * i + 1];\n        csrColIdx[counter[u]++] = v;\n        csrColIdx[counter[v]++] = u;\n    }\n\n    // Allocate device memory\n    int *d_csrRowPtr, *d_csrColIdx, *d_colors;\n    float *d_scores;\n\n    cudaMalloc(&d_csrRowPtr, (n + 1) * sizeof(int));\n    cudaMalloc(&d_csrColIdx, 2 * m * sizeof(int));\n    cudaMalloc(&d_colors, n * sizeof(int));\n    cudaMalloc(&d_scores, n * sizeof(float));\n\n    cudaMemcpy(d_csrRowPtr, csrRowPtr.data(), (n + 1) * sizeof(int), cudaMemcpyHostToDevice);\n    cudaMemcpy(d_csrColIdx, csrColIdx.data(), 2 * m * sizeof(int), cudaMemcpyHostToDevice);\n\n    std::vector<int> colors(n, -1);\n    cudaMemcpy(d_colors, colors.data(), n * sizeof(int), cudaMemcpyHostToDevice);\n\n    float milliseconds = 0;\n    cudaEvent_t start, stop;\n    cudaEventCreate(&start);\n    cudaEventCreate(&stop);\n\n    cudaEventRecord(start);\n\n    int blocks = (n + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK;\n    bool finished = false;\n\n    while (!finished) {\n        finished = true;\n        computeScoresAndColor<<<blocks, THREADS_PER_BLOCK>>>(n, d_csrRowPtr, d_csrColIdx, d_colors, d_scores);\n        cudaMemcpy(colors.data(), d_colors, n * sizeof(int), cudaMemcpyDeviceToHost);\n\n        for (int i = 0; i < n; ++i) {\n            if (colors[i] == -1) {\n                finished = false;\n                break;\n            }\n        }\n\n        cudaMemcpy(d_colors, colors.data(), n * sizeof(int), cudaMemcpyHostToDevice);\n    }\n\n    cudaEventRecord(stop);\n    cudaEventSynchronize(stop);\n    cudaEventElapsedTime(&milliseconds, start, stop);\n\n    std::ofstream outfile(argv[2]);\n    for (int i = 0; i < n; ++i) {\n        outfile << colors[i] << \"\\n\";\n    }\n    outfile.close();\n\n    std::cout << \"TIME_MS \" << milliseconds << \"\\n\";\n\n    cudaFree(d_csrRowPtr);\n    cudaFree(d_csrColIdx);\n    cudaFree(d_colors);\n    cudaFree(d_scores);\n\n    return 0;\n}\n```\n\nThis code implements the first heuristic, \"Degree-Saturation Prioritizer,\" using CUDA for parallel graph coloring. Adjustments for other heuristics would involve changing the scoring formula and logic accordingly.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 481,
+  "completion_tokens": 2135,
+  "total_tokens": 2616,
+  "cost": 0.0225525,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0225525,
+   "upstream_inference_prompt_cost": 0.0012025,
+   "upstream_inference_completions_cost": 0.02135
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-4o",
+  "temperature": 0.7,
+  "prompt_file": "prompts/parallel_prompt.txt",
+  "utc": "2026-11-24T13:34:27Z"
+ }
+}

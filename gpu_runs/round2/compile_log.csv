@@ -1,0 +1,612 @@
+program,baseline,compiled,extra_flag,first_error,stderr_tail
+C1_Claude_R1,False,True,,,"/content/gpu_ref2/programs/C1_Claude_R1.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R1.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R1.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R1.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R1.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C1_Claude_R1.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_Claude_R1.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C1_Claude_R2,False,True,,,"/content/gpu_ref2/programs/C1_Claude_R2.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R2.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R2.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R2.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R2.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C1_Claude_R2.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_Claude_R2.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C1_Claude_R3,False,True,,,"/content/gpu_ref2/programs/C1_Claude_R3.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R3.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R3.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R3.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R3.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C1_Claude_R3.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_Claude_R3.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C1_Claude_R4,False,True,,,"/content/gpu_ref2/programs/C1_Claude_R4.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R4.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R4.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R4.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R4.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C1_Claude_R4.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_Claude_R4.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C1_Claude_R5,False,True,,,"/content/gpu_ref2/programs/C1_Claude_R5.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R5.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R5.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_Claude_R5.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_Claude_R5.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C1_Claude_R5.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_Claude_R5.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C1_DeepSeek_R1,False,True,,,"/content/gpu_ref2/programs/C1_DeepSeek_R1.cu(60): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu(64): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu(60): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu(64): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu:201:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  201 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu:60:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   60 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_DeepSeek_R1.cu:64:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   64 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C1_DeepSeek_R3,False,True,,,"/content/gpu_ref2/programs/C1_DeepSeek_R3.cu(63): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu(67): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu(63): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu(67): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu:220:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  220 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu:63:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   63 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_DeepSeek_R3.cu:67:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   67 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C1_DeepSeek_R4,False,True,,,"/content/gpu_ref2/programs/C1_DeepSeek_R4.cu(95): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu(99): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu(95): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu(99): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu:242:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  242 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu:95:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   95 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C1_DeepSeek_R4.cu:99:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   99 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C1_GPT-4o_R4,False,True,,,
+C1_GPT-4o_R5,False,True,,,
+C1_GPT-5.1_R1,False,True,,,
+C1_GPT-5.1_R2,False,True,,,
+C1_GPT-5.1_R3,False,True,,,
+C1_GPT-5.1_R4,False,True,,,
+C1_GPT-5.1_R5,False,True,,,"/content/gpu_ref2/programs/C1_GPT-5.1_R5.cu(320): warning #177-D: variable ""v_better"" was declared but never referenced
+          bool v_better = false;
+               ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+"
+C2_Claude_R1,False,True,,,"/content/gpu_ref2/programs/C2_Claude_R1.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R1.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R1.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R1.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R1.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C2_Claude_R1.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_Claude_R1.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C2_Claude_R2,False,True,,,"/content/gpu_ref2/programs/C2_Claude_R2.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R2.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R2.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R2.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R2.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C2_Claude_R2.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_Claude_R2.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C2_Claude_R3,False,True,,,"/content/gpu_ref2/programs/C2_Claude_R3.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R3.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R3.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R3.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R3.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C2_Claude_R3.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_Claude_R3.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C2_Claude_R4,False,True,,,"/content/gpu_ref2/programs/C2_Claude_R4.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R4.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R4.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R4.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R4.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C2_Claude_R4.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_Claude_R4.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C2_Claude_R5,False,True,,,"/content/gpu_ref2/programs/C2_Claude_R5.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R5.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R5.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_Claude_R5.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_Claude_R5.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/programs/C2_Claude_R5.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_Claude_R5.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+C2_DeepSeek_R1,False,True,,,"/content/gpu_ref2/programs/C2_DeepSeek_R1.cu(62): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu(66): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu(62): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu(66): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu(269): warning #177-D: variable ""round"" was declared but never referenced
+      int round = 0;
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu:230:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  230 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu:62:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   62 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_DeepSeek_R1.cu:66:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   66 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C2_DeepSeek_R2,False,True,,,"/content/gpu_ref2/programs/C2_DeepSeek_R2.cu(67): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu(71): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu(67): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu(71): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu:204:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  204 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu:67:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   67 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_DeepSeek_R2.cu:71:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   71 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C2_DeepSeek_R3,False,True,,,"/content/gpu_ref2/programs/C2_DeepSeek_R3.cu(61): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu(65): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu(61): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu(65): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu:200:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  200 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu:61:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   61 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_DeepSeek_R3.cu:65:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   65 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C2_DeepSeek_R4,False,True,,,"/content/gpu_ref2/programs/C2_DeepSeek_R4.cu(68): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu(72): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu(68): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu(72): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu:243:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  243 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu:68:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   68 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_DeepSeek_R4.cu:72:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   72 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C2_DeepSeek_R5,False,True,,,"/content/gpu_ref2/programs/C2_DeepSeek_R5.cu(66): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu(70): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu(66): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu(70): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu:219:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  219 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu:66:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   66 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/programs/C2_DeepSeek_R5.cu:70:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   70 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+C2_GPT-4o_R1,False,True,,,
+C2_GPT-4o_R2,False,True,,,
+C2_GPT-4o_R3,False,True,,,
+C2_GPT-4o_R4,False,True,,,
+C2_GPT-4o_R5,False,True,,,
+C2_GPT-5.1_R1,False,True,,,
+C2_GPT-5.1_R2,False,True,,,
+C2_GPT-5.1_R3,False,True,,,
+C2_GPT-5.1_R4,False,True,,,
+C2_GPT-5.1_R5,False,True,,,
+C2_LLaMA_R2,False,True,,,
+C2_LLaMA_R3,False,True,,,
+C2_LLaMA_R4,False,True,,,
+C2_LLaMA_R5,False,True,,,
+cusparse_csrcolor,True,True,,,"/content/gpu_ref2/baselines/cusparse_csrcolor.cu: In function ‘int main(int, char**)’:
+/content/gpu_ref2/baselines/cusparse_csrcolor.cu:33:21: warning: ‘cusparseColorInfo_t’ is deprecated: The type will be removed in the next major release [-Wdeprecated-declarations]
+   33 |   cusparseColorInfo_t info; CS(cusparseCreateColorInfo(&info));
+      |                     ^~~~
+/usr/local/cuda/bin/../targets/x86_64-linux/include/cusparse.h:250:28: note: declared here
+  250 | struct cusparseColorInfo* cusparseColorInfo_t CUSPARSE_DEPRECATED_TYPE;
+      |                            ^~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/baselines/cusparse_csrcolor.cu:33:76: warning: ‘cusparseStatus_t cusparseCreateColorInfo(cusparseColorInfo**)’ is deprecated: The routine will be removed in the next major release [-Wdeprecated-declarations]
+   33 |   cusparseColorInfo_t info; CS(cusparseCreateColorInfo(&info));
+      |                                                     ~~~~~~~~~~~            ^      
+/usr/local/cuda/bin/../targets/x86_64-linux/include/cusparse.h:490:1: note: declared here
+  490 | cusparseCreateColorInfo(cusparseColorInfo_t* info);
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_ref2/baselines/cusparse_csrcolor.cu:37:44: warning: ‘cusparseStatus_t cusparseScsrcolor(cusparseHandle_t, int, int, cusparseMatDescr_t, const float*, const int*, const int*, const float*, int*, int*, int*, cusparseColorInfo_t)’ is deprecated: The routine will be removed in the next major release [-Wdeprecated-declarations]
+   37 |   CS(cusparseScsrcolor(h, n, nnz, descr, d_val, d_rp, d_ci, &frac, &ncolors, d_col, d_reo, info));
+      |                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                   
+/usr/local/cuda/bin/../targets/x86_64-linux/include/cusparse.h:3044:1: note: declared here
+ 3044 | cusparseScsrcolor(cusparseHandle_t         handle,
+      | ^~~~~~~~~~~~~~~~~
+/content/gpu_ref2/baselines/cusparse_csrcolor.cu:44:25: warning: ‘cusparseStatus_t cusparseDestroyColorInfo(cusparseColorInfo_t)’ is deprecated: The routine will be removed in the next major release [-Wdeprecated-declarations]
+   44 |   cusparseDestroyColorInfo(info); cusparseDestroyMatDescr(descr); cusparseDestroy(h);
+      |   ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/usr/local/cuda/bin/../targets/x86_64-linux/include/cusparse.h:494:1: note: declared here
+  494 | cusparseDestroyColorInfo(cusparseColorInfo_t info);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+"
+jones_plassmann,True,True,,,
+luby_mis,True,True,,,

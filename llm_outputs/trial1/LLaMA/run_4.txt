@@ -1,0 +1,30 @@
+
+
+Here are five vertex-ordering heuristics for the graph coloring problem:
+
+Heuristic #1:
+- Intuition: Prioritize vertices with high degree and high local clustering coefficient, as they are likely to be part of a dense subgraph.
+- Formula: score(v) = 0.7 * degree(v) + 0.3 * local_clustering_coefficient(v)
+- Tie-breaking: Break ties by preferring vertices with higher saturation(v), then higher number_of_uncolored_neighbors(v), and finally lower vertex ID.
+
+Heuristic #2:
+- Intuition: Focus on vertices with many uncolored neighbors, as coloring them first will reduce the number of available colors for their neighbors.
+- Formula: score(v) = 0.8 * number_of_uncolored_neighbors(v) + 0.2 * degree(v)
+- Tie-breaking: Break ties by preferring vertices with higher saturation(v), then higher local_clustering_coefficient(v), and finally lower vertex ID.
+
+Heuristic #3:
+- Intuition: Target vertices that are likely to be part of a clique or a dense subgraph, by considering their degree and two-hop neighbors.
+- Formula: score(v) = 0.5 * degree(v) + 0.3 * two_hop_neighbors(v) + 0.2 * local_clustering_coefficient(v)
+- Tie-breaking: Break ties by preferring vertices with higher number_of_uncolored_neighbors(v), then higher saturation(v), and finally lower vertex ID.
+
+Heuristic #4:
+- Intuition: Balance the number of colors used in the neighborhood of each vertex, by considering the saturation and number of uncolored neighbors.
+- Formula: score(v) = 0.6 * saturation(v) + 0.4 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Break ties by preferring vertices with higher degree(v), then higher local_clustering_coefficient(v), and finally lower vertex ID.
+
+Heuristic #5:
+- Intuition: Prioritize vertices that are likely to be part of a long chain or a sparse subgraph, by considering their degree and two-hop neighbors.
+- Formula: score(v) = 0.4 * degree(v) + 0.4 * two_hop_neighbors(v) - 0.2 * local_clustering_coefficient(v)
+- Tie-breaking: Break ties by preferring vertices with higher number_of_uncolored_neighbors(v), then higher saturation(v), and finally lower vertex ID.
+
+Note that these heuristics are designed to be meaningfully different from each other, and are not simply reweightings of existing heuristics like DSATUR or RLF.

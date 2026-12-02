@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to improve the heuristic's performance on graphs with high clustering coefficients by placing a higher emphasis on the local clustering coefficient. Additionally, it incorporates the number of uncolored neighbors to better manage vertices with fewer yet highly interconnected neighbors, which could lead to more efficient color usage.
+- Formula: score(v) = 2 * saturation(v) + 1 * local_clustering_coefficient(v) + 0.5 * number_of_uncolored_neighbors(v)
+- Tie-breaking: In the case of a tie, prefer the vertex with the higher degree.
+
+Variant B:
+- Intuition: This variant seeks to address the heuristic's performance on graphs with high degree variability by emphasizing the degree of the vertex more strongly. It maintains the original focus on saturation but reduces the weight on local clustering to ensure it doesn't overly influence the decision in graphs where degree plays a more significant role.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * local_clustering_coefficient(v) + 1.5 * degree(v)
+- Tie-breaking: In the case of a tie, prefer the vertex with the higher number of two-hop neighbors.

@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526591-LJfHNO8qw0CRt8dMg5Zx",
+ "object": "chat.completion",
+ "created": 1795526591,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Heuristic #1:\n- Intuition: Prioritize vertices that are currently hardest to color (high saturation) and still strongly connected to the uncolored part of the graph.\n- Formula: score(v) = 10 * saturation(v) + 3 * number_of_uncolored_neighbors(v) + 1 * degree(v)\n- Tie-breaking: Higher saturation(v) → higher degree(v) → higher number_of_uncolored_neighbors(v) → lower vertex ID.\n\nHeuristic #2:\n- Intuition: Target vertices that are well-embedded in dense regions (high clustering) and have many neighbors, to quickly constrain tightly knit subgraphs.\n- Formula: score(v) = 5 * local_clustering_coefficient(v) + 0.1 * degree(v) + 0.2 * number_of_uncolored_neighbors(v)\n- Tie-breaking: Higher local_clustering_coefficient(v) → higher degree(v) → higher number_of_uncolored_neighbors(v) → lower vertex ID.\n\nHeuristic #3:\n- Intuition: Look ahead two hops to color vertices whose influence reaches far into the remaining uncolored territory.\n- Formula: score(v) = 0.05 * two_hop_neighbors(v) + 0.5 * number_of_uncolored_neighbors(v) + 0.2 * saturation(v)\n- Tie-breaking: Higher number_of_uncolored_neighbors(v) → higher saturation(v) → higher degree(v) → lower vertex ID.\n\nHeuristic #4:\n- Intuition: Balance immediate difficulty (saturation) with future impact on dense neighborhoods (clustering and degree).\n- Formula: score(v) = 4 * saturation(v) + 2 * local_clustering_coefficient(v) + 0.3 * degree(v)\n- Tie-breaking: Higher saturation(v) → higher local_clustering_coefficient(v) → higher degree(v) → lower vertex ID.\n\nHeuristic #5:\n- Intuition: Focus on vertices that sit at the “border” between many uncolored and colored vertices, emphasizing frontier control.\n- Formula: score(v) = 3 * number_of_uncolored_neighbors(v) + 2 * saturation(v) + 0.1 * two_hop_neighbors(v)\n- Tie-breaking: Higher number_of_uncolored_neighbors(v) → higher saturation(v) → higher degree(v) → lower vertex ID.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 399,
+  "completion_tokens": 485,
+  "total_tokens": 884,
+  "cost": 0.00534875,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00534875,
+   "upstream_inference_prompt_cost": 0.00049875,
+   "upstream_inference_completions_cost": 0.00485
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:23:17Z"
+ }
+}

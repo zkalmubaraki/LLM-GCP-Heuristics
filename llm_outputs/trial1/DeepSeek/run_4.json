@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526736-aCzGrOYW3GxR0OPCxJiw",
+ "object": "chat.completion",
+ "created": 1795526736,
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "provider": "SiliconFlow",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Here are five distinct vertex-ordering heuristics for graph coloring, adhering strictly to your constraints:\n\n---\n\n**Heuristic #1:**\n- Intuition: Prioritize vertices with high degree and high local clustering (dense neighborhoods), as they are likely to constrain many other vertices.\n- Formula: `score(v) = 2 * degree(v) + 1 * local_clustering_coefficient(v)`\n- Tie-breaking: Higher `saturation(v)`, then higher `degree(v)`, then lower vertex ID.\n\n---\n\n**Heuristic #2:**\n- Intuition: Favor vertices with many uncolored neighbors and high saturation to propagate constraints early.\n- Formula: `score(v) = 1.5 * saturation(v) + 1 * number_of_uncolored_neighbors(v)`\n- Tie-breaking: Higher `degree(v)`, then higher `local_clustering_coefficient(v)`, then lower vertex ID.\n\n---\n\n**Heuristic #3:**\n- Intuition: Prioritize vertices with many two-hop neighbors (influence over broader regions) and high clustering (local density).\n- Formula: `score(v) = 1 * two_hop_neighbors(v) + 2 * local_clustering_coefficient(v)`\n- Tie-breaking: Higher `number_of_uncolored_neighbors(v)`, then higher `degree(v)`, then lower vertex ID.\n\n---\n\n**Heuristic #4:**\n- Intuition: Balance saturation and two-hop influence to address both immediate and distant constraints.\n- Formula: `score(v) = 1 * saturation(v) + 1 * two_hop_neighbors(v)`\n- Tie-breaking: Higher `local_clustering_coefficient(v)`, then higher `degree(v)`, then lower vertex ID.\n\n---\n\n**Heuristic #5:**\n- Intuition: Focus on vertices with low local clustering (sparse neighborhoods) and high uncolored neighbors to reduce fragmentation.\n- Formula: `score(v) = 3 * number_of_uncolored_neighbors(v) - 1 * local_clustering_coefficient(v)`\n- Tie-breaking: Higher `degree(v)`, then higher `saturation(v)`, then lower vertex ID.\n\n--- \n\nAll heuristics use only linear combinations of the allowed features and avoid trivial reweightings of known algorithms. Tie-breaking rules rely on the permitted features in a fixed order.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 408,
+  "completion_tokens": 496,
+  "total_tokens": 904,
+  "cost": 0.000598,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000598,
+   "upstream_inference_prompt_cost": 0.000102,
+   "upstream_inference_completions_cost": 0.000496
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "deepseek/deepseek-chat-v3-0324",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:25:56Z"
+ }
+}

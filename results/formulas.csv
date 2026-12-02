@@ -1,0 +1,226 @@
+stage,model,run,idx,violation,expr,linear,err,fid
+trial1,Claude,1,0,False,-10*cc + sat + 3*twohop,True,,trial1|Claude|1|0
+trial1,Claude,1,1,False,0.5*deg + 5*sat + 2*ucn,True,,trial1|Claude|1|1
+trial1,Claude,1,2,False,15*cc + 4*deg + twohop,True,,trial1|Claude|1|2
+trial1,Claude,1,3,False,-3*sat + 2*twohop + 6*ucn,True,,trial1|Claude|1|3
+trial1,Claude,1,4,False,-20*cc + 5*deg + 3*ucn,True,,trial1|Claude|1|4
+trial1,Claude,2,0,False,deg + 10*sat + 2*twohop,True,,trial1|Claude|2|0
+trial1,Claude,2,1,False,100*cc + 5*ucn,True,,trial1|Claude|2|1
+trial1,Claude,2,2,False,3*twohop + 8*ucn,True,,trial1|Claude|2|2
+trial1,Claude,2,3,False,-20*cc + 3*deg + 15*sat,True,,trial1|Claude|2|3
+trial1,Claude,2,4,False,-30*cc + 5*twohop + 2*ucn,True,,trial1|Claude|2|4
+trial1,Claude,3,0,False,10*sat + 0.5*twohop,True,,trial1|Claude|3|0
+trial1,Claude,3,1,False,5*cc + 2*ucn,True,,trial1|Claude|3|1
+trial1,Claude,3,2,False,deg + 8*sat + 3*ucn,True,,trial1|Claude|3|2
+trial1,Claude,3,3,False,-5*cc + 2*twohop + ucn,True,,trial1|Claude|3|3
+trial1,Claude,3,4,False,deg + 6*sat + 0.3*twohop,True,,trial1|Claude|3|4
+trial1,Claude,4,0,False,10*sat + 3*ucn,True,,trial1|Claude|4|0
+trial1,Claude,4,1,False,5*cc + 0.1*twohop,True,,trial1|Claude|4|1
+trial1,Claude,4,2,False,2*deg - 5*sat + 0.2*twohop,True,,trial1|Claude|4|2
+trial1,Claude,4,3,False,-3*cc + 4*ucn,True,,trial1|Claude|4|3
+trial1,Claude,4,4,False,deg + 8*sat + 0.15*twohop,True,,trial1|Claude|4|4
+trial1,Claude,5,0,False,2*cc + 3*sat + twohop,True,,trial1|Claude|5|0
+trial1,Claude,5,1,False,-3*sat + 2*twohop + 5*ucn,True,,trial1|Claude|5|1
+trial1,Claude,5,2,False,3*cc + sat + 4*twohop,True,,trial1|Claude|5|2
+trial1,Claude,5,3,False,-2*cc + 3*deg + 4*sat,True,,trial1|Claude|5|3
+trial1,Claude,5,4,False,-4*cc + deg + 6*ucn,True,,trial1|Claude|5|4
+trial1,DeepSeek,1,0,False,2*cc + twohop,True,,trial1|DeepSeek|1|0
+trial1,DeepSeek,1,1,False,sat + 0.5*ucn,True,,trial1|DeepSeek|1|1
+trial1,DeepSeek,1,2,False,deg + ucn,True,,trial1|DeepSeek|1|2
+trial1,DeepSeek,1,3,False,-cc + twohop,True,,trial1|DeepSeek|1|3
+trial1,DeepSeek,1,4,False,deg - sat,True,,trial1|DeepSeek|1|4
+trial1,DeepSeek,2,0,False,cc + 2*ucn,True,,trial1|DeepSeek|2|0
+trial1,DeepSeek,2,1,False,3*sat + twohop,True,,trial1|DeepSeek|2|1
+trial1,DeepSeek,2,2,False,sat + ucn,True,,trial1|DeepSeek|2|2
+trial1,DeepSeek,2,3,False,-cc + deg,True,,trial1|DeepSeek|2|3
+trial1,DeepSeek,2,4,False,2*sat + twohop,True,,trial1|DeepSeek|2|4
+trial1,DeepSeek,3,0,False,2*cc + ucn,True,,trial1|DeepSeek|3|0
+trial1,DeepSeek,3,1,False,3*sat + twohop,True,,trial1|DeepSeek|3|1
+trial1,DeepSeek,3,2,False,deg + 2*sat - ucn,True,,trial1|DeepSeek|3|2
+trial1,DeepSeek,3,3,False,sat - 0.5*ucn,True,,trial1|DeepSeek|3|3
+trial1,DeepSeek,3,4,False,-cc + deg,True,,trial1|DeepSeek|3|4
+trial1,DeepSeek,4,0,False,cc + 2*deg,True,,trial1|DeepSeek|4|0
+trial1,DeepSeek,4,1,False,1.5*sat + ucn,True,,trial1|DeepSeek|4|1
+trial1,DeepSeek,4,2,False,2*cc + twohop,True,,trial1|DeepSeek|4|2
+trial1,DeepSeek,4,3,False,sat + twohop,True,,trial1|DeepSeek|4|3
+trial1,DeepSeek,4,4,False,-cc + 3*ucn,True,,trial1|DeepSeek|4|4
+trial1,DeepSeek,5,0,False,2*cc + twohop,True,,trial1|DeepSeek|5|0
+trial1,DeepSeek,5,1,False,deg + 0.5*ucn,True,,trial1|DeepSeek|5|1
+trial1,DeepSeek,5,2,False,3*sat + twohop,True,,trial1|DeepSeek|5|2
+trial1,DeepSeek,5,3,False,-cc + 2*ucn,True,,trial1|DeepSeek|5|3
+trial1,DeepSeek,5,4,False,1.5*deg + 0.5*twohop,True,,trial1|DeepSeek|5|4
+trial1,GPT-4o,1,0,False,2*deg + sat,True,,trial1|GPT-4o|1|0
+trial1,GPT-4o,1,1,False,twohop + ucn,True,,trial1|GPT-4o|1|1
+trial1,GPT-4o,1,2,False,cc + 2*sat,True,,trial1|GPT-4o|1|2
+trial1,GPT-4o,1,3,False,cc + twohop,True,,trial1|GPT-4o|1|3
+trial1,GPT-4o,1,4,False,deg + twohop,True,,trial1|GPT-4o|1|4
+trial1,GPT-4o,2,0,False,2*deg + twohop,True,,trial1|GPT-4o|2|0
+trial1,GPT-4o,2,1,False,3*sat + ucn,True,,trial1|GPT-4o|2|1
+trial1,GPT-4o,2,2,False,5*cc + deg,True,,trial1|GPT-4o|2|2
+trial1,GPT-4o,2,3,False,deg + 4*ucn,True,,trial1|GPT-4o|2|3
+trial1,GPT-4o,2,4,False,sat + 3*twohop,True,,trial1|GPT-4o|2|4
+trial1,GPT-4o,3,0,False,deg + 2*sat,True,,trial1|GPT-4o|3|0
+trial1,GPT-4o,3,1,False,twohop,True,,trial1|GPT-4o|3|1
+trial1,GPT-4o,3,2,False,cc + 3*ucn,True,,trial1|GPT-4o|3|2
+trial1,GPT-4o,3,3,False,2*cc + deg,True,,trial1|GPT-4o|3|3
+trial1,GPT-4o,3,4,False,sat + ucn,True,,trial1|GPT-4o|3|4
+trial1,GPT-4o,4,0,False,2*deg + 3*sat,True,,trial1|GPT-4o|4|0
+trial1,GPT-4o,4,1,False,sat + 4*ucn,True,,trial1|GPT-4o|4|1
+trial1,GPT-4o,4,2,False,5*cc + deg,True,,trial1|GPT-4o|4|2
+trial1,GPT-4o,4,3,False,3*cc + 2*twohop,True,,trial1|GPT-4o|4|3
+trial1,GPT-4o,4,4,False,2*twohop + ucn,True,,trial1|GPT-4o|4|4
+trial1,GPT-4o,5,0,False,3*cc + 2*deg,True,,trial1|GPT-4o|5|0
+trial1,GPT-4o,5,1,False,sat + 4*ucn,True,,trial1|GPT-4o|5|1
+trial1,GPT-4o,5,2,False,deg + 2*twohop,True,,trial1|GPT-4o|5|2
+trial1,GPT-4o,5,3,False,2*sat + twohop,True,,trial1|GPT-4o|5|3
+trial1,GPT-4o,5,4,False,3*cc + 2*ucn,True,,trial1|GPT-4o|5|4
+trial1,GPT-5.1,1,0,False,3*sat + ucn,True,,trial1|GPT-5.1|1|0
+trial1,GPT-5.1,1,1,False,twohop + 2*ucn,True,,trial1|GPT-5.1|1|1
+trial1,GPT-5.1,1,2,False,3*cc + deg + 4*sat,True,,trial1|GPT-5.1|1|2
+trial1,GPT-5.1,1,3,False,2*deg + twohop,True,,trial1|GPT-5.1|1|3
+trial1,GPT-5.1,1,4,False,-2*cc + 3*ucn,True,,trial1|GPT-5.1|1|4
+trial1,GPT-5.1,2,0,False,5*sat + ucn,True,,trial1|GPT-5.1|2|0
+trial1,GPT-5.1,2,1,False,10*cc + ucn,True,,trial1|GPT-5.1|2|1
+trial1,GPT-5.1,2,2,False,2*sat + 0.01*twohop,True,,trial1|GPT-5.1|2|2
+trial1,GPT-5.1,2,3,False,-5*cc + ucn,True,,trial1|GPT-5.1|2|3
+trial1,GPT-5.1,2,4,False,0.5*deg + 3*sat + 0.01*twohop,True,,trial1|GPT-5.1|2|4
+trial1,GPT-5.1,3,0,False,1.0*deg + 2.0*sat,True,,trial1|GPT-5.1|3|0
+trial1,GPT-5.1,3,1,False,1.5*sat + 0.5*twohop,True,,trial1|GPT-5.1|3|1
+trial1,GPT-5.1,3,2,False,2.0*cc + 1.0*ucn,True,,trial1|GPT-5.1|3|2
+trial1,GPT-5.1,3,3,False,-1.0*cc + 1.0*deg,True,,trial1|GPT-5.1|3|3
+trial1,GPT-5.1,3,4,False,0.5*twohop + 1.0*ucn,True,,trial1|GPT-5.1|3|4
+trial1,GPT-5.1,4,0,False,deg + 10*sat + 3*ucn,True,,trial1|GPT-5.1|4|0
+trial1,GPT-5.1,4,1,False,5*cc + 0.1*deg + 0.2*ucn,True,,trial1|GPT-5.1|4|1
+trial1,GPT-5.1,4,2,False,0.2*sat + 0.05*twohop + 0.5*ucn,True,,trial1|GPT-5.1|4|2
+trial1,GPT-5.1,4,3,False,2*cc + 0.3*deg + 4*sat,True,,trial1|GPT-5.1|4|3
+trial1,GPT-5.1,4,4,False,2*sat + 0.1*twohop + 3*ucn,True,,trial1|GPT-5.1|4|4
+trial1,GPT-5.1,5,0,False,deg + 3*sat,True,,trial1|GPT-5.1|5|0
+trial1,GPT-5.1,5,1,False,2*sat + 2*ucn,True,,trial1|GPT-5.1|5|1
+trial1,GPT-5.1,5,2,False,2*cc + 0.01*deg,True,,trial1|GPT-5.1|5|2
+trial1,GPT-5.1,5,3,False,0.5*twohop + ucn,True,,trial1|GPT-5.1|5|3
+trial1,GPT-5.1,5,4,False,-cc + deg,True,,trial1|GPT-5.1|5|4
+trial1,LLaMA,1,0,False,0.6*deg + 0.4*ucn,True,,trial1|LLaMA|1|0
+trial1,LLaMA,1,1,False,0.7*cc + 0.3*twohop,True,,trial1|LLaMA|1|1
+trial1,LLaMA,1,2,False,0.8*sat + 0.2*ucn,True,,trial1|LLaMA|1|2
+trial1,LLaMA,1,3,False,0.5*deg + 0.5*twohop,True,,trial1|LLaMA|1|3
+trial1,LLaMA,1,4,False,0.3*cc + 0.4*deg + 0.3*sat,True,,trial1|LLaMA|1|4
+trial1,LLaMA,2,0,False,0.5*cc + 2*deg,True,,trial1|LLaMA|2|0
+trial1,LLaMA,2,1,False,1.5*twohop + 0.75*ucn,True,,trial1|LLaMA|2|1
+trial1,LLaMA,2,2,False,deg - 0.25*sat,True,,trial1|LLaMA|2|2
+trial1,LLaMA,2,3,False,1.25*cc + 0.75*ucn,True,,trial1|LLaMA|2|3
+trial1,LLaMA,2,4,False,0.8*deg - 0.2*sat + 1.2*twohop,True,,trial1|LLaMA|2|4
+trial1,LLaMA,3,0,False,3*cc + 2*deg,True,,trial1|LLaMA|3|0
+trial1,LLaMA,3,1,False,deg + 3*ucn,True,,trial1|LLaMA|3|1
+trial1,LLaMA,3,2,False,1.5*deg + 2*sat + 0.5*twohop,True,,trial1|LLaMA|3|2
+trial1,LLaMA,3,3,False,2*cc + deg + 2*ucn,True,,trial1|LLaMA|3|3
+trial1,LLaMA,3,4,False,deg + 2.5*sat + 1.5*twohop,True,,trial1|LLaMA|3|4
+trial1,LLaMA,4,0,False,0.3*cc + 0.7*deg,True,,trial1|LLaMA|4|0
+trial1,LLaMA,4,1,False,0.2*deg + 0.8*ucn,True,,trial1|LLaMA|4|1
+trial1,LLaMA,4,2,False,0.2*cc + 0.5*deg + 0.3*twohop,True,,trial1|LLaMA|4|2
+trial1,LLaMA,4,3,False,0.6*sat + 0.4*ucn,True,,trial1|LLaMA|4|3
+trial1,LLaMA,4,4,False,-0.2*cc + 0.4*deg + 0.4*twohop,True,,trial1|LLaMA|4|4
+trial1,LLaMA,5,0,False,cc + 2*deg,True,,trial1|LLaMA|5|0
+trial1,LLaMA,5,1,False,deg + 3*ucn,True,,trial1|LLaMA|5|1
+trial1,LLaMA,5,2,False,deg + 2*sat,True,,trial1|LLaMA|5|2
+trial1,LLaMA,5,3,False,deg + 2*twohop,True,,trial1|LLaMA|5|3
+trial1,LLaMA,5,4,False,-cc + deg + sat,True,,trial1|LLaMA|5|4
+refine1,Claude,1,0,False,-8*cc + 5*deg + 15*sat + twohop,True,,refine1|Claude|1|0
+refine1,Claude,1,1,False,-4*cc + 7*deg + 18*sat + 2*ucn,True,,refine1|Claude|1|1
+refine1,Claude,2,0,False,-8*cc + 2*deg + 25*sat + 0.5*twohop,True,,refine1|Claude|2|0
+refine1,Claude,2,1,False,-5*cc + deg + 30*sat + 5*ucn,True,,refine1|Claude|2|1
+refine1,Claude,3,0,False,-10*cc + 4*deg + 20*sat + 0.5*twohop,True,,refine1|Claude|3|0
+refine1,Claude,3,1,False,-5*cc + 25*sat + twohop + 5*ucn,True,,refine1|Claude|3|1
+refine1,Claude,4,0,False,-8*cc + 2*deg + 25*sat + twohop,True,,refine1|Claude|4|0
+refine1,Claude,4,1,False,-5*cc + 2*deg + 30*sat + 5*ucn,True,,refine1|Claude|4|1
+refine1,Claude,5,0,False,-10*cc + 6*deg + 15*sat + twohop,True,,refine1|Claude|5|0
+refine1,Claude,5,1,False,-5*cc + 8*deg + 15*sat + 2*ucn,True,,refine1|Claude|5|1
+refine1,DeepSeek,1,0,False,2*cc + 0.5*deg + 3*sat - 0.5*ucn,True,,refine1|DeepSeek|1|0
+refine1,DeepSeek,1,1,False,deg + 2.5*sat + 0.8*twohop - ucn,True,,refine1|DeepSeek|1|1
+refine1,DeepSeek,2,0,False,0.1*cc + deg + 3*sat + 0.01*twohop - 0.5*ucn,True,,refine1|DeepSeek|2|0
+refine1,DeepSeek,2,1,False,0.5*deg + 4*sat + 0.05*twohop - 0.1*ucn,True,,refine1|DeepSeek|2|1
+refine1,DeepSeek,3,0,False,2*cc + deg + 3*sat - ucn,True,,refine1|DeepSeek|3|0
+refine1,DeepSeek,3,1,False,0.5*deg + 3*sat + twohop - 0.5*ucn,True,,refine1|DeepSeek|3|1
+refine1,DeepSeek,4,0,True,deg*(cc + 1) + 2*sat - ucn,False,,refine1|DeepSeek|4|0
+refine1,DeepSeek,4,1,True,deg + 2*sat + 0.5*twohop - ucn,True,,refine1|DeepSeek|4|1
+refine1,DeepSeek,5,0,False,0.5*cc + 2*deg + sat - 2*ucn,True,,refine1|DeepSeek|5|0
+refine1,DeepSeek,5,1,False,deg + sat + 0.3*twohop - ucn,True,,refine1|DeepSeek|5|1
+refine1,GPT-4o,1,0,False,0.5*cc + 0.5*deg + 2*sat,True,,refine1|GPT-4o|1|0
+refine1,GPT-4o,1,1,False,0.5*cc + 3*sat + 0.5*twohop,True,,refine1|GPT-4o|1|1
+refine1,GPT-4o,2,0,False,cc + 2*sat + 0.5*ucn,True,,refine1|GPT-4o|2|0
+refine1,GPT-4o,2,1,False,0.5*cc + 1.5*deg + 2*sat,True,,refine1|GPT-4o|2|1
+refine1,GPT-4o,3,0,False,0.5*cc + 2*sat + 1.5*ucn,True,,refine1|GPT-4o|3|0
+refine1,GPT-4o,3,1,False,0.5*cc + 2*sat + twohop,True,,refine1|GPT-4o|3|1
+refine1,GPT-4o,4,0,False,cc + 3*deg + 2*sat,True,,refine1|GPT-4o|4|0
+refine1,GPT-4o,4,1,False,deg + 2*sat + twohop,True,,refine1|GPT-4o|4|1
+refine1,GPT-4o,5,0,False,0.5*cc + 0.5*deg + 2*sat + 0.75*ucn,True,,refine1|GPT-4o|5|0
+refine1,GPT-4o,5,1,False,0.5*cc + 2*sat + 0.5*twohop,True,,refine1|GPT-4o|5|1
+refine1,GPT-5.1,1,0,True,-0.5*cc + 0.25*deg + 5.0*sat,True,,refine1|GPT-5.1|1|0
+refine1,GPT-5.1,1,1,True,0.15*deg + 4.5*sat + 0.01*twohop + 0.6*ucn,True,,refine1|GPT-5.1|1|1
+refine1,GPT-5.1,2,0,True,0.8*cc + 0.1*deg + 6.0*sat + 0.004*twohop + 0.2*ucn,True,,refine1|GPT-5.1|2|0
+refine1,GPT-5.1,2,1,True,0.15*deg + 5.0*sat + 0.003*twohop + 0.4*ucn,True,,refine1|GPT-5.1|2|1
+refine1,GPT-5.1,3,0,True,1.0*cc + 0.15*deg + 5.0*sat + 0.2*ucn,True,,refine1|GPT-5.1|3|0
+refine1,GPT-5.1,3,1,True,0.8*cc + 0.1*deg + 5.0*sat + 0.002*twohop + 0.15*ucn,True,,refine1|GPT-5.1|3|1
+refine1,GPT-5.1,4,0,True,0.1*cc + 0.2*deg + 6.0*sat + 0.002*twohop + 0.15*ucn,True,,refine1|GPT-5.1|4|0
+refine1,GPT-5.1,4,1,True,0.05*cc + 0.25*deg + 5.0*sat + 0.004*twohop + 0.25*ucn,True,,refine1|GPT-5.1|4|1
+refine1,GPT-5.1,5,0,True,1.0*cc + 0.25*deg + 6.0*sat + 0.002*twohop,True,,refine1|GPT-5.1|5|0
+refine1,GPT-5.1,5,1,True,0.5*cc + 0.15*deg + 5.0*sat + 0.004*twohop + 0.6*ucn,True,,refine1|GPT-5.1|5|1
+refine1,LLaMA,1,0,False,0.05*cc + 0.9*sat + 0.05*ucn,True,,refine1|LLaMA|1|0
+refine1,LLaMA,1,1,False,0.8*sat - 0.05*twohop + 0.15*ucn,True,,refine1|LLaMA|1|1
+refine1,LLaMA,2,0,False,-0.1*cc + 0.2*deg + 0.7*sat + 0.1,True,,refine1|LLaMA|2|0
+refine1,LLaMA,2,1,False,0.6*sat + 0.2*twohop + 0.2*ucn,True,,refine1|LLaMA|2|1
+refine1,LLaMA,3,0,False,0.1*cc + 0.1*deg + 0.6*sat + 0.2*ucn,True,,refine1|LLaMA|3|0
+refine1,LLaMA,3,1,False,0.05*deg + 0.7*sat + 0.05*twohop + 0.2*ucn,True,,refine1|LLaMA|3|1
+refine1,LLaMA,4,0,False,-0.2*cc + 0.6*sat + 0.2*ucn + 0.2,True,,refine1|LLaMA|4|0
+refine1,LLaMA,4,1,False,0.7*sat + 0.1*twohop/(deg + 1) + 0.2*ucn,False,,refine1|LLaMA|4|1
+refine1,LLaMA,5,0,False,0.1*cc + 0.2*deg + 0.7*sat,True,,refine1|LLaMA|5|0
+refine1,LLaMA,5,1,False,0.6*sat + 0.2*twohop + 0.2*ucn,True,,refine1|LLaMA|5|1
+refine2b,Claude,1,0,False,-2*cc + 2*deg + 30*sat + twohop + 8*ucn,True,,refine2b|Claude|1|0
+refine2b,Claude,1,1,False,-cc + deg + 35*sat + 3*twohop + 6*ucn,True,,refine2b|Claude|1|1
+refine2b,Claude,2,0,False,-cc + 2*deg + 35*sat + twohop + 6*ucn,True,,refine2b|Claude|2|0
+refine2b,Claude,2,1,False,-0.5*cc + deg + 40*sat + 2*twohop + 7*ucn,True,,refine2b|Claude|2|1
+refine2b,Claude,3,0,False,-2*cc + 3*deg + 40*sat + 0.5*twohop + 6*ucn,True,,refine2b|Claude|3|0
+refine2b,Claude,3,1,False,-0.5*cc + 4*deg + 35*sat + twohop + 6*ucn,True,,refine2b|Claude|3|1
+refine2b,Claude,4,0,False,-cc + 2*deg + 30*sat + twohop + 6*ucn,True,,refine2b|Claude|4|0
+refine2b,Claude,4,1,False,4*deg + 30*sat + 0.5*twohop + 7*ucn,True,,refine2b|Claude|4|1
+refine2b,Claude,5,0,False,-2*cc + 2*deg + 35*sat + twohop + 8*ucn,True,,refine2b|Claude|5|0
+refine2b,Claude,5,1,False,deg + 40*sat + 3*twohop + 10*ucn,True,,refine2b|Claude|5|1
+refine2b,DeepSeek,1,0,False,cc + 0.3*deg + 4*sat + 0.5*twohop - 0.3*ucn,True,,refine2b|DeepSeek|1|0
+refine2b,DeepSeek,1,1,False,0.2*deg + 5*sat + twohop - 0.1*ucn,True,,refine2b|DeepSeek|1|1
+refine2b,DeepSeek,2,0,False,cc + 1.0*deg + 4*sat + 0.5*twohop - 0.3*ucn,True,,refine2b|DeepSeek|2|0
+refine2b,DeepSeek,2,1,False,3*cc + 0.5*deg + 5*sat - 0.2*twohop - 0.1*ucn,True,,refine2b|DeepSeek|2|1
+refine2b,DeepSeek,3,0,True,cc + 0.5*deg + 4*sat + 0.3*twohop - 0.5*ucn,True,,refine2b|DeepSeek|3|0
+refine2b,DeepSeek,3,1,True,0.5*cc + 0.3*deg + 5*sat + 0.2*twohop - ucn,True,,refine2b|DeepSeek|3|1
+refine2b,DeepSeek,4,0,True,cc + 0.3*deg + 4*sat + 0.2*twohop - 0.3*ucn,True,,refine2b|DeepSeek|4|0
+refine2b,DeepSeek,4,1,True,0.5*cc + 0.1*deg + 5*sat + 0.2*ucn,True,,refine2b|DeepSeek|4|1
+refine2b,DeepSeek,5,0,False,1.5*cc + 0.3*deg + 4*sat - 0.3*ucn,True,,refine2b|DeepSeek|5|0
+refine2b,DeepSeek,5,1,False,cc + 0.2*deg + 5*sat + 0.5*twohop,True,,refine2b|DeepSeek|5|1
+refine2b,GPT-4o,1,0,False,1.5*cc + 0.5*deg + 2*sat,True,,refine2b|GPT-4o|1|0
+refine2b,GPT-4o,1,1,False,0.5*cc + 2*sat + 0.5*ucn,True,,refine2b|GPT-4o|1|1
+refine2b,GPT-4o,2,0,False,2*deg + 3*sat + 0.5*twohop,True,,refine2b|GPT-4o|2|0
+refine2b,GPT-4o,2,1,False,1.5*cc + 2*sat + ucn,True,,refine2b|GPT-4o|2|1
+refine2b,GPT-4o,3,0,False,0.5*cc + 1.5*deg + 2*sat + 1.5*ucn,True,,refine2b|GPT-4o|3|0
+refine2b,GPT-4o,3,1,False,cc + 0.5*deg + 2*sat + twohop,True,,refine2b|GPT-4o|3|1
+refine2b,GPT-4o,4,0,False,2*deg + 3*sat + ucn,True,,refine2b|GPT-4o|4|0
+refine2b,GPT-4o,4,1,False,deg + 2*sat + twohop,True,,refine2b|GPT-4o|4|1
+refine2b,GPT-4o,5,0,False,cc + 1.5*deg + 2*sat + 0.5*ucn,True,,refine2b|GPT-4o|5|0
+refine2b,GPT-4o,5,1,False,cc + deg + 2*sat + 0.5*twohop,True,,refine2b|GPT-4o|5|1
+refine2b,GPT-5.1,1,0,True,0.1*cc + 0.4*deg + 7.5*sat + 0.0015*twohop + 0.4*ucn,True,,refine2b|GPT-5.1|1|0
+refine2b,GPT-5.1,1,1,True,0.2*cc + 0.3*deg + 6.5*sat + 0.001*twohop + 0.8*ucn,True,,refine2b|GPT-5.1|1|1
+refine2b,GPT-5.1,2,0,True,0.5*cc + 0.2*deg + 8.0*sat + 0.001*twohop + 1.5*ucn,True,,refine2b|GPT-5.1|2|0
+refine2b,GPT-5.1,2,1,True,0.2*cc + 0.4*deg + 7.0*sat + 0.0025*twohop + 1.0*ucn,True,,refine2b|GPT-5.1|2|1
+refine2b,GPT-5.1,3,0,True,1.5*cc + 0.15*deg + 8.0*sat + 0.0015*twohop,True,,refine2b|GPT-5.1|3|0
+refine2b,GPT-5.1,3,1,True,0.8*cc + 0.1*deg + 7.0*sat + 0.003*twohop + 0.4*ucn,True,,refine2b|GPT-5.1|3|1
+refine2b,GPT-5.1,4,0,True,0.5*cc + 0.75*deg + 8.0*sat + 0.001*twohop + 0.5*ucn,True,,refine2b|GPT-5.1|4|0
+refine2b,GPT-5.1,4,1,True,0.25*cc + 0.5*deg + 10.0*sat + 1.0*ucn,True,,refine2b|GPT-5.1|4|1
+refine2b,GPT-5.1,5,0,True,0.5*cc + 0.15*deg + 8.0*sat + 0.0015*twohop + 0.1*ucn,True,,refine2b|GPT-5.1|5|0
+refine2b,GPT-5.1,5,1,True,0.25*cc + 0.35*deg + 7.0*sat + 0.003*twohop + 0.15*ucn,True,,refine2b|GPT-5.1|5|1
+refine2b,LLaMA,1,0,False,0.1*cc + 0.8*sat + 0.1*ucn,True,,refine2b|LLaMA|1|0
+refine2b,LLaMA,1,1,False,0.05*cc + 0.85*sat + 0.05*twohop + 0.05*ucn,True,,refine2b|LLaMA|1|1
+refine2b,LLaMA,2,0,False,0.05*cc + 0.8*sat + 0.05*twohop + 0.1*ucn,True,,refine2b|LLaMA|2|0
+refine2b,LLaMA,2,1,False,0.2*cc + 0.05*deg + 0.7*sat + 0.05*ucn,True,,refine2b|LLaMA|2|1
+refine2b,LLaMA,3,0,False,0.1*cc + 0.05*deg + 0.5*sat + 0.2*twohop + 0.15*ucn,True,,refine2b|LLaMA|3|0
+refine2b,LLaMA,3,1,False,0.1*cc + 0.6*sat + 0.05*twohop + 0.25*ucn,True,,refine2b|LLaMA|3|1
+refine2b,LLaMA,4,0,False,0.05*cc + 0.05*deg + 0.8*sat + 0.1*ucn,True,,refine2b|LLaMA|4|0
+refine2b,LLaMA,4,1,False,0.05*cc + 0.05*deg + 0.7*sat + 0.05*twohop + 0.15*ucn,True,,refine2b|LLaMA|4|1
+refine2b,LLaMA,5,0,False,0.1*cc + 0.8*sat + 0.1*ucn,True,,refine2b|LLaMA|5|0
+refine2b,LLaMA,5,1,False,0.05*cc + 0.05*deg + 0.7*sat + 0.2*ucn,True,,refine2b|LLaMA|5|1

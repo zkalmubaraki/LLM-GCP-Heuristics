@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702811-aBmzaUHk7eYD6OQQeuxS",
+ "object": "chat.completion",
+ "created": 1795702811,
+ "model": "anthropic/claude-sonnet-4.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "Looking at the failure patterns, I notice:\n\n1. **BA large graphs (0/4 wins)**: The heuristic struggles with scale-free networks having high-degree hubs. The current formula may not prioritize hubs early enough.\n\n2. **WS medium/large gaps**: These regular, high-clustering graphs need different treatment. The negative clustering coefficient may be counterproductive here.\n\n3. **ER medium gaps**: Dense random graphs with moderate degree variation need better saturation/degree balance.\n\nThe current formula works well on small graphs and some medium graphs, suggesting the coefficients need adjustment for scale and graph structure characteristics.\n\n**Variant A:**\n- Intuition: Increase the weight on saturation (the core DSATUR principle) and reduce the penalty on clustering. For BA graphs with hubs, boost the degree term to ensure high-degree vertices are prioritized earlier. Add two_hop_neighbors to better handle dense graphs where local structure matters. The key insight is that saturation should dominate more strongly, especially as graphs scale up.\n- Formula: score(v) = 40 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 2 * local_clustering_coefficient(v) + 3 * degree(v) + 0.5 * two_hop_neighbors(v)\n- Tie-breaking: In case of equal scores, prioritize by degree(v) descending, then by vertex ID ascending.\n\n**Variant B:**\n- Intuition: The failures suggest that the clustering penalty is too aggressive for WS graphs and that degree needs more emphasis for BA hubs. This variant nearly eliminates the clustering penalty (keeping just a tiny negative weight to break ties favorably) and significantly boosts degree relative to the original. It also adds two_hop_neighbors with a small positive weight to help with dense ER graphs where second-order connectivity matters. The saturation term remains dominant but is balanced better with structural features.\n- Formula: score(v) = 35 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 0.5 * local_clustering_coefficient(v) + 4 * degree(v) + 1 * two_hop_neighbors(v)\n- Tie-breaking: In case of equal scores, prioritize by number_of_uncolored_neighbors(v) descending, then by vertex ID ascending.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1283,
+  "completion_tokens": 550,
+  "total_tokens": 1833,
+  "cost": 0.012099,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.012099,
+   "upstream_inference_prompt_cost": 0.003849,
+   "upstream_inference_completions_cost": 0.00825
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "anthropic/claude-sonnet-4.5",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/Claude.txt",
+  "utc": "2026-11-26T14:20:27Z"
+ }
+}

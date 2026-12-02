@@ -1,0 +1,25 @@
+Looking at the failure patterns, I notice:
+
+1. **BA large graphs**: All 4 failures are on large BA graphs with high degree variation (CV 1.16-1.28) and very low clustering (0.011-0.012). The current heuristic penalizes clustering, but when clustering is already near-zero, this penalty is ineffective.
+
+2. **ER medium/large graphs**: 5 failures on denser ER graphs (degrees 34-66) with moderate degree variation (CV 0.12-0.16) and low clustering (0.020-0.050). These graphs need stronger saturation priority.
+
+3. **Pattern**: The current formula works well on small graphs and WS graphs (high clustering), but struggles with:
+   - Large BA graphs where hub structure dominates
+   - Medium-to-large ER graphs where density creates complex saturation patterns
+
+The key insight: DSATUR's pure saturation-first approach excels when graphs are dense or have complex degree distributions. We need to boost saturation's influence relative to other features, especially at scale.
+
+---
+
+**Variant A:**
+- **Intuition**: Increase saturation dominance significantly to handle dense ER graphs and large BA graphs better. Reduce clustering penalty since it's ineffective on low-clustering graphs anyway. Add two_hop_neighbors to help distinguish vertices in dense regions where local structure matters. This makes the heuristic more DSATUR-like while retaining degree-based refinement.
+- **Formula**: score(v) = 25 * saturation(v) - 8 * local_clustering_coefficient(v) + 2 * degree(v) + 1 * two_hop_neighbors(v)
+- **Tie-breaking**: highest degree, then lowest clustering coefficient
+
+---
+
+**Variant B:**
+- **Intuition**: Make saturation even more dominant (closer to pure DSATUR) but use number_of_uncolored_neighbors as a secondary signal that naturally decreases as coloring progresses. This helps prioritize constrained vertices in dense graphs. Keep minimal clustering penalty and degree boost. The uncolored neighbors feature helps handle the dynamic nature of medium/large graph coloring where the remaining subgraph structure evolves significantly.
+- **Formula**: score(v) = 30 * saturation(v) + 5 * number_of_uncolored_neighbors(v) - 5 * local_clustering_coefficient(v) + 2 * degree(v)
+- **Tie-breaking**: highest number_of_uncolored_neighbors, then highest degree

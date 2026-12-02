@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526787-IswjoMFVYAw5oFrt0kMf",
+ "object": "chat.completion",
+ "created": 1795526787,
+ "model": "meta-llama/llama-3.1-70b-instruct",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "\n\nHere are five different vertex-ordering heuristics for the graph coloring problem:\n\nHeuristic #1:\n- Intuition: Prioritize vertices with high degree and high local clustering coefficient, as they are likely to be part of a dense community.\n- Formula: score(v) = 2 * degree(v) + 3 * local_clustering_coefficient(v)\n- Tie-breaking: Break ties by choosing the vertex with the highest saturation(v), then by the highest number_of_uncolored_neighbors(v), and finally by the highest vertex ID.\n\nHeuristic #2:\n- Intuition: Focus on vertices with many uncolored neighbors, as coloring them first can help reduce the number of colors needed.\n- Formula: score(v) = 3 * number_of_uncolored_neighbors(v) + degree(v)\n- Tie-breaking: Break ties by choosing the vertex with the highest local_clustering_coefficient(v), then by the highest saturation(v), and finally by the lowest vertex ID.\n\nHeuristic #3:\n- Intuition: Balance the importance of degree and saturation by using a weighted sum, and add a bonus for vertices with many two-hop neighbors.\n- Formula: score(v) = 1.5 * degree(v) + 2 * saturation(v) + 0.5 * two_hop_neighbors(v)\n- Tie-breaking: Break ties by choosing the vertex with the highest number_of_uncolored_neighbors(v), then by the highest local_clustering_coefficient(v), and finally by the highest vertex ID.\n\nHeuristic #4:\n- Intuition: Prioritize vertices that are part of a dense community (high local clustering coefficient) and have many uncolored neighbors.\n- Formula: score(v) = 2 * local_clustering_coefficient(v) + 2 * number_of_uncolored_neighbors(v) + degree(v)\n- Tie-breaking: Break ties by choosing the vertex with the highest saturation(v), then by the highest two_hop_neighbors(v), and finally by the lowest vertex ID.\n\nHeuristic #5:\n- Intuition: Use a weighted sum of degree, saturation, and two-hop neighbors, with a higher weight on saturation to encourage early coloring of vertices with many colored neighbors.\n- Formula: score(v) = degree(v) + 2.5 * saturation(v) + 1.5 * two_hop_neighbors(v)\n- Tie-breaking: Break ties by choosing the vertex with the highest number_of_uncolored_neighbors(v), then by the highest local_clustering_coefficient(v), and finally by the highest vertex ID.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 412,
+  "completion_tokens": 516,
+  "total_tokens": 928,
+  "cost": 0.00066816,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00066816,
+   "upstream_inference_prompt_cost": 0.00029664,
+   "upstream_inference_completions_cost": 0.00037152
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "meta-llama/llama-3.1-70b-instruct",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:26:32Z"
+ }
+}

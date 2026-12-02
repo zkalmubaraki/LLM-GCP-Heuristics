@@ -1,0 +1,19 @@
+Looking at the performance data, I notice:
+
+1. **Main weakness**: Large BA graphs (0/4 wins) - these have high degree variation (CV ~1.16-1.28) and very low clustering (~0.011-0.017)
+2. **Secondary weakness**: Medium ER graphs (3/8 wins) - moderate degree variation (CV ~0.14-0.16) and low clustering (~0.050)
+3. **Strengths to preserve**: Small graphs across all types, medium BA graphs, large WS and ER graphs
+
+The current formula penalizes clustering heavily (-20 coefficient), which hurts on low-clustering graphs where this feature provides little discrimination. The gaps are all small (1 color difference), suggesting we need fine-tuning rather than radical changes.
+
+For BA graphs, the issue is likely that high-degree hubs need early coloring, but the current formula's degree weight (3) is too weak relative to saturation (15). For ER graphs with uniform degree distribution, we need better tie-breaking among similarly-saturated vertices.
+
+**Variant A:**
+- Intuition: Increase degree weight to better prioritize high-degree vertices in scale-free networks (BA), while reducing the clustering penalty that provides little value in sparse graphs. Add two_hop_neighbors to help differentiate vertices in dense uniform graphs (ER) where local structure matters.
+- Formula: score(v) = 15 * saturation(v) - 10 * local_clustering_coefficient(v) + 6 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: Prefer higher degree, then higher two_hop_neighbors
+
+**Variant B:**
+- Intuition: Strengthen degree influence even more for hub prioritization in BA graphs, while keeping saturation dominant. Reduce clustering penalty to near-zero since it actively hurts on the problem graphs (all have very low clustering). Use number_of_uncolored_neighbors as a dynamic feature that naturally decreases as coloring progresses, helping with endgame decisions.
+- Formula: score(v) = 15 * saturation(v) - 5 * local_clustering_coefficient(v) + 8 * degree(v) + 2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Prefer higher degree, then higher number_of_uncolored_neighbors

@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526597-ll20so7nREcuRP2lOwm9",
+ "object": "chat.completion",
+ "created": 1795526597,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Heuristic #1:\n- Intuition: Prioritize vertices that are both highly saturated and highly connected, so we quickly handle hard-to-color dense regions.\n- Formula: score(v) = 3 * saturation(v) + 1 * degree(v)\n- Tie-breaking: Higher saturation(v), then higher degree(v), then smaller vertex ID.\n\nHeuristic #2:\n- Intuition: Focus on vertices that still influence many uncolored neighbors, emphasizing active constraint propagation from already-colored surroundings.\n- Formula: score(v) = 2 * saturation(v) + 2 * number_of_uncolored_neighbors(v)\n- Tie-breaking: Higher number_of_uncolored_neighbors(v), then higher saturation(v), then smaller vertex ID.\n\nHeuristic #3:\n- Intuition: Target vertices that sit in dense local clusters, as coloring them early can simplify tightly-knit subgraphs.\n- Formula: score(v) = 2 * local_clustering_coefficient(v) + 0.01 * degree(v)\n- Tie-breaking: Higher local_clustering_coefficient(v), then higher degree(v), then smaller vertex ID.\n\nHeuristic #4:\n- Intuition: Aim at vertices with wide two-hop reach and many uncolored neighbors, to quickly reduce future conflicts over a larger neighborhood.\n- Formula: score(v) = 0.5 * two_hop_neighbors(v) + 1 * number_of_uncolored_neighbors(v)\n- Tie-breaking: Higher number_of_uncolored_neighbors(v), then higher two_hop_neighbors(v), then smaller vertex ID.\n\nHeuristic #5:\n- Intuition: Prefer vertices that are simultaneously central in the local structure (high degree) and sit in less clustered regions (to break bridges between communities early).\n- Formula: score(v) = 1 * degree(v) - 1 * local_clustering_coefficient(v)\n- Tie-breaking: Higher degree(v), then lower local_clustering_coefficient(v), then smaller vertex ID.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 399,
+  "completion_tokens": 401,
+  "total_tokens": 800,
+  "cost": 0.00450875,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00450875,
+   "upstream_inference_prompt_cost": 0.00049875,
+   "upstream_inference_completions_cost": 0.00401
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:23:22Z"
+ }
+}

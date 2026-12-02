@@ -1,0 +1,21 @@
+
+
+After analyzing the failures of the original heuristic, I propose two refined variants that address the weaknesses while maintaining its strengths.
+
+**Variant A:**
+
+* Intuition: Increase the importance of saturation and local clustering coefficient in dense graphs, while maintaining the balance with degree and number of uncolored neighbors.
+* Formula: score(v) = 0.8 * saturation(v) + 0.1 * number_of_uncolored_neighbors(v) + 0.05 * local_clustering_coefficient(v) + 0.05 * degree(v)
+* Tie-breaking: In case of a tie, choose the vertex with the highest degree.
+
+The intuition behind Variant A is to increase the weight of saturation and local clustering coefficient, which are more informative in dense graphs. This should help in the cases where the original heuristic used more colors than DSATUR, especially in the WS medium and small graphs.
+
+**Variant B:**
+
+* Intuition: Introduce two-hop neighbors as a feature to capture the global structure of the graph, while keeping the balance with local features.
+* Formula: score(v) = 0.7 * saturation(v) + 0.15 * number_of_uncolored_neighbors(v) + 0.05 * local_clustering_coefficient(v) + 0.05 * degree(v) + 0.05 * two_hop_neighbors(v)
+* Tie-breaking: In case of a tie, choose the vertex with the highest saturation.
+
+The intuition behind Variant B is to incorporate two-hop neighbors as a feature to capture the global structure of the graph. This should help in the cases where the original heuristic failed to consider the broader neighborhood, especially in the large BA and ER graphs.
+
+Both variants maintain the strengths of the original heuristic while addressing its weaknesses. Variant A focuses on dense graphs, while Variant B introduces a global feature to capture the broader structure of the graph.

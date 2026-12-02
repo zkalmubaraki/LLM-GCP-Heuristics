@@ -1,0 +1,21 @@
+
+
+After analyzing the failures of the original heuristic, I propose the following two refined variants:
+
+**Variant A:**
+
+* Intuition: This variant aims to prioritize vertices with high saturation and degree, while also considering the local clustering coefficient to avoid over-coloring in densely connected regions.
+* Formula: score(v) = 0.7 * saturation(v) + 0.2 * degree(v) + 0.1 * (1 - local_clustering_coefficient(v))
+* Tie-breaking: In case of a tie, choose the vertex with the highest number_of_uncolored_neighbors(v).
+
+The idea behind this variant is to maintain a balance between the original heuristic's focus on saturation and the need to consider the vertex's degree and local clustering coefficient. By penalizing vertices with high local clustering coefficients, we aim to reduce over-coloring in densely connected regions.
+
+**Variant B:**
+
+* Intuition: This variant focuses on the long-range connectivity of vertices, incorporating the two-hop neighbors feature to identify vertices that are likely to be part of a larger, more complex structure.
+* Formula: score(v) = 0.6 * saturation(v) + 0.2 * number_of_uncolored_neighbors(v) + 0.2 * two_hop_neighbors(v)
+* Tie-breaking: In case of a tie, choose the vertex with the highest degree(v).
+
+The idea behind this variant is to identify vertices that are not only locally constrained but also part of a larger, more complex structure. By incorporating the two-hop neighbors feature, we aim to prioritize vertices that are more likely to be part of a larger clique or community, and thus require more colors.
+
+Both variants aim to address the failures of the original heuristic while maintaining its strengths, and can be evaluated against the same benchmark graphs to assess their performance.

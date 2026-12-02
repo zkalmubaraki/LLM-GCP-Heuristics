@@ -1,0 +1,18 @@
+Looking at the performance data, I notice:
+
+1. **Main weakness**: Large BA graphs (all 4 failures) and medium ER graphs (5 failures)
+2. **BA large graphs**: Very high-degree hubs (max degree 174-272), low clustering (0.011-0.012), need 5-6 colors
+3. **ER medium graphs**: Dense, uniform degree distribution (CV 0.12-0.16), moderate degrees (34-66), need 12-20 colors
+4. **Current strengths**: Small graphs across all types, WS large (high clustering helps)
+
+The current formula may be over-penalizing clustering in BA graphs and not prioritizing saturation strongly enough in dense ER graphs. The clustering penalty of -20 seems too aggressive for sparse BA graphs where clustering is already very low.
+
+Variant A:
+- Intuition: Reduce the clustering penalty to avoid over-penalizing low-clustering graphs like BA. Increase saturation weight to be more aggressive in dense graphs. Add two_hop_neighbors to better handle hub structures in BA graphs - vertices near hubs should be colored earlier to constrain the hub's color choice.
+- Formula: score(v) = 18 * saturation(v) - 12 * local_clustering_coefficient(v) + 3 * degree(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prefer the vertex with higher degree, then higher saturation.
+
+Variant B:
+- Intuition: Make saturation even more dominant (critical for dense ER graphs where chromatic number is high). Use number_of_uncolored_neighbors instead of degree to be more dynamic during the coloring process. Keep a moderate clustering penalty that won't hurt BA graphs as much. The uncolored neighbors feature helps prioritize vertices that still have many constraints remaining.
+- Formula: score(v) = 20 * saturation(v) - 8 * local_clustering_coefficient(v) + 4 * number_of_uncolored_neighbors(v) + 0.3 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prefer the vertex with more uncolored neighbors, then higher saturation.

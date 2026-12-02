@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795529341-OQEdV4tEFyNsC0nT4XXQ",
+ "object": "chat.completion",
+ "created": 1795529341,
+ "model": "meta-llama/llama-3.1-70b-instruct",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "\n\nBased on the provided results, I propose two refined variants (A and B) of the original heuristic:\n\n**Variant A:**\n- Intuition: Emphasize the importance of local clustering coefficient in denser graphs, while maintaining the balance between saturation and number of uncolored neighbors.\n- Formula: score(v) = 0.8 * saturation(v) + 0.1 * number_of_uncolored_neighbors(v) + 0.1 * local_clustering_coefficient(v)\n- Tie-breaking: In case of a tie, choose the vertex with the higher degree.\n\nThe idea behind Variant A is to slightly reduce the weight of saturation and increase the weight of local clustering coefficient, which might help in denser graphs where DSATUR performed better. The tie-breaking rule remains the same as the original heuristic.\n\n**Variant B:**\n- Intuition: Incorporate the number of two-hop neighbors to better capture the global structure of the graph, while maintaining the emphasis on saturation and local clustering coefficient.\n- Formula: score(v) = 0.85 * saturation(v) + 0.05 * number_of_uncolored_neighbors(v) + 0.05 * local_clustering_coefficient(v) + 0.05 * two_hop_neighbors(v)\n- Tie-breaking: In case of a tie, choose the vertex with the higher local clustering coefficient.\n\nThe idea behind Variant B is to add the number of two-hop neighbors as a feature to capture the global structure of the graph, which might help in cases where DSATUR performed better. The weight of two-hop neighbors is set to 0.05, which is relatively low compared to the other features, to avoid overemphasizing this feature. The tie-breaking rule is changed to prioritize vertices with higher local clustering coefficient, which might help in denser graphs.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 951,
+  "completion_tokens": 373,
+  "total_tokens": 1324,
+  "cost": 0.00095328,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00095328,
+   "upstream_inference_prompt_cost": 0.00068472,
+   "upstream_inference_completions_cost": 0.00026856
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "meta-llama/llama-3.1-70b-instruct",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2/LLaMA.txt",
+  "utc": "2026-11-24T14:09:05Z"
+ }
+}

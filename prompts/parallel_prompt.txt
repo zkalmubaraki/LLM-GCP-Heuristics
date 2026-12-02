@@ -1,0 +1,23 @@
+You are designing PARALLEL graph coloring heuristics for NVIDIA CUDA GPUs. Your task is to produce exactly five distinct parallel CUDA heuristics for the graph coloring problem.
+
+Algorithm structure:
+
+* At each round, ALL uncolored vertices compute a priority score simultaneously. A vertex is colored if its score is strictly greater than all its uncolored neighbours (local maximum). Each colored vertex receives the smallest valid color.
+* Scores must be linear combinations of the following five features only:
+   * `degree(v)` — total number of neighbours
+   * `saturation(v)` — distinct colors in neighbourhood
+   * `uncolored_neighbors(v)` — uncolored neighbour count
+   * `clustering_coefficient(v)` — local clustering ∈ [0,1]
+   * `two_hop_neighbors(v)` — vertices at distance 2
+* No conditional statements, max/min operations, or non-linear transformations are permitted.
+* Each heuristic must be meaningfully distinct from all other heuristics in the submission and from the parallel baselines: Jones-Plassmann, Luby's MIS, cuGraph.
+* The kernel must use the CSR graph representation stored in device memory, use `cudaEvent_t` for timing, and produce a valid conflict-free coloring.
+
+For each heuristic provide:
+
+1. A named scoring formula with explicit numeric coefficients.
+2. A one-sentence description of the design intuition.
+3. A deterministic tie-breaking rule using the same feature vocabulary, with vertex identifier as the final tiebreaker.
+4. A complete CUDA C++ kernel implementing the best candidate heuristic.
+
+Program interface (so the program can be compiled and run automatically): provide ONE complete, self-contained .cu file in a single ```cuda code block. It is compiled with `nvcc -O3 program.cu -o program` and run as `./program <input_file> <output_file>`. The input file is a plain-text edge list: the first line is "n m" (number of vertices, number of edges); each of the next m lines is "u v" with 0-based vertex ids (undirected, each edge listed once). The program must write the output file with n lines, line i holding the color (a non-negative integer) of vertex i, and print the kernel time in milliseconds to stdout as "TIME_MS <value>".

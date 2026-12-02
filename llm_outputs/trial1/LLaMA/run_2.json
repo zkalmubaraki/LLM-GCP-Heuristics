@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526783-aoGtQfwGNCHr8sN4lWol",
+ "object": "chat.completion",
+ "created": 1795526783,
+ "model": "meta-llama/llama-3.1-70b-instruct",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "\n\nHeuristic #1:\n- Intuition: Prioritize vertices with high degree and high local clustering coefficient, as they are likely to be part of dense subgraphs.\n- Formula: score(v) = 2 * degree(v) + 0.5 * local_clustering_coefficient(v)\n- Tie-breaking: If scores are equal, choose the vertex with the highest saturation(v), then the highest degree(v), then the highest number_of_uncolored_neighbors(v).\n\nHeuristic #2:\n- Intuition: Focus on vertices with many two-hop neighbors, as they are likely to be central in the graph, and also consider the number of uncolored neighbors.\n- Formula: score(v) = 1.5 * two_hop_neighbors(v) + 0.75 * number_of_uncolored_neighbors(v)\n- Tie-breaking: If scores are equal, choose the vertex with the highest local_clustering_coefficient(v), then the highest degree(v), then the vertex with the smallest ID.\n\nHeuristic #3:\n- Intuition: Balance the degree and saturation of a vertex, as a high degree vertex with low saturation may be easier to color.\n- Formula: score(v) = degree(v) - 0.25 * saturation(v)\n- Tie-breaking: If scores are equal, choose the vertex with the highest number_of_uncolored_neighbors(v), then the vertex with the highest two_hop_neighbors(v), then the vertex with the smallest ID.\n\nHeuristic #4:\n- Intuition: Prioritize vertices with high local clustering coefficient and many uncolored neighbors, as they are likely to be part of dense subgraphs that need attention.\n- Formula: score(v) = 1.25 * local_clustering_coefficient(v) + 0.75 * number_of_uncolored_neighbors(v)\n- Tie-breaking: If scores are equal, choose the vertex with the highest degree(v), then the vertex with the highest saturation(v), then the vertex with the smallest ID.\n\nHeuristic #5:\n- Intuition: Focus on vertices with many two-hop neighbors and high degree, but also consider the saturation to avoid over-constraining the graph.\n- Formula: score(v) = 1.2 * two_hop_neighbors(v) + 0.8 * degree(v) - 0.2 * saturation(v)\n- Tie-breaking: If scores are equal, choose the vertex with the highest local_clustering_coefficient(v), then the vertex with the highest number_of_uncolored_neighbors(v), then the vertex with the smallest ID.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 412,
+  "completion_tokens": 517,
+  "total_tokens": 929,
+  "cost": 0.00066888,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00066888,
+   "upstream_inference_prompt_cost": 0.00029664,
+   "upstream_inference_completions_cost": 0.00037224
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "meta-llama/llama-3.1-70b-instruct",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:26:27Z"
+ }
+}

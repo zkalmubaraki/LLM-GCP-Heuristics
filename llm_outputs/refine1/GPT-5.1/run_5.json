@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795701787-DHBDEGVcMl5KieLa16gm",
+ "object": "chat.completion",
+ "created": 1795701787,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition: Emphasize DSATUR’s core strength more strongly (saturation), and slightly downweight clustering so it doesn’t over‑prioritize “dense but easy” regions in medium ER/WS graphs. Keep a mild preference for high degree to preserve performance on BA/ER/WS small/medium, and add a small term for two‑hop reach to help identify vertices whose coloring decisions constrain many others (particularly useful in higher‑average‑degree ER/WS where long‑range conflicts matter).\n\n- Formula:  \n  Use features in this order:  \n  saturation(v), local_clustering_coefficient(v), degree(v), two_hop_neighbors(v)\n\n  score(v) = 6.0 * saturation(v)  \n       + 1.0 * local_clustering_coefficient(v)  \n       + 0.25 * degree(v)  \n       + 0.002 * two_hop_neighbors(v)\n\n- Tie-breaking:  \n  1) Higher saturation(v)  \n  2) Higher degree(v)  \n  3) Higher local_clustering_coefficient(v)  \n  4) Higher two_hop_neighbors(v)  \n  5) Finally, by lowest vertex ID (or input order) for deterministic behavior\n\n\nVariant B:\n- Intuition: Target the specific failure modes: large BA graphs (heavy‑tailed degree) and medium, relatively dense ER/WS graphs. In these, hubs and vertices embedded in big two‑hop neighborhoods are especially critical. This variant still leans heavily on saturation, but shifts emphasis away from clustering and towards two‑hop reach and uncolored neighborhood size, so that vertices whose color choices propagate far through the network are processed earlier. This helps avoid the extra color observed on the few problematic BA/ER/WS instances while keeping the good behavior elsewhere.\n\n- Formula:  \n  Use features in this order:  \n  saturation(v), number_of_uncolored_neighbors(v), two_hop_neighbors(v), degree(v), local_clustering_coefficient(v)\n\n  score(v) = 5.0 * saturation(v)  \n       + 0.6 * number_of_uncolored_neighbors(v)  \n       + 0.004 * two_hop_neighbors(v)  \n       + 0.15 * degree(v)  \n       + 0.5 * local_clustering_coefficient(v)\n\n- Tie-breaking:  \n  1) Higher saturation(v)  \n  2) Higher number_of_uncolored_neighbors(v)  \n  3) Higher two_hop_neighbors(v)  \n  4) Higher degree(v)  \n  5) Higher local_clustering_coefficient(v)  \n  6) Finally, by lowest vertex ID (or input order) for deterministic behavior",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 936,
+  "completion_tokens": 606,
+  "total_tokens": 1542,
+  "cost": 0.00723,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00723,
+   "upstream_inference_prompt_cost": 0.00117,
+   "upstream_inference_completions_cost": 0.00606
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/GPT-5.1.txt",
+  "utc": "2026-11-26T14:03:15Z"
+ }
+}

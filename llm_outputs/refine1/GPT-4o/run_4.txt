@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to improve the performance on graphs where the heuristic used more colors than DSATUR, particularly focusing on graphs with high clustering coefficients. By increasing the weight of the degree, we emphasize selecting vertices that are highly connected, which could help reduce the number of colors needed for tightly clustered areas.
+- Formula: score(v) = 2 * saturation(v) + 3 * degree(v) + 1 * local_clustering_coefficient(v)
+- Tie-breaking: Prefer the vertex with the higher number_of_uncolored_neighbors(v).
+
+Variant B:
+- Intuition: This variant focuses on enhancing the heuristic's performance on graphs with a high degree coefficient of variation, where degree distribution is more heterogeneous. By incorporating two_hop_neighbors, we account for the extended reach of vertices, potentially decreasing the total color count by managing the influence of distant connections.
+- Formula: score(v) = 2 * saturation(v) + 1 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: Prefer the vertex with the higher local_clustering_coefficient(v).

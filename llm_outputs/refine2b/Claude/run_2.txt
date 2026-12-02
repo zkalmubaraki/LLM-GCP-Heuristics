@@ -1,0 +1,17 @@
+Looking at the failure cases, I see two main patterns:
+
+1. **BA large graphs**: All 4 failures are on large BA graphs with high-degree hubs (max degree 174-272). The current heuristic uses 6 colors vs DSATUR's 5.
+
+2. **WS medium/large graphs**: Multiple failures on Watts-Strogatz graphs with high clustering (0.511-0.525) and uniform degree (~20). These use 1 extra color.
+
+The current heuristic penalizes clustering with -5, but this may be too aggressive for WS graphs where clustering is structurally high. For BA graphs, the issue seems to be handling hub vertices optimally at scale.
+
+**Variant A:**
+- Intuition: Reduce the clustering penalty significantly since high clustering in WS graphs is structural, not a useful signal for ordering. Increase saturation dominance to better handle dense local structures. Add two-hop information to better anticipate future constraints in scale-free networks where hubs create long-range dependencies.
+- Formula: score(v) = 35 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 1 * local_clustering_coefficient(v) + 2 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prefer the vertex with higher degree, then higher saturation.
+
+**Variant B:**
+- Intuition: The BA large failures suggest we need stronger emphasis on the network's global structure. Two-hop neighbors capture the "reach" of a vertex, which is critical in scale-free networks where hubs have disproportionate influence. For WS graphs, nearly eliminate the clustering penalty since all vertices have similar high clustering. Boost saturation even more to ensure we aggressively color constrained vertices first.
+- Formula: score(v) = 40 * saturation(v) + 7 * number_of_uncolored_neighbors(v) - 0.5 * local_clustering_coefficient(v) + 1 * degree(v) + 2 * two_hop_neighbors(v)
+- Tie-breaking: If scores are equal, prefer the vertex with higher two_hop_neighbors, then higher saturation.

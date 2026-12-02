@@ -1,0 +1,19 @@
+Looking at the failure patterns, I notice:
+
+1. **BA large graphs**: All 4 failures are on large BA graphs with high-degree hubs (max degree 174-272). The current heuristic uses 6 colors vs DSATUR's 5. BA graphs have low clustering (0.011-0.012), so the clustering penalty isn't helping distinguish structure.
+
+2. **ER medium/large graphs**: 5 failures on dense ER graphs. These have uniform low clustering (~0.050) and relatively homogeneous degree distributions (low CV 0.12-0.16), making the current features less discriminative.
+
+3. **One WS medium failure**: WS graphs have high clustering (0.511), where the negative clustering coefficient should help, but one still failed.
+
+The key insight: **saturation should dominate more strongly**, especially in dense graphs and when dealing with high-degree hubs. The clustering coefficient penalty may be too aggressive for BA graphs where it doesn't provide useful differentiation.
+
+**Variant A:**
+- Intuition: Increase saturation dominance significantly to better match DSATUR's behavior on dense graphs and BA hubs. Reduce the clustering penalty since it's not discriminative in BA (all low) or ER (all uniform) graphs. Add two_hop_neighbors to help identify structural bottlenecks in scale-free networks where hubs connect to many distant vertices.
+- Formula: score(v) = 25 * saturation(v) - 8 * local_clustering_coefficient(v) + 2 * degree(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: degree(v) descending, then vertex ID ascending
+
+**Variant B:**
+- Intuition: Make saturation even more dominant (closer to pure DSATUR) while using number_of_uncolored_neighbors to prioritize vertices that constrain many remaining choices. The clustering penalty is minimal. This should handle dense ER graphs better by focusing on immediate constraints, and help BA graphs by quickly coloring hubs and their neighborhoods.
+- Formula: score(v) = 30 * saturation(v) + 5 * number_of_uncolored_neighbors(v) - 5 * local_clustering_coefficient(v) + 1 * degree(v)
+- Tie-breaking: number_of_uncolored_neighbors(v) descending, then vertex ID ascending

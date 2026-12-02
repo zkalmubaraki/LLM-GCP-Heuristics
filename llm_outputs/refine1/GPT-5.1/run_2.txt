@@ -1,0 +1,49 @@
+Variant A:
+- Intuition:  
+  The failures are all fairly dense (medium) or very large BA/ER/WS graphs where DSATUR’s pure saturation focus does slightly better. In those regimes, local clustering is less informative, and we want to:
+  - Lean more heavily into saturation so we behave closer to DSATUR when many conflicts are present.
+  - Reduce the weight of local clustering (especially for low-clustering BA/ER graphs where it’s noisy).
+  - Add a modest preference for vertices that “reach” many others (via two-hop neighbors) so we resolve globally constrained regions earlier.
+  This aims to keep the good performance on ER/WS/BA generally, but be less prone to over-coloring in medium/large, relatively dense graphs.
+
+- Formula:  
+  Use all five features but re-balance toward saturation and global reach:
+
+  score(v) = 6.0 * saturation(v)  
+      + 0.1 * degree(v)  
+      + 0.2 * number_of_uncolored_neighbors(v)  
+      + 0.8 * local_clustering_coefficient(v)  
+      + 0.004 * two_hop_neighbors(v)
+
+- Tie-breaking:  
+  1) Higher saturation(v).  
+  2) Higher number_of_uncolored_neighbors(v).  
+  3) Higher degree(v).  
+  4) Higher two_hop_neighbors(v).  
+  5) Arbitrary (e.g., lowest vertex ID).
+
+
+Variant B:
+- Intuition:  
+  The large BA and medium ER/WS graphs where the original heuristic lost have:
+  - Either very low clustering (BA/ER) or very high clustering but almost-regular degree (WS).
+  In both cases, emphasizing local clustering can mis-prioritize vertices. This variant:
+  - Completely removes local_clustering_coefficient from the score to avoid that noise.
+  - Strongly couples saturation with local “pressure” (uncolored neighbors) so we quickly resolve high-impact vertices.
+  - Uses degree and two-hop neighbors as secondary structure cues, but with smaller weights than saturation and uncolored-neighbor pressure.
+  This makes the behavior closer to a refined DSATUR that better respects local and near-local scope, which should directly target the cases where DSATUR still wins.
+
+- Formula:  
+  score(v) = 5.0 * saturation(v)  
+      + 0.4 * number_of_uncolored_neighbors(v)  
+      + 0.15 * degree(v)  
+      + 0.003 * two_hop_neighbors(v)
+
+  (No local_clustering_coefficient term.)
+
+- Tie-breaking:  
+  1) Higher saturation(v).  
+  2) Higher number_of_uncolored_neighbors(v).  
+  3) Higher degree(v).  
+  4) Higher two_hop_neighbors(v).  
+  5) Arbitrary (e.g., lowest vertex ID).

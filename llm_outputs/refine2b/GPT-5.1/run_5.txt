@@ -1,0 +1,32 @@
+Variant A:
+- Intuition: Put more weight back on saturation (to behave more like DSATUR where needed), slightly down-weight clustering, and add a mild penalty for “locally easy” vertices (low degree + many already colored neighbors). This aims to fix the few cases where the original rule postponed tough vertices too long, costing one extra color.
+- Formula:  
+  score(v) = 8.0 * saturation(v)  
+      + 0.15 * degree(v)  
+      + 0.10 * number_of_uncolored_neighbors(v)  
+      + 0.50 * local_clustering_coefficient(v)  
+      + 0.0015 * two_hop_neighbors(v)
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger degree(v)  
+  3) Larger number_of_uncolored_neighbors(v)  
+  4) Larger two_hop_neighbors(v)  
+  5) Larger local_clustering_coefficient(v)  
+  6) Finally, lowest vertex ID (or any fixed deterministic ordering)
+
+
+Variant B:
+- Intuition: Target high-degree, low-clustering “hub” vertices more aggressively (especially for BA and dense ER) while still keeping saturation dominant. Compared to A, this variant further boosts degree and range (two-hop neighbors), and treats clustering only as a mild modifier so that vertices central to many potential conflicts are colored earlier.
+- Formula:  
+  score(v) = 7.0 * saturation(v)  
+      + 0.35 * degree(v)  
+      + 0.15 * number_of_uncolored_neighbors(v)  
+      + 0.25 * local_clustering_coefficient(v)  
+      + 0.0030 * two_hop_neighbors(v)
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger degree(v)  
+  3) Larger two_hop_neighbors(v)  
+  4) Larger number_of_uncolored_neighbors(v)  
+  5) Larger local_clustering_coefficient(v)  
+  6) Finally, lowest vertex ID (or any fixed deterministic ordering)

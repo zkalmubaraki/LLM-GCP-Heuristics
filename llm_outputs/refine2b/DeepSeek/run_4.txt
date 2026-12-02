@@ -1,0 +1,25 @@
+Here are two refined variants that address the failures while preserving the strengths:
+
+---
+
+**Variant A:**
+- **Intuition:** The heuristic struggles most on dense ER graphs where saturation and clustering are low. We strengthen the influence of saturation (critical in dense graphs) and slightly reduce reliance on clustering (less predictive in ER graphs). The two-hop neighbor count is added to detect vertices whose coloring may have a wider impact.
+- **Formula:**  
+  \( \text{score}(v) = 0.3 \cdot \text{degree}(v) + 4 \cdot \text{saturation}(v) - 0.3 \cdot \text{number\_of\_uncolored\_neighbors}(v) + 1 \cdot \text{local\_clustering\_coefficient}(v) + 0.2 \cdot \text{two\_hop\_neighbors}(v) \)  
+- **Tie-breaking:** Prefer the vertex with higher saturation, then higher degree.
+
+---
+
+**Variant B:**
+- **Intuition:** For the WS/ER cases where DSATUR wins, the original heuristic may over-prioritize local clustering. This variant dramatically increases the weight of saturation (like DSATUR) but retains a small clustering term for BA/WS graphs. The uncolored neighbor term is inverted to *reward* uncolored neighbors, as these often indicate vertices that should be colored early to limit color spread.
+- **Formula:**  
+  \( \text{score}(v) = 0.1 \cdot \text{degree}(v) + 5 \cdot \text{saturation}(v) + 0.2 \cdot \text{number\_of\_uncolored\_neighbors}(v) + 0.5 \cdot \text{local\_clustering\_coefficient}(v) \)  
+- **Tie-breaking:** Prefer the vertex with higher degree, then lower clustering (to prioritize hubs in sparse regions).
+
+---
+
+**Key Adjustments:**
+1. **Variant A** targets ER failures by:
+   - Boosting saturation’s weight (from 3→4) to align with DSATUR’s logic in dense graphs.
+   - Adding two-hop neighbors to implicitly account for longer-range dependencies.
+2. **Variant B** flips the uncolored neighbor term to reward "early" coloring of vertices with many uncolored neighbors, which helps prevent color spillover in WS/ER graphs. The high saturation weight (5) mimics DSATUR’s core strength.

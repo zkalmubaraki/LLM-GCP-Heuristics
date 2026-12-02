@@ -1,0 +1,20 @@
+Based on the performance analysis, the heuristic struggles most with ER graphs (especially medium/large) and occasionally with small WS graphs. The key patterns in the failures are:
+1. High average degree and low clustering (ER graphs)
+2. Low degree variation (WS small)
+
+Here are two refined variants:
+
+Variant A:
+- Intuition: For ER graphs, reduce reliance on saturation (which may mislead in dense, low-clustering graphs) and emphasize degree + uncolored neighbors more strongly. Add local clustering to handle WS cases better.
+- Formula: score(v) = 2 * degree(v) + saturation(v) - 2 * number_of_uncolored_neighbors(v) + 0.5 * local_clustering_coefficient(v)
+- Tie-breaking: Prefer vertices with higher degree first, then lower uncolored neighbors.
+
+Variant B:
+- Intuition: Explicitly counter ER graph weaknesses by using two-hop neighbors (reflecting density) while maintaining saturation's role for BA/WS graphs. The coefficients rebalance the tradeoff.
+- Formula: score(v) = degree(v) + saturation(v) - number_of_uncolored_neighbors(v) + 0.3 * two_hop_neighbors(v)
+- Tie-breaking: Prefer vertices with higher two-hop neighbors first, then higher saturation.
+
+Both variants maintain the original's strengths on BA/WS graphs while addressing ER weaknesses:
+- Variant A downplays saturation for ER but keeps it for BA/WS via clustering
+- Variant B adds two-hop neighbors to better handle dense ER graphs
+- Both preserve linearity and use only allowed features

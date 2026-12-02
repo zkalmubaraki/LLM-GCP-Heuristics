@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: The original heuristic might be underestimating the importance of the number of uncolored neighbors, particularly in networks with low average clustering and high degree variation, like Barabási–Albert graphs. Increasing the weight on uncolored neighbors can help better prioritize vertices that are more likely to influence future color conflicts.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * local_clustering_coefficient(v) + 1.5 * number_of_uncolored_neighbors(v)
+- Tie-breaking: In case of a tie, select the vertex with the highest degree. If still tied, select the vertex with the highest two_hop_neighbors(v).
+
+Variant B:
+- Intuition: The heuristic can be improved by accounting for the broader neighborhood structure, particularly for Erdős–Rényi and Watts–Strogatz graphs where clustering might not fully capture the complexity of vertex interactions. Incorporating two-hop neighbors more heavily can help better manage these interactions.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: In case of a tie, select the vertex with the highest degree. If still tied, select the vertex with the lowest number_of_uncolored_neighbors(v).

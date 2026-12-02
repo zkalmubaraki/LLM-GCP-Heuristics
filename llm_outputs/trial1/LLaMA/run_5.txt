@@ -1,0 +1,30 @@
+
+
+Here are five vertex-ordering heuristics for the graph coloring problem, each with a unique intuition, formula, and tie-breaking rule:
+
+Heuristic #1:
+- Intuition: Prioritize vertices with high degree and high local clustering coefficient to reduce the number of colors needed in dense regions.
+- Formula: score(v) = 2 * degree(v) + local_clustering_coefficient(v)
+- Tie-breaking: higher saturation(v)
+
+Heuristic #2:
+- Intuition: Focus on vertices with many uncolored neighbors to increase the chances of using the same color for multiple neighbors.
+- Formula: score(v) = 3 * number_of_uncolored_neighbors(v) + degree(v)
+- Tie-breaking: higher local_clustering_coefficient(v)
+
+Heuristic #3:
+- Intuition: Balance between coloring vertices with high degree and those with high saturation to avoid using too many colors.
+- Formula: score(v) = degree(v) + 2 * saturation(v)
+- Tie-breaking: higher number_of_uncolored_neighbors(v)
+
+Heuristic #4:
+- Intuition: Prioritize vertices with many two-hop neighbors to reduce the number of colors needed in the larger neighborhood.
+- Formula: score(v) = 2 * two_hop_neighbors(v) + degree(v)
+- Tie-breaking: higher saturation(v)
+
+Heuristic #5:
+- Intuition: Combine the benefits of high degree, high saturation, and low local clustering coefficient to find a good balance.
+- Formula: score(v) = degree(v) + saturation(v) - local_clustering_coefficient(v)
+- Tie-breaking: higher number_of_uncolored_neighbors(v)
+
+Each heuristic is designed to be meaningfully different from the others, and the formulas are simple and implementable. The tie-breaking rules use only the allowed features to ensure deterministic behavior.

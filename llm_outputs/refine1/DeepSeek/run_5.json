@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795701916-t3qfd3G2IpVjq1aA0FGp",
+ "object": "chat.completion",
+ "created": 1795701916,
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "provider": "SiliconFlow",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Based on the performance analysis, the heuristic struggles most with ER graphs (especially medium/large) and occasionally with small WS graphs. The key patterns in the failures are:\n1. High average degree and low clustering (ER graphs)\n2. Low degree variation (WS small)\n\nHere are two refined variants:\n\nVariant A:\n- Intuition: For ER graphs, reduce reliance on saturation (which may mislead in dense, low-clustering graphs) and emphasize degree + uncolored neighbors more strongly. Add local clustering to handle WS cases better.\n- Formula: score(v) = 2 * degree(v) + saturation(v) - 2 * number_of_uncolored_neighbors(v) + 0.5 * local_clustering_coefficient(v)\n- Tie-breaking: Prefer vertices with higher degree first, then lower uncolored neighbors.\n\nVariant B:\n- Intuition: Explicitly counter ER graph weaknesses by using two-hop neighbors (reflecting density) while maintaining saturation's role for BA/WS graphs. The coefficients rebalance the tradeoff.\n- Formula: score(v) = degree(v) + saturation(v) - number_of_uncolored_neighbors(v) + 0.3 * two_hop_neighbors(v)\n- Tie-breaking: Prefer vertices with higher two-hop neighbors first, then higher saturation.\n\nBoth variants maintain the original's strengths on BA/WS graphs while addressing ER weaknesses:\n- Variant A downplays saturation for ER but keeps it for BA/WS via clustering\n- Variant B adds two-hop neighbors to better handle dense ER graphs\n- Both preserve linearity and use only allowed features",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1113,
+  "completion_tokens": 335,
+  "total_tokens": 1448,
+  "cost": 0.00061325,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00061325,
+   "upstream_inference_prompt_cost": 0.00027825,
+   "upstream_inference_completions_cost": 0.000335
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "deepseek/deepseek-chat-v3-0324",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/DeepSeek.txt",
+  "utc": "2026-11-26T14:05:28Z"
+ }
+}

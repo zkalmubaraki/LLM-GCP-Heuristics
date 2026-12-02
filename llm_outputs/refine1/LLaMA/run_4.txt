@@ -1,0 +1,19 @@
+
+
+After analyzing the cases where the original heuristic failed, I propose two refined variants that aim to address these failures while maintaining its strengths.
+
+**Variant A:**
+- Intuition: Incorporate local clustering coefficient to reduce the impact of high-degree vertices on large graphs, and adjust the weight of saturation to prioritize coloring vertices with more saturated neighborhoods.
+- Formula: score(v) = 0.6 * saturation(v) + 0.2 * number_of_uncolored_neighbors(v) + 0.2 * (1 - local_clustering_coefficient(v))
+- Tie-breaking: Prefer vertices with higher degree(v).
+
+The idea behind Variant A is to reduce the influence of high-degree vertices on large graphs by introducing the local clustering coefficient. By subtracting the local clustering coefficient from 1, we penalize vertices with high clustering coefficients, which tend to be characteristic of high-degree vertices in large graphs. We also increase the weight of saturation to prioritize coloring vertices with more saturated neighborhoods.
+
+**Variant B:**
+- Intuition: Incorporate two-hop neighbors to better capture the global structure of the graph, and adjust the weight of degree to reduce the impact of high-degree vertices on large graphs.
+- Formula: score(v) = 0.7 * saturation(v) + 0.2 * number_of_uncolored_neighbors(v) + 0.1 * two_hop_neighbors(v) / (degree(v) + 1)
+- Tie-breaking: Prefer vertices with higher degree(v).
+
+The idea behind Variant B is to incorporate two-hop neighbors to better capture the global structure of the graph. By dividing the number of two-hop neighbors by the degree of the vertex plus one, we get a normalized measure that is less sensitive to high-degree vertices. We also reduce the weight of degree to minimize its impact on large graphs.
+
+Both variants aim to address the failures of the original heuristic by incorporating new features that capture more aspects of the graph structure. Variant A focuses on local clustering, while Variant B focuses on global structure.

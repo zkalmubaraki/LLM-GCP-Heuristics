@@ -1,0 +1,180 @@
+formulas 225 linear 223 format violations 13 {'DeepSeek': 3, 'GPT-5.1': 10}
+173
+        DSATUR    RLF  FirstFit  WelshPowell  HAND_satdeg
+scale                                                    
+large    10.90  10.77     12.63        13.03        10.90
+medium   10.02   9.73     11.62        11.57        10.02
+small     5.18   5.17      5.83         5.83         5.18
+hand==dsatur all True True
+done 46830 56
+                           t1                    r1  ...   test_r1   test_r2
+Claude      trial1|Claude|2|3    refine1|Claude|4|1  ...  1.040206  1.040206
+DeepSeek  trial1|DeepSeek|3|2  refine1|DeepSeek|1|0  ...  1.015504  1.005524
+GPT-4o      trial1|GPT-4o|1|2     trial1|GPT-4o|1|2  ...   1.00971   1.00971
+GPT-5.1    trial1|GPT-5.1|4|3   refine1|GPT-5.1|5|0  ...  1.003838  1.000819
+LLaMA        trial1|LLaMA|1|2     refine1|LLaMA|1|0  ...   0.99844   0.99844
+
+[5 rows x 8 columns]
+Claude refine1|Claude|4|1 -5*cc + 2*deg + 30*sat + 5*ucn
+DeepSeek refine2b|DeepSeek|5|0 1.5*cc + 0.3*deg + 4*sat - 0.3*ucn
+GPT-4o trial1|GPT-4o|1|2 cc + 2*sat
+GPT-5.1 refine2b|GPT-5.1|3|0 1.5*cc + 0.15*deg + 8.0*sat + 0.0015*twohop
+LLaMA refine1|LLaMA|1|0 0.05*cc + 0.9*sat + 0.05*ucn
+## Table 6 mean colors
+scale        small  medium  large
+LLaMA         5.13    9.97  10.93
+GPT-5.1       5.12   10.08  10.97
+DeepSeek      5.15   10.13  11.10
+GPT-4o        5.17   10.13  11.07
+Claude        5.25   10.35  11.43
+DSATUR        5.18   10.02  10.90
+RLF           5.17    9.73  10.77
+FirstFit      5.83   11.62  12.63
+WelshPowell   5.83   11.57  13.03
+## ratio + CI + same/fewer
+LLaMA        0.998 [0.989, 1.009] same 79% fewer 12% more 9%
+GPT-5.1      1.001 [0.991, 1.011] same 78% fewer 11% more 11%
+DeepSeek     1.006 [0.995, 1.016] same 76% fewer 8% more 16%
+GPT-4o       1.010 [0.997, 1.022] same 69% fewer 12% more 19%
+Claude       1.040 [1.025, 1.055] same 60% fewer 7% more 33%
+DSATUR       1.000 [1.000, 1.000] same 100% fewer 0% more 0%
+RLF          1.003 [0.989, 1.019] same 62% fewer 25% more 13%
+FirstFit     1.119 [1.094, 1.144] same 45% fewer 4% more 51%
+WelshPowell  1.156 [1.140, 1.173] same 19% fewer 1% more 80%
+## RLF by family (mean ratio)
+family
+BA    1.056
+ER    0.968
+WS    0.986
+Name: RLF, dtype: float64
+## Table 7
+small 60 chi2=133.3 p=5.9e-25 CD=1.551 {'LLaMA': 4.4167, 'GPT-5.1': 4.3167, 'DeepSeek': 4.45, 'GPT-4o': 4.5, 'Claude': 4.8667, 'DSATUR': 4.55, 'RLF': 4.55, 'FirstFit': 6.325, 'WelshPowell': 7.025} nemenyi-sig: ['FirstFit', 'WelshPowell']
+   TOST p: {'LLaMA': np.float64(0.0), 'GPT-5.1': np.float64(0.0), 'DeepSeek': np.float64(0.0), 'GPT-4o': np.float64(0.0), 'Claude': np.float64(0.0), 'RLF': np.float64(0.0), 'FirstFit': np.float64(0.87), 'WelshPowell': np.float64(0.953)}
+medium 60 chi2=223.7 p=6.5e-44 CD=1.551 {'LLaMA': 3.95, 'GPT-5.1': 4.2667, 'DeepSeek': 4.5167, 'GPT-4o': 4.5667, 'Claude': 5.3333, 'DSATUR': 4.1417, 'RLF': 3.325, 'FirstFit': 6.75, 'WelshPowell': 8.15} nemenyi-sig: ['FirstFit', 'WelshPowell']
+   TOST p: {'LLaMA': np.float64(0.0), 'GPT-5.1': np.float64(0.0), 'DeepSeek': np.float64(0.0), 'GPT-4o': np.float64(0.0), 'Claude': np.float64(0.022), 'RLF': np.float64(0.004), 'FirstFit': np.float64(1.0), 'WelshPowell': np.float64(1.0)}
+large 30 chi2=113.3 p=8.1e-21 CD=2.193 {'LLaMA': 4.0, 'GPT-5.1': 4.0167, 'DeepSeek': 4.4167, 'GPT-4o': 4.3, 'Claude': 5.7833, 'DSATUR': 3.7833, 'RLF': 3.9333, 'FirstFit': 6.35, 'WelshPowell': 8.4167} nemenyi-sig: ['FirstFit', 'WelshPowell']
+   TOST p: {'LLaMA': np.float64(0.0), 'GPT-5.1': np.float64(0.0), 'DeepSeek': np.float64(0.0), 'GPT-4o': np.float64(0.002), 'Claude': np.float64(0.624), 'RLF': np.float64(0.017), 'FirstFit': np.float64(0.998), 'WelshPowell': np.float64(1.0)}
+## Table 9
+           mean     sd     lo     hi  median    cos    rho  cos_b  rho_b  satled
+GPT-5.1   1.035  0.031  1.001  1.069   1.152  0.212  0.413  0.307  0.451    0.44
+Claude    1.071  0.021  1.045  1.094   1.163  0.025  0.450  0.160  0.475    0.40
+GPT-4o    1.077  0.049  1.010  1.148   1.153  0.205  0.488  0.341  0.521    0.24
+LLaMA     1.109  0.048  1.052  1.164   1.153  0.324  0.538  0.398  0.551    0.24
+DeepSeek  1.110  0.047  1.042  1.160   1.174  0.138  0.476  0.217  0.513    0.44
+median of all 125 trial formulas 1.157
+## Table 10
+         a1 a2   test_t1   test_r1   test_r2
+Claude    1  0   1.04546  1.040206  1.040206
+DeepSeek  2  2  1.041507  1.015504  1.005524
+GPT-4o    0  0   1.00971   1.00971   1.00971
+GPT-5.1   4  2  1.000672  1.003838  1.000819
+LLaMA     2  0  1.051532   0.99844   0.99844
+## generalization
+98 rho=0.97 p=2e-60 improved val 13 of which test improved 11 not improved 85 of which test not improved 76
+556
+done 116760 109
+U median 1.525 {'GPT-5.1': '100%', 'LLaMA': '100%', 'DeepSeek': '100%', 'GPT-4o': '100%', 'Claude': '100%'}
+L median 1.227 {'GPT-5.1': '100%', 'LLaMA': '100%', 'DeepSeek': '100%', 'GPT-4o': '100%', 'Claude': '100%'}
+D median 1.034 {'GPT-5.1': '97%', 'LLaMA': '99%', 'DeepSeek': '93%', 'GPT-4o': '79%', 'Claude': '47%'}
+fid
+H|all1       1.195
+H|deg        1.156
+H|sat        1.009
+H|sat_deg    1.000
+H|sat_ucn    1.004
+H|ucn        1.148
+Name: test, dtype: float64
+Claude better on val 28/50 best test 1.006 sel test 1.040 gain 0.035 test better 28 changed colorings 25.4%
+DeepSeek better on val 8/50 best test 1.001 sel test 1.006 gain 0.005 test better 9 changed colorings 35.4%
+GPT-4o better on val 0/50 best test 1.010 sel test 1.010 gain 0.000 test better 0 changed colorings 0.5%
+GPT-5.1 better on val 15/50 best test 0.991 sel test 1.001 gain 0.010 test better 36 changed colorings 20.0%
+LLaMA better on val 20/50 best test 0.995 sel test 0.998 gain 0.003 test better 39 changed colorings 6.0%
+H|all_scaled 1.162
+172
+               sum  count
+scale  how               
+large  clique   16     16
+       cpsat     4      4
+       skip-ER   0     10
+medium clique   32     32
+       cpsat     8      8
+       skip-ER   0     20
+small  clique   41     41
+       cpsat    18     19
+ER open: lb mean 4.07 best mean 13.20
+proven per scale {'large': 20, 'medium': 40, 'small': 59}
+scale        small  medium  large
+GPT-5.1       0.49    0.42   0.50
+LLaMA         0.51    0.35   0.60
+DeepSeek      0.53    0.40   0.55
+GPT-4o        0.54    0.42   0.70
+Claude        0.63    0.68   0.85
+DSATUR        0.56    0.42   0.45
+RLF           0.54    0.38   0.80
+FirstFit      1.17    0.90   0.80
+WelshPowell   1.20    1.70   2.25
+family         CUL   LEI  MYC   REG   SGB
+GPT-5.1      35.00  3.83  0.0  0.00  1.11
+LLaMA        34.33  4.17  0.0  0.00  1.00
+DeepSeek     36.33  3.92  0.0  0.57  1.16
+GPT-4o       36.00  3.75  0.0  0.57  1.05
+Claude       36.33  4.50  0.0  0.00  1.00
+DSATUR       34.67  4.00  0.0  0.00  1.16
+RLF          28.00  2.58  0.0  0.00  0.63
+FirstFit     41.83  9.50  0.0  0.00  2.74
+WelshPowell  40.17  5.58  0.0  0.00  2.05
+All (56): {'GPT-5.1': 4.95, 'LLaMA': 4.91, 'DeepSeek': 5.27, 'GPT-4o': 5.16, 'Claude': 5.2, 'DSATUR': 4.96, 'RLF': 3.77, 'FirstFit': 7.45, 'WelshPowell': 6.2}
+all60 60 rho -0.86 p 2e-67 {'Claude': np.float64(0.621), 'DeepSeek': np.float64(0.995), 'GPT-4o': np.float64(1.0), 'GPT-5.1': np.float64(1.0), 'LLaMA': np.float64(0.989)}
+first6perfam 18 rho -0.85 p 7e-65 {'Claude': np.float64(0.618), 'DeepSeek': np.float64(0.993), 'GPT-4o': np.float64(1.0), 'GPT-5.1': np.float64(1.0), 'LLaMA': np.float64(0.986)}
+old_only 36 rho -0.86 p 9e-67 {'Claude': np.float64(0.628), 'DeepSeek': np.float64(0.994), 'GPT-4o': np.float64(1.0), 'GPT-5.1': np.float64(1.0), 'LLaMA': np.float64(0.989)}
+        Claude  DeepSeek  GPT-4o  GPT-5.1  LLaMA  random
+scale                                                   
+large     44.6      45.2    45.9     44.9   44.3    59.8
+medium    36.2      37.4    37.8     37.0   35.5    44.6
+small     11.6      12.1    12.4     12.2   11.5    13.1
+Claude      107
+DeepSeek    102
+GPT-4o      106
+GPT-5.1     108
+LLaMA       102
+random      173
+dtype: int64
+## Table 12
+                                       Trial 1  Round 1  Round 2
+Fully correct                                3        8       10
+Valid on some graphs                         8        7       10
+No valid coloring: uncolored vertices        5        7        4
+No valid coloring: time-out                  1        0        0
+Did not compile                              6        3        0
+No valid coloring: crash                     2        0        0
+No program in the answer                     0        0        1
+## Table 13 (mean colors on test graphs)
+scale            small  medium  large
+Claude            5.65   11.28  12.30
+GPT-5.1           5.77   11.48  12.70
+Jones-Plassmann   6.73   13.32  15.03
+Luby MIS          6.78   13.68  15.87
+cuSPARSE         22.68   51.45  60.67
+## Table 14
+small 60 chi2=200.2 p=3.5e-42 CD=0.79 {'Claude': 1.68, 'GPT-5.1': 1.83, 'Jones-Plassmann': 3.2, 'Luby MIS': 3.29, 'cuSPARSE': 5.0}
+medium 60 chi2=213.7 p=4.2e-45 CD=0.79 {'Claude': 1.52, 'GPT-5.1': 1.74, 'Jones-Plassmann': 3.19, 'Luby MIS': 3.54, 'cuSPARSE': 5.0}
+large 30 chi2=112.3 p=2.3e-23 CD=1.11 {'Claude': 1.33, 'GPT-5.1': 1.75, 'Jones-Plassmann': 3.23, 'Luby MIS': 3.68, 'cuSPARSE': 5.0}
+small {'Claude': 'vs JP 16.1%, vs Luby 16.7%', 'GPT-5.1': 'vs JP 14.4%, vs Luby 15.0%'}
+medium {'Claude': 'vs JP 15.3%, vs Luby 17.5%', 'GPT-5.1': 'vs JP 13.8%, vs Luby 16.1%'}
+large {'Claude': 'vs JP 18.2%, vs Luby 22.5%', 'GPT-5.1': 'vs JP 15.5%, vs Luby 20.0%'}
+BA {'Claude': 'vs JP 33.9%', 'GPT-5.1': 'vs JP 32.6%'}
+ER {'Claude': 'vs JP 14.3%', 'GPT-5.1': 'vs JP 11.7%'}
+WS {'Claude': 'vs JP 6.6%', 'GPT-5.1': 'vs JP 5.2%'}
+Claude vs JP: fewer 85% more 1%
+GPT-5.1 vs JP: fewer 81% more 3%
+## DIMACS (gap, optimal share, median kernel ms; same session)
+Claude 56 gap 5.55 optimal 55% median 2.32 ms
+GPT-5.1 56 gap 6.12 optimal 55% median 5.97 ms
+Jones-Plassmann 56 gap 7.29 optimal 36% median 3.55 ms
+Luby MIS 56 gap 7.88 optimal 32% median 2.97 ms
+cuSPARSE 56 gap 68.80 optimal 0% median 14.70 ms
+Claude {'Jones-Plassmann': 'faster on 49/56', 'Luby MIS': 'faster on 43/56', 'cuSPARSE': 'faster on 53/56'}
+GPT-5.1 {'Jones-Plassmann': 'faster on 1/56', 'Luby MIS': 'faster on 11/56', 'cuSPARSE': 'faster on 39/56'}
+C2_GPT-4o_R4 valid on test 53 DIMACS 18
+DeepSeek_R1 valid on test 82 DIMACS 22
+agreement: LLM pairs 63-69%, vs baselines 9-21%

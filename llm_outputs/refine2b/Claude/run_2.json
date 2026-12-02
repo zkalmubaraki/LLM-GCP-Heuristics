@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702798-Ql6dOw32LpPmrlCjDZSw",
+ "object": "chat.completion",
+ "created": 1795702798,
+ "model": "anthropic/claude-sonnet-4.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "Looking at the failure cases, I see two main patterns:\n\n1. **BA large graphs**: All 4 failures are on large BA graphs with high-degree hubs (max degree 174-272). The current heuristic uses 6 colors vs DSATUR's 5.\n\n2. **WS medium/large graphs**: Multiple failures on Watts-Strogatz graphs with high clustering (0.511-0.525) and uniform degree (~20). These use 1 extra color.\n\nThe current heuristic penalizes clustering with -5, but this may be too aggressive for WS graphs where clustering is structurally high. For BA graphs, the issue seems to be handling hub vertices optimally at scale.\n\n**Variant A:**\n- Intuition: Reduce the clustering penalty significantly since high clustering in WS graphs is structural, not a useful signal for ordering. Increase saturation dominance to better handle dense local structures. Add two-hop information to better anticipate future constraints in scale-free networks where hubs create long-range dependencies.\n- Formula: score(v) = 35 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 1 * local_clustering_coefficient(v) + 2 * degree(v) + 1 * two_hop_neighbors(v)\n- Tie-breaking: If scores are equal, prefer the vertex with higher degree, then higher saturation.\n\n**Variant B:**\n- Intuition: The BA large failures suggest we need stronger emphasis on the network's global structure. Two-hop neighbors capture the \"reach\" of a vertex, which is critical in scale-free networks where hubs have disproportionate influence. For WS graphs, nearly eliminate the clustering penalty since all vertices have similar high clustering. Boost saturation even more to ensure we aggressively color constrained vertices first.\n- Formula: score(v) = 40 * saturation(v) + 7 * number_of_uncolored_neighbors(v) - 0.5 * local_clustering_coefficient(v) + 1 * degree(v) + 2 * two_hop_neighbors(v)\n- Tie-breaking: If scores are equal, prefer the vertex with higher two_hop_neighbors, then higher saturation.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1283,
+  "completion_tokens": 524,
+  "total_tokens": 1807,
+  "cost": 0.011709,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.011709,
+   "upstream_inference_prompt_cost": 0.003849,
+   "upstream_inference_completions_cost": 0.00786
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "anthropic/claude-sonnet-4.5",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/Claude.txt",
+  "utc": "2026-11-26T14:20:11Z"
+ }
+}

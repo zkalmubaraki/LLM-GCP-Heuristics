@@ -1,0 +1,23 @@
+Here are two refined variants designed to address the failures while maintaining strengths:
+
+---
+
+**Variant A:**  
+- **Intuition:** The heuristic struggles most with high-degree, low-clustering ER graphs where DSATUR excels. To counter this, we increase the weight of saturation (DSATUR's core strength) while reducing reliance on degree and uncolored neighbors. The local clustering coefficient remains important but is slightly downweighted to avoid overfitting to BA/WS graphs.  
+- **Formula:**  
+  `score(v) = 0.3 * degree(v) + 4 * saturation(v) - 0.3 * number_of_uncolored_neighbors(v) + 1.5 * local_clustering_coefficient(v)`  
+- **Tie-breaking:** Original degree (highest first).  
+
+**Variant B:**  
+- **Intuition:** The worst cases involve dense ER graphs with low clustering and high degree variation. Here, two-hop neighbors may help prioritize vertices that constrain more distant parts of the graph, while saturation is further emphasized. The negative weight for uncolored neighbors is removed to avoid penalizing sparse regions prematurely.  
+- **Formula:**  
+  `score(v) = 0.2 * degree(v) + 5 * saturation(v) + 0.5 * two_hop_neighbors(v) + 1 * local_clustering_coefficient(v)`  
+- **Tie-breaking:** Saturation (highest first), then degree.  
+
+--- 
+
+**Key Adjustments:**  
+- **Variant A** reduces degree/uncolored weights and boosts saturation to better handle ER graphs while preserving clustering for BA/WS.  
+- **Variant B** introduces two-hop neighbors to indirectly address global constraints (critical in dense ER graphs) and removes the uncolored-neighbor penalty, which sometimes backfires in high-degree regions.  
+
+Both variants retain the original’s success on BA/WS graphs but should improve on ER cases where DSATUR previously won.

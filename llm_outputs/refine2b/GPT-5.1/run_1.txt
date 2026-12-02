@@ -1,0 +1,46 @@
+Variant A:
+- Intuition:  
+  On the graphs where the original heuristic lost, DSATUR’s pure focus on saturation seemed to help a bit more, especially in relatively uniform-degree, highly clustered WS and moderately dense ER graphs. Variant A therefore:
+  - Increases the weight on saturation to adhere more closely to DSATUR’s main strength.
+  - Slightly increases the emphasis on degree to better target dense or near-clique regions (important in ER/WS cases).
+  - Reduces the influence of local clustering (which can be misleading in already highly clustered WS graphs).
+  - Keeps a small role for two-hop neighbors as a light lookahead, but weaker than before.
+
+- Formula:  
+  score(v) = 7.5 * saturation(v)  
+       + 0.40 * degree(v)  
+       + 0.40 * number_of_uncolored_neighbors(v)  
+       + 0.10 * local_clustering_coefficient(v)  
+       + 0.0015 * two_hop_neighbors(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger degree(v)  
+  3) Larger number_of_uncolored_neighbors(v)  
+  4) Larger local_clustering_coefficient(v)  
+  5) Larger two_hop_neighbors(v)  
+  6) Finally, break any remaining ties by vertex ID (or input order).
+
+
+Variant B:
+- Intuition:  
+  The BA “failure” suggests that in very heterogeneous-degree graphs, we should pay more attention to hubs and their immediate neighborhoods, while in highly clustered WS graphs we should be careful not to overemphasize global lookahead. Variant B therefore:
+  - Still increases saturation weight, but slightly less than Variant A to preserve the original heuristic’s behavior where it was clearly winning.
+  - Strongly emphasizes the number of uncolored neighbors to prioritize vertices whose choices still heavily constrain the future.
+  - Uses a moderate degree term to prefer structurally central vertices (helpful in BA).
+  - Keeps clustering and two-hop neighbors, but with small, stabilizing weights.
+
+- Formula:  
+  score(v) = 6.5 * saturation(v)  
+       + 0.30 * degree(v)  
+       + 0.80 * number_of_uncolored_neighbors(v)  
+       + 0.20 * local_clustering_coefficient(v)  
+       + 0.0010 * two_hop_neighbors(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger number_of_uncolored_neighbors(v)  
+  3) Larger degree(v)  
+  4) Larger local_clustering_coefficient(v)  
+  5) Larger two_hop_neighbors(v)  
+  6) Finally, break any remaining ties by vertex ID (or input order).

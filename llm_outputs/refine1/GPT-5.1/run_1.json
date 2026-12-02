@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795528944-P2TNOY7DXAgHrVAOlOEF",
+ "object": "chat.completion",
+ "created": 1795528944,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition: Emphasize saturation more strongly (to better mimic DSATUR on the “hard” medium/large cases), slightly downweight degree, and add a mild penalty for picking vertices in highly clustered regions too early. The idea is: when saturation ties occur, prefer vertices that are structurally “spreading” (lower clustering) so colors are reused more globally, which should help on the dense ER/WS and high-degree BA instances where the original heuristic needed one extra color.\n\n- Formula:  \n  Let:\n  - sat(v) = saturation(v)  \n  - deg(v) = degree(v)  \n  - cc(v) = local_clustering_coefficient(v)  \n\n  Then:\n  ```text\n  score(v) = 5.0 * sat(v) + 0.25 * deg(v) - 0.5 * cc(v)\n  ```\n\n- Tie-breaking:  \n  1. Larger saturation(v)  \n  2. Larger degree(v)  \n  3. Smaller local_clustering_coefficient(v)  \n  4. Finally, break any remaining ties by vertex ID (or input order)\n\n\nVariant B:\n- Intuition: Keep high weight on saturation, but explicitly encode “future impact” via number_of_uncolored_neighbors and two_hop_neighbors. This aims to choose vertices whose coloring constrains the graph most (locally and at distance 2), pushing the coloring to handle dense cores earlier and reduce late color blow-ups, especially on medium ER/WS and large BA graphs where the original heuristic lagged DSATUR.\n\n- Formula:  \n  Let:\n  - sat(v)  = saturation(v)  \n  - deg(v)  = degree(v)  \n  - uncol(v) = number_of_uncolored_neighbors(v)  \n  - two2(v) = two_hop_neighbors(v)  \n\n  Then:\n  ```text\n  score(v) = 4.5 * sat(v) + 0.15 * deg(v) + 0.6 * uncol(v) + 0.01 * two2(v)\n  ```\n\n- Tie-breaking:  \n  1. Larger saturation(v)  \n  2. Larger number_of_uncolored_neighbors(v)  \n  3. Larger degree(v)  \n  4. Larger two_hop_neighbors(v)  \n  5. Finally, break any remaining ties by vertex ID (or input order)",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 936,
+  "completion_tokens": 513,
+  "total_tokens": 1449,
+  "cost": 0.0063,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0063,
+   "upstream_inference_prompt_cost": 0.00117,
+   "upstream_inference_completions_cost": 0.00513
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/GPT-5.1.txt",
+  "utc": "2026-11-24T14:02:31Z"
+ }
+}

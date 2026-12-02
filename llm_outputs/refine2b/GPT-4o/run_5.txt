@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to improve performance on graphs where the heuristic previously used more colors by giving more weight to the degree and the number of uncolored neighbors. Increasing the influence of the degree helps prioritize vertices that are connected to many others, especially in graphs with high degree variation, while considering the number of uncolored neighbors ensures that we are effectively managing the coloring process as it progresses.
+- Formula: score(v) = 2 * saturation(v) + 1 * local_clustering_coefficient(v) + 1.5 * degree(v) + 0.5 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Prefer vertices with higher saturation, then higher degree.
+
+Variant B:
+- Intuition: This variant focuses on reducing the color usage in large graphs by adding consideration for two-hop neighbors. This addition aims to capture a broader view of the vertex's local environment, beyond immediate neighbors, which helps better manage vertex influence and potential conflicts in larger or sparser graphs.
+- Formula: score(v) = 2 * saturation(v) + 1 * local_clustering_coefficient(v) + 1 * degree(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: Prefer vertices with higher saturation, then higher two-hop neighbors.

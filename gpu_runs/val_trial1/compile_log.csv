@@ -1,0 +1,398 @@
+program,baseline,compiled,extra_flag,first_error,stderr_tail
+Claude_R1,False,True,,,"/content/gpu_val_trial1/programs/Claude_R1.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R1.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R1.cu(227): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R1.cu(232): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R1.cu: In function ‘int main(int, char**)’:
+/content/gpu_val_trial1/programs/Claude_R1.cu:227:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  227 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/Claude_R1.cu:232:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  232 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+Claude_R2,False,True,,,"/content/gpu_val_trial1/programs/Claude_R2.cu(302): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R2.cu(307): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R2.cu(302): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R2.cu(307): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R2.cu: In function ‘int main(int, char**)’:
+/content/gpu_val_trial1/programs/Claude_R2.cu:302:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  302 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/Claude_R2.cu:307:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  307 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+Claude_R3,False,True,,,"/content/gpu_val_trial1/programs/Claude_R3.cu(237): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R3.cu(242): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R3.cu(237): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R3.cu(242): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R3.cu: In function ‘int main(int, char**)’:
+/content/gpu_val_trial1/programs/Claude_R3.cu:237:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  237 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/Claude_R3.cu:242:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  242 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+Claude_R4,False,True,,,"/content/gpu_val_trial1/programs/Claude_R4.cu(262): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R4.cu(267): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R4.cu(262): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R4.cu(267): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R4.cu: In function ‘int main(int, char**)’:
+/content/gpu_val_trial1/programs/Claude_R4.cu:262:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  262 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/Claude_R4.cu:267:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  267 |         fscanf(fin, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~
+"
+Claude_R5,False,True,,,"/content/gpu_val_trial1/programs/Claude_R5.cu(141): warning #1650-D: result of call is not used
+      fscanf(f, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R5.cu(146): warning #1650-D: result of call is not used
+          fscanf(f, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R5.cu(141): warning #1650-D: result of call is not used
+      fscanf(f, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/Claude_R5.cu(146): warning #1650-D: result of call is not used
+          fscanf(f, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/Claude_R5.cu: In function ‘void readGraph(const char*, int&, int&, std::vector<int>&, std::vector<int>&)’:
+/content/gpu_val_trial1/programs/Claude_R5.cu:141:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  141 |     fscanf(f, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/Claude_R5.cu:146:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  146 |         fscanf(f, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~
+"
+DeepSeek_R1,False,True,,,"/content/gpu_val_trial1/programs/DeepSeek_R1.cu(30): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu(34): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu(30): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu(34): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &u, &v);
+          ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu: In function ‘void write_output(const char*, const thrust::THRUST_300001_SM_750_NS::device_vector<int>&)’:
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu:132:15: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference’ {aka ‘thrust::THRUST_300001_SM_750_NS::device_reference<const int>’} [-Wformat=]
+  132 |         fprintf(file, ""%d\n"", colors[i]);
+      |               ^~~~~~  ~~~~~~~~~
+      |                               |
+      |                               thrust::THRUST_300001_SM_750_NS::detail::vector_base<int, thrust::THRUST_300001_SM_750_NS::device_allocator<int> >::const_reference {aka thrust::THRUST_300001_SM_750_NS::device_reference<const int>}
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu: In function ‘CSRGraph read_graph(const char*)’:
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu:30:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   30 |     fscanf(file, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/DeepSeek_R1.cu:34:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   34 |         fscanf(file, ""%d %d"", &u, &v);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~
+"
+DeepSeek_R2,False,True,,,"/content/gpu_val_trial1/programs/DeepSeek_R2.cu(97): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &graph.n, &graph.m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/DeepSeek_R2.cu(101): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &edges[2*i], &edges[2*i+1]);
+          ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R2.cu(97): warning #1650-D: result of call is not used
+      fscanf(file, ""%d %d"", &graph.n, &graph.m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/DeepSeek_R2.cu(101): warning #1650-D: result of call is not used
+          fscanf(file, ""%d %d"", &edges[2*i], &edges[2*i+1]);
+          ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R2.cu(146): warning #177-D: variable ""d_clustering_coeff"" was declared but never referenced
+      float *d_clustering_coeff, *d_scores;
+             ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R2.cu: In function ‘void read_graph(const char*, Graph&)’:
+/content/gpu_val_trial1/programs/DeepSeek_R2.cu:97:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   97 |     fscanf(file, ""%d %d"", &graph.n, &graph.m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/DeepSeek_R2.cu:101:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  101 |         fscanf(file, ""%d %d"", &edges[2*i], &edges[2*i+1]);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~   
+"
+DeepSeek_R3,False,False,,"/content/gpu_val_trial1/programs/DeepSeek_R3.cu(22): error: function ""atomicMin(int *, int)"" has already been defined (previous definition at line 103 of /usr/local/cuda/bin/../targets/x86_64-linux/in","/content/gpu_val_trial1/programs/DeepSeek_R3.cu(22): error: function ""atomicMin(int *, int)"" has already been defined (previous definition at line 103 of /usr/local/cuda/bin/../targets/x86_64-linux/include/device_atomic_functions.h)
+  __attribute__((device)) int atomicMin(int* address, int val) {
+                              ^
+
+1 error detected in the compilation of ""/content/gpu_val_trial1/programs/DeepSeek_R3.cu"".
+"
+DeepSeek_R4,False,True,,,"/content/gpu_val_trial1/programs/DeepSeek_R4.cu(210): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/DeepSeek_R4.cu(213): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &edges[i].first, &edges[i].second);
+          ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R4.cu(60): warning #177-D: variable ""degree"" was declared but never referenced
+      int degree = offsets[v + 1] - offsets[v];
+          ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/DeepSeek_R4.cu(210): warning #1650-D: result of call is not used
+      fscanf(fin, ""%d %d"", &n, &m);
+      ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R4.cu(213): warning #1650-D: result of call is not used
+          fscanf(fin, ""%d %d"", &edges[i].first, &edges[i].second);
+          ^
+
+/content/gpu_val_trial1/programs/DeepSeek_R4.cu: In function ‘int main(int, char**)’:
+/content/gpu_val_trial1/programs/DeepSeek_R4.cu:210:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  210 |     fscanf(fin, ""%d %d"", &n, &m);
+      |     ~~^~~~~~~~~~~~~~~~~~~~~~
+/content/gpu_val_trial1/programs/DeepSeek_R4.cu:213:7: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  213 |         fscanf(fin, ""%d %d"", &edges[i].first, &edges[i].second);
+      |       ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+"
+DeepSeek_R5,False,True,,,
+GPT-4o_R1,False,True,,,
+GPT-4o_R2,False,True,,,"/content/gpu_val_trial1/programs/GPT-4o_R2.cu(119): warning #177-D: variable ""m"" was declared but never referenced
+      int m = graph.m;
+          ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+"
+GPT-4o_R3,False,True,,,
+GPT-4o_R4,False,True,,,"/content/gpu_val_trial1/programs/GPT-4o_R4.cu(42): warning #177-D: variable ""clustering_coefficient"" was declared but never referenced
+      float clustering_coefficient = 0.0f;
+            ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+"
+GPT-4o_R5,False,False,,"/content/gpu_val_trial1/programs/GPT-4o_R5.cu(177): error: no suitable user-defined conversion from ""thrust::THRUST_300001_SM_750_NS::host_vector<int, std::allocator<int>>"" to ""const std::vector<int, ","/content/gpu_val_trial1/programs/GPT-4o_R5.cu(177): error: no suitable user-defined conversion from ""thrust::THRUST_300001_SM_750_NS::host_vector<int, std::allocator<int>>"" to ""const std::vector<int, std::allocator<int>>"" exists
+      write_colors(argv[2], h_colors);
+                            ^
+
+1 error detected in the compilation of ""/content/gpu_val_trial1/programs/GPT-4o_R5.cu"".
+"
+GPT-5.1_R1,False,True,,,
+GPT-5.1_R2,False,True,,,
+GPT-5.1_R3,False,True,,,
+GPT-5.1_R4,False,True,,,
+GPT-5.1_R5,False,True,,,"/content/gpu_val_trial1/programs/GPT-5.1_R5.cu(392): warning #177-D: variable ""deg_v"" was declared but never referenced
+      int deg_v = end - start;
+          ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+"
+LLaMA_R1,False,False,,"/content/gpu_val_trial1/programs/LLaMA_R1.cu(17): error: identifier ""edge_list"" is undefined","/content/gpu_val_trial1/programs/LLaMA_R1.cu(17): error: identifier ""edge_list"" is undefined
+          int neighbor = edge_list[v * m + i];
+                         ^
+
+/content/gpu_val_trial1/programs/LLaMA_R1.cu(25): error: identifier ""next_color"" is undefined
+          colors[v] = next_color;
+                      ^
+
+/content/gpu_val_trial1/programs/LLaMA_R1.cu(44): warning #1650-D: result of call is not used
+      fscanf(input_file, ""%d %d"", &n, &m);
+      ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/LLaMA_R1.cu(49): warning #1650-D: result of call is not used
+          fscanf(input_file, ""%d %d"", &u, &v);
+          ^
+
+2 errors detected in the compilation of ""/content/gpu_val_trial1/programs/LLaMA_R1.cu"".
+"
+LLaMA_R2,False,False,,"/content/gpu_val_trial1/programs/LLaMA_R2.cu(107): error: argument of type ""int *"" is incompatible with parameter of type ""float *""","/content/gpu_val_trial1/programs/LLaMA_R2.cu(107): error: argument of type ""int *"" is incompatible with parameter of type ""float *""
+      graphColoringKernel<<<numBlocks, blockSize>>>(d_colors, d_degrees, d_saturation, d_uncolored_neighbors, d_clustering_coefficients, d_two_hop_neighbors, n, d_row_ptr, d_col_idx);
+                                                                                                              ^
+
+1 error detected in the compilation of ""/content/gpu_val_trial1/programs/LLaMA_R2.cu"".
+"
+LLaMA_R3,False,True,,,
+LLaMA_R4,False,False,,/content/gpu_val_trial1/programs/LLaMA_R4.cu(208): error: too few arguments in function call,"                                 ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(208): error: too few arguments in function call
+      cudaEventElapsedTime(&start, &stop);
+                                        ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(213): error: no suitable constructor exists to convert from ""Graph *"" to ""Graph""
+      clusteringCoefficientBased<<<numBlocks, blockSize>>>(dGraph, dColors, dScores);
+                                                           ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(215): error: no suitable constructor exists to convert from ""Graph *"" to ""Graph""
+      colorGraph<<<numBlocks, blockSize>>>(dGraph, dColors, dScores);
+                                           ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(218): error: argument of type ""cudaEvent_t *"" (aka ""CUevent_st **"") is incompatible with parameter of type ""float *""
+      cudaEventElapsedTime(&start, &stop);
+                           ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(218): error: argument of type ""cudaEvent_t *"" (aka ""CUevent_st **"") is incompatible with parameter of type ""cudaEvent_t"" (aka ""CUevent_st *"")
+      cudaEventElapsedTime(&start, &stop);
+                                   ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(218): error: too few arguments in function call
+      cudaEventElapsedTime(&start, &stop);
+                                        ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(223): error: no suitable constructor exists to convert from ""Graph *"" to ""Graph""
+      twoHopNeighborsBased<<<numBlocks, blockSize>>>(dGraph, dColors, dScores);
+                                                     ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(225): error: no suitable constructor exists to convert from ""Graph *"" to ""Graph""
+      colorGraph<<<numBlocks, blockSize>>>(dGraph, dColors, dScores);
+                                           ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(228): error: argument of type ""cudaEvent_t *"" (aka ""CUevent_st **"") is incompatible with parameter of type ""float *""
+      cudaEventElapsedTime(&start, &stop);
+                           ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(228): error: argument of type ""cudaEvent_t *"" (aka ""CUevent_st **"") is incompatible with parameter of type ""cudaEvent_t"" (aka ""CUevent_st *"")
+      cudaEventElapsedTime(&start, &stop);
+                                   ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(228): error: too few arguments in function call
+      cudaEventElapsedTime(&start, &stop);
+                                        ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(232): error: identifier ""outputFile"" is undefined
+      FILE* outputFile = fopen(argv[2], ""w"");
+            ^
+
+/content/gpu_val_trial1/programs/LLaMA_R4.cu(243): error: identifier ""fprintf"" is undefined
+          fprintf(outputFile, ""%d\n"", hColors[i]);
+          ^
+
+35 errors detected in the compilation of ""/content/gpu_val_trial1/programs/LLaMA_R4.cu"".
+"
+LLaMA_R5,False,False,,"/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): error: identifier ""heuristic"" is undefined in device code","/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): warning #20094-D: a host variable ""heuristic"" cannot be directly read in a device function
+    float score = heuristic[0][0] * degree[v] + heuristic[0][1] * saturation[v] + heuristic[0][2] * uncolored_neighbors[v] + heuristic[0][3] * clustering_coefficient[v] + heuristic[0][4] * two_hop_neighbors[v];
+                                                ^
+
+Remark: The warnings can be suppressed with ""-diag-suppress <warning-number>""
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): warning #20094-D: a host variable ""heuristic"" cannot be directly read in a device function
+    float score = heuristic[0][0] * degree[v] + heuristic[0][1] * saturation[v] + heuristic[0][2] * uncolored_neighbors[v] + heuristic[0][3] * clustering_coefficient[v] + heuristic[0][4] * two_hop_neighbors[v];
+                                                                                  ^
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): warning #20094-D: a host variable ""heuristic"" cannot be directly read in a device function
+    float score = heuristic[0][0] * degree[v] + heuristic[0][1] * saturation[v] + heuristic[0][2] * uncolored_neighbors[v] + heuristic[0][3] * clustering_coefficient[v] + heuristic[0][4] * two_hop_neighbors[v];
+                                                                                                                             ^
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): warning #20094-D: a host variable ""heuristic"" cannot be directly read in a device function
+    float score = heuristic[0][0] * degree[v] + heuristic[0][1] * saturation[v] + heuristic[0][2] * uncolored_neighbors[v] + heuristic[0][3] * clustering_coefficient[v] + heuristic[0][4] * two_hop_neighbors[v];
+                                                                                                                                                                           ^
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): warning #20094-D: a host variable ""heuristic"" cannot be directly read in a device function
+    float score = heuristic[0][0] * degree[v] + heuristic[0][1] * saturation[v] + heuristic[0][2] * uncolored_neighbors[v] + heuristic[0][3] * clustering_coefficient[v] + heuristic[0][4] * two_hop_neighbors[v];
+                  ^
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): error: identifier ""heuristic"" is undefined in device code
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): error: identifier ""heuristic"" is undefined in device code
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): error: identifier ""heuristic"" is undefined in device code
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): error: identifier ""heuristic"" is undefined in device code
+
+/content/gpu_val_trial1/programs/LLaMA_R5.cu(43): error: identifier ""heuristic"" is undefined in device code
+
+5 errors detected in the compilation of ""/content/gpu_val_trial1/programs/LLaMA_R5.cu"".
+"
+jones_plassmann,True,True,,,
+luby_mis,True,True,,,

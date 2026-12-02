@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that are constrained now (high saturation) but will create future constraints through their two-hop neighborhood structure.
+- Formula: score(v) = 10 * saturation(v) + 2 * two_hop_neighbors(v) + 1 * degree(v)
+- Tie-breaking: First by saturation(v) descending, then by degree(v) descending, then by vertex ID ascending.
+
+Heuristic #2:
+- Intuition: Focus on vertices in dense local regions (high clustering) with many uncolored neighbors to resolve tightly-connected subgraphs early.
+- Formula: score(v) = 100 * local_clustering_coefficient(v) + 5 * number_of_uncolored_neighbors(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by local_clustering_coefficient(v) descending, then by vertex ID ascending.
+
+Heuristic #3:
+- Intuition: Target vertices with many uncolored neighbors and large two-hop reach to reduce future branching factor while ignoring current saturation.
+- Formula: score(v) = 8 * number_of_uncolored_neighbors(v) + 3 * two_hop_neighbors(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by two_hop_neighbors(v) descending (using degree(v) as proxy), then by vertex ID ascending.
+
+Heuristic #4:
+- Intuition: Balance current constraint pressure (saturation) with low clustering to prioritize bridge vertices that connect different graph regions.
+- Formula: score(v) = 15 * saturation(v) - 20 * local_clustering_coefficient(v) + 3 * degree(v)
+- Tie-breaking: First by saturation(v) descending, then by local_clustering_coefficient(v) ascending, then by vertex ID ascending.
+
+Heuristic #5:
+- Intuition: Emphasize vertices with high two-hop reach combined with low local clustering to address sparse but far-reaching structural bottlenecks.
+- Formula: score(v) = 5 * two_hop_neighbors(v) - 30 * local_clustering_coefficient(v) + 2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: First by two_hop_neighbors(v) descending (using degree(v) as proxy), then by number_of_uncolored_neighbors(v) descending, then by vertex ID ascending.

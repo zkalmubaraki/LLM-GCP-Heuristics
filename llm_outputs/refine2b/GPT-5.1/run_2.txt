@@ -1,0 +1,54 @@
+Variant A:
+- Intuition:  
+  The four “fail” graphs are all moderately/highly clustered and relatively degree-homogeneous compared to the BA graphs where the original heuristic excelled. DSATUR’s advantage there comes from being more “color-driven” and less distracted by fine structural details when degrees are similar. Variant A shifts the balance toward saturation and uncolored-neighbor pressure, and slightly *reduces* the weight of clustering and long-range structure so that, in almost-regular, clustered graphs (like the WS and ER failures), it behaves closer to a strong DSATUR variant while still keeping some of the original structural bias that worked well on BA.
+
+- Formula:  
+  Use:
+  - saturation(v) with stronger emphasis  
+  - number_of_uncolored_neighbors(v) to approximate “future constraint”  
+  - degree(v) mainly as a tie-breaker proxy  
+  - local_clustering_coefficient(v) and two_hop_neighbors(v) with reduced impact
+
+  Concretely:
+  \[
+  \text{score}(v) = 8.0 \cdot \text{saturation}(v)
+                  + 1.5 \cdot \text{number\_of\_uncolored\_neighbors}(v)
+                  + 0.20 \cdot \text{degree}(v)
+                  + 0.50 \cdot \text{local\_clustering\_coefficient}(v)
+                  + 0.001 \cdot \text{two\_hop\_neighbors}(v)
+  \]
+
+- Tie-breaking:  
+  If scores are equal, break ties by:
+  1. Higher saturation(v)  
+  2. Then higher degree(v)  
+  3. Then higher number_of_uncolored_neighbors(v)  
+  4. Then smaller vertex id (or input index)
+
+
+Variant B:
+- Intuition:  
+  The WS failures suggest that overemphasizing clustering can make the heuristic focus too much on tightly knit, low-variance neighborhoods, which may delay coloring crucial vertices that determine the global chromatic number. At the same time, long-range structure (two-hop reach) and immediate degree pressure both matter more on ER/WS than on highly skewed BA graphs. Variant B explicitly downweights local clustering, upweights two-hop reach and degree, and keeps saturation dominant. The intent is to prioritize vertices that (a) are already color-constrained and (b) have a large two-step footprint in the still-uncolored region, mitigating the extra-color issue on ER/WS while maintaining performance on BA.
+
+- Formula:  
+  Use:
+  - saturation(v) as the primary driver  
+  - degree(v) and two_hop_neighbors(v) as strong structural signals  
+  - number_of_uncolored_neighbors(v) as a mid-level adjustment  
+  - local_clustering_coefficient(v) with only a light weight
+
+  Concretely:
+  \[
+  \text{score}(v) = 7.0 \cdot \text{saturation}(v)
+                  + 0.40 \cdot \text{degree}(v)
+                  + 0.0025 \cdot \text{two\_hop\_neighbors}(v)
+                  + 1.0 \cdot \text{number\_of\_uncolored\_neighbors}(v)
+                  + 0.20 \cdot \text{local\_clustering\_coefficient}(v)
+  \]
+
+- Tie-breaking:  
+  If scores are equal, break ties by:
+  1. Higher saturation(v)  
+  2. Then higher number_of_uncolored_neighbors(v)  
+  3. Then higher degree(v)  
+  4. Then smaller vertex id (or input index)

@@ -1,0 +1,22 @@
+Here are two refined variants that aim to address the failures while maintaining the strengths of the original heuristic:
+
+---
+
+**Variant A:**  
+- **Intuition**: The original heuristic struggles on dense ER graphs with high average degree and low clustering. To address this, we reduce the emphasis on local clustering (which is less meaningful in ER graphs) and increase the weight of saturation and degree, which are more reliable in such cases. We also introduce `two_hop_neighbors` to better capture global constraints.  
+- **Formula**:  
+  `score(v) = 1.0 * degree(v) + 4 * saturation(v) - 0.3 * number_of_uncolored_neighbors(v) + 1 * local_clustering_coefficient(v) + 0.5 * two_hop_neighbors(v)`  
+- **Tie-breaking**: Prefer the vertex with higher degree (if still tied, prefer higher ID).  
+
+**Variant B:**  
+- **Intuition**: The WS graphs where the heuristic failed have high clustering and regular-like degree distributions. Here, we boost the influence of saturation and clustering while downplaying uncolored neighbors (since high clustering means many neighbors share connections). We also add a small penalty for two-hop neighbors to avoid overloading colors in dense local regions.  
+- **Formula**:  
+  `score(v) = 0.5 * degree(v) + 5 * saturation(v) - 0.1 * number_of_uncolored_neighbors(v) + 3 * local_clustering_coefficient(v) - 0.2 * two_hop_neighbors(v)`  
+- **Tie-breaking**: Prefer the vertex with higher saturation (if still tied, prefer higher clustering).  
+
+--- 
+
+**Key adjustments**:  
+- For **Variant A**, we increased weights for degree/saturation (critical for ER) and added `two_hop_neighbors` to indirectly account for global density.  
+- For **Variant B**, we amplified saturation and clustering (key for WS) and lightly penalized two-hop neighbors to avoid local color conflicts.  
+- Both variants retain the original structure but rebalance terms based on the failure cases.

@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that are highly connected within a dense local neighborhood, which can reduce future conflicts.
+- Formula: score(v) = 2 * degree(v) + 3 * local_clustering_coefficient(v)
+- Tie-breaking: saturation(v) > number_of_uncolored_neighbors(v) > vertex ID
+
+Heuristic #2:
+- Intuition: Focus on vertices with many uncolored neighbors and a high saturation to quickly reduce options for uncolored vertices.
+- Formula: score(v) = 1 * saturation(v) + 4 * number_of_uncolored_neighbors(v)
+- Tie-breaking: degree(v) > local_clustering_coefficient(v) > vertex ID
+
+Heuristic #3:
+- Intuition: Target vertices with a large number of two-hop neighbors to limit the spread of color conflicts in the broader graph.
+- Formula: score(v) = 1 * degree(v) + 2 * two_hop_neighbors(v)
+- Tie-breaking: saturation(v) > number_of_uncolored_neighbors(v) > vertex ID
+
+Heuristic #4:
+- Intuition: Balance between local saturation and broader connectivity to strategically manage color allocation.
+- Formula: score(v) = 2 * saturation(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: degree(v) > local_clustering_coefficient(v) > vertex ID
+
+Heuristic #5:
+- Intuition: Maximize immediate local impact by considering both clustering and the number of uncolored neighbors.
+- Formula: score(v) = 3 * local_clustering_coefficient(v) + 2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: degree(v) > saturation(v) > vertex ID

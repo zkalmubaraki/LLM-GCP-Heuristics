@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795701772-oPxVjr1z3Lhi3sKsBGq5",
+ "object": "chat.completion",
+ "created": 1795701772,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition: The heuristic loses to DSATUR only on relatively dense / moderately dense instances (medium ER/WS, large BA) where pure saturation is already strong. Those graphs have:\n  - Medium/high average degree\n  - Moderate clustering (ER) or quite high clustering (WS medium)\n  - Large hubs (BA large) where local clustering is very low\n  In these cases, my original heuristic over‑weights clustering and degree, distracting from saturation when conflicts matter most. Variant A therefore:\n  - Increases the weight of saturation so that in dense regions it behaves closer to DSATUR.\n  - Reduces the direct impact of clustering and degree.\n  - Uses number_of_uncolored_neighbors to favor vertices whose saturation is about to grow quickly (i.e., “saturation potential”) instead of static degree.\n  This aims to preserve the improvements seen on small/medium and ER/WS/BA overall, while reducing the risk of picking “harmless” high‑clustering vertices too early in the denser, harder cases.\n\n- Formula:  \n  Use all features except two_hop_neighbors, but rebalanced:\n\n  score(v) = 5.0 * saturation(v)  \n        + 1.0 * local_clustering_coefficient(v)  \n        + 0.15 * degree(v)  \n        + 0.20 * number_of_uncolored_neighbors(v)\n\n- Tie-breaking:\n  1) Higher saturation(v)  \n  2) Higher number_of_uncolored_neighbors(v)  \n  3) Higher degree(v)  \n  4) Higher local_clustering_coefficient(v)  \n  5) Finally, break any remaining ties by smallest vertex id (or any fixed, deterministic ordering).\n\n\nVariant B:\n- Intuition: The problematic instances are:\n  - BA large with heavy‑tailed degree, low clustering: need to prioritize high‑impact hubs and their two‑hop neighborhoods.\n  - Medium ER/WS with moderate/high density: need to see “beyond” immediate degree to where conflicts will spread.\n  Variant B:\n  - Uses a strong saturation term (close to A, still DSATUR‑like when needed).\n  - De‑emphasizes raw degree and clustering further.\n  - Introduces a modest weight on two_hop_neighbors to target vertices that sit in large radius‑2 neighborhoods (hubs and near‑hubs), which are particularly important in BA and reasonably helpful in ER/WS.\n  - Keeps a small number_of_uncolored_neighbors term to capture imminent conflict growth.\n  This variant should particularly address the BA‑large failures and the medium dense ER/WS cases by recognizing structurally central vertices earlier.\n\n- Formula:  \n  Use all five features with emphasis on saturation and two-hop reach:\n\n  score(v) = 5.0 * saturation(v)  \n        + 0.8 * local_clustering_coefficient(v)  \n        + 0.10 * degree(v)  \n        + 0.15 * number_of_uncolored_neighbors(v)  \n        + 0.002 * two_hop_neighbors(v)\n\n- Tie-breaking:\n  1) Higher saturation(v)  \n  2) Higher two_hop_neighbors(v)  \n  3) Higher number_of_uncolored_neighbors(v)  \n  4) Higher degree(v)  \n  5) Higher local_clustering_coefficient(v)  \n  6) Finally, break any remaining ties by smallest vertex id (or any fixed, deterministic ordering).",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 936,
+  "completion_tokens": 765,
+  "total_tokens": 1701,
+  "cost": 0.00882,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00882,
+   "upstream_inference_prompt_cost": 0.00117,
+   "upstream_inference_completions_cost": 0.00765
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/GPT-5.1.txt",
+  "utc": "2026-11-26T14:03:00Z"
+ }
+}

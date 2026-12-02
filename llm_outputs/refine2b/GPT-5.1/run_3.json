@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702761-5e6k8kF3cVK7Dz4L9pg3",
+ "object": "chat.completion",
+ "created": 1795702761,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition:  \n  The four “fail” cases are all relatively dense and/or highly clustered, and DSATUR’s advantage there comes from being more “purely saturation-driven” once the graph is fairly dense and degree variation is moderate. Variant A shifts more weight to saturation, slightly reduces the influence of pure degree, and modestly increases the preference for highly clustered vertices so that tightly knit regions are colored earlier with a more DSATUR-like priority, while preserving the original strengths on sparse and scale-free graphs.\n\n- Formula:  \n  score(v) = 8.0 * saturation(v)  \n      + 1.5 * local_clustering_coefficient(v)  \n      + 0.15 * degree(v)  \n      + 0.0015 * two_hop_neighbors(v)\n\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger degree(v)  \n  3) Larger number_of_uncolored_neighbors(v)  \n  4) Larger local_clustering_coefficient(v)  \n  5) Larger two_hop_neighbors(v)  \n  6) If still tied, break by vertex id (e.g., smallest id first)\n\n\nVariant B:\n- Intuition:  \n  The BA large and ER medium failures suggest that when there are strong hubs or dense regions, the algorithm should more aggressively prioritize vertices that are both highly saturated and still “influential” on the yet-uncolored portion of the graph. Variant B combines higher saturation weight with an explicit term for number_of_uncolored_neighbors, and further upweights two-hop reach to better front‑load vertices that control large local neighborhoods, while slightly de-emphasizing raw degree and clustering compared to A.\n\n- Formula:  \n  score(v) = 7.0 * saturation(v)  \n      + 0.40 * number_of_uncolored_neighbors(v)  \n      + 0.80 * local_clustering_coefficient(v)  \n      + 0.10 * degree(v)  \n      + 0.003 * two_hop_neighbors(v)\n\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger number_of_uncolored_neighbors(v)  \n  3) Larger degree(v)  \n  4) Larger two_hop_neighbors(v)  \n  5) Larger local_clustering_coefficient(v)  \n  6) If still tied, break by vertex id (e.g., smallest id first)",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 779,
+  "completion_tokens": 551,
+  "total_tokens": 1330,
+  "cost": 0.00648375,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00648375,
+   "upstream_inference_prompt_cost": 0.00097375,
+   "upstream_inference_completions_cost": 0.00551
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/GPT-5.1.txt",
+  "utc": "2026-11-26T14:19:30Z"
+ }
+}

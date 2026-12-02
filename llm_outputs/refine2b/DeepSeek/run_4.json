@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702893-vu4Eqfap05Ova5Zv7fkl",
+ "object": "chat.completion",
+ "created": 1795702893,
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "provider": "SiliconFlow",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Here are two refined variants that address the failures while preserving the strengths:\n\n---\n\n**Variant A:**\n- **Intuition:** The heuristic struggles most on dense ER graphs where saturation and clustering are low. We strengthen the influence of saturation (critical in dense graphs) and slightly reduce reliance on clustering (less predictive in ER graphs). The two-hop neighbor count is added to detect vertices whose coloring may have a wider impact.\n- **Formula:**  \n  \\( \\text{score}(v) = 0.3 \\cdot \\text{degree}(v) + 4 \\cdot \\text{saturation}(v) - 0.3 \\cdot \\text{number\\_of\\_uncolored\\_neighbors}(v) + 1 \\cdot \\text{local\\_clustering\\_coefficient}(v) + 0.2 \\cdot \\text{two\\_hop\\_neighbors}(v) \\)  \n- **Tie-breaking:** Prefer the vertex with higher saturation, then higher degree.\n\n---\n\n**Variant B:**\n- **Intuition:** For the WS/ER cases where DSATUR wins, the original heuristic may over-prioritize local clustering. This variant dramatically increases the weight of saturation (like DSATUR) but retains a small clustering term for BA/WS graphs. The uncolored neighbor term is inverted to *reward* uncolored neighbors, as these often indicate vertices that should be colored early to limit color spread.\n- **Formula:**  \n  \\( \\text{score}(v) = 0.1 \\cdot \\text{degree}(v) + 5 \\cdot \\text{saturation}(v) + 0.2 \\cdot \\text{number\\_of\\_uncolored\\_neighbors}(v) + 0.5 \\cdot \\text{local\\_clustering\\_coefficient}(v) \\)  \n- **Tie-breaking:** Prefer the vertex with higher degree, then lower clustering (to prioritize hubs in sparse regions).\n\n---\n\n**Key Adjustments:**\n1. **Variant A** targets ER failures by:\n   - Boosting saturation’s weight (from 3→4) to align with DSATUR’s logic in dense graphs.\n   - Adding two-hop neighbors to implicitly account for longer-range dependencies.\n2. **Variant B** flips the uncolored neighbor term to reward \"early\" coloring of vertices with many uncolored neighbors, which helps prevent color spillover in WS/ER graphs. The high saturation weight (5) mimics DSATUR’s core strength.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1135,
+  "completion_tokens": 530,
+  "total_tokens": 1665,
+  "cost": 0.00081375,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00081375,
+   "upstream_inference_prompt_cost": 0.00028375,
+   "upstream_inference_completions_cost": 0.00053
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "deepseek/deepseek-chat-v3-0324",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/DeepSeek.txt",
+  "utc": "2026-11-26T14:21:51Z"
+ }
+}

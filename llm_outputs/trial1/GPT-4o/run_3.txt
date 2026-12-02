@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices with high saturation and degree to minimize color conflicts early.
+- Formula: score(v) = 2 * saturation(v) + degree(v)
+- Tie-breaking: Use saturation(v), then degree(v), then vertex ID.
+
+Heuristic #2:
+- Intuition: Focus on vertices with many two-hop neighbors to potentially reduce future conflicts.
+- Formula: score(v) = two_hop_neighbors(v)
+- Tie-breaking: Use number_of_uncolored_neighbors(v), then degree(v), then vertex ID.
+
+Heuristic #3:
+- Intuition: Target vertices with a high number of uncolored neighbors to propagate constraints.
+- Formula: score(v) = 3 * number_of_uncolored_neighbors(v) + local_clustering_coefficient(v)
+- Tie-breaking: Use number_of_uncolored_neighbors(v), then saturation(v), then vertex ID.
+
+Heuristic #4:
+- Intuition: Choose vertices that are central in their local neighborhood to manage clustered areas.
+- Formula: score(v) = degree(v) + 2 * local_clustering_coefficient(v)
+- Tie-breaking: Use local_clustering_coefficient(v), then degree(v), then vertex ID.
+
+Heuristic #5:
+- Intuition: Balance between saturation and neighborhood reach to ensure diverse coloring.
+- Formula: score(v) = saturation(v) + number_of_uncolored_neighbors(v)
+- Tie-breaking: Use saturation(v), then number_of_uncolored_neighbors(v), then vertex ID.

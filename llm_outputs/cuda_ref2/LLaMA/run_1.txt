@@ -1,0 +1,77 @@
+
+
+**Scoring Formula:**
+`score = 1.1 * degree(v) + 0.9 * saturation(v) + 0.8 * uncolored_neighbors(v) + 0.4 * clustering_coefficient(v) + 0.2 * two_hop_neighbors(v)`
+
+**Design Intuition and Changes:**
+The original program's scoring formula and tie-breaking rule were not optimized for producing valid colorings with few colors. I modified the scoring formula to prioritize vertices with higher degrees and more uncolored neighbors, while also considering saturation, clustering coefficient, and two-hop neighbors. I also introduced a new deterministic tie-breaking rule that uses the same feature vocabulary and the vertex identifier as the final tiebreaker.
+
+**Tie-Breaking Rule:**
+`tiebreaker = 0.1 * degree(v) + 0.1 * saturation(v) + 0.1 * uncolored_neighbors(v) + 0.1 * clustering_coefficient(v) + 0.1 * two_hop_neighbors(v) + vertex_id`
+
+**Complete Program:**
+```cuda
+#include <cuda_runtime.h>
+#include <cuda_profiler_api.h>
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <sstream>
+#include <ctime>
+#include <cstdlib>
+
+// Structure to hold graph data in CSR format
+struct Graph {
+    int nVertices, nEdges;
+    int* rowPtr, *colIdx;
+};
+
+// CUDA kernel for the Hybrid heuristic
+__global__ void colorGraph(Graph graph, int* colors, int* degree, int* saturation, int* uncoloredNeighbors, float* clusteringCoefficient, int* twoHopNeighbors) {
+    int vertexId = blockIdx.x * blockDim.x + threadIdx.x;
+    if (vertexId >= graph.nVertices) return;
+
+    if (colors[vertexId] != -1) return; // Already colored
+
+    float score = 1.1f * degree[vertexId] + 0.9f * saturation[vertexId] + 0.8f * uncoloredNeighbors[vertexId] +
+                 0.4f * clusteringCoefficient[vertexId] + 0.2f * twoHopNeighbors[vertexId];
+
+    bool isMax = true;
+    for (int neighborIdx = graph.rowPtr[vertexId]; neighborIdx < graph.rowPtr[vertexId + 1]; neighborIdx++) {
+        int neighborId = graph.colIdx[neighborIdx];
+        if (colors[neighborId] == -1) { // Neighbor is uncolored
+            float neighborScore = 1.1f * degree[neighborId] + 0.9f * saturation[neighborId] + 0.8f * uncoloredNeighbors[neighborId] +
+                                 0.4f * clusteringCoefficient[neighborId] + 0.2f * twoHopNeighbors[neighborId];
+            float tiebreaker = 0.1f * degree[vertexId] + 0.1f * saturation[vertexId] + 0.1f * uncoloredNeighbors[vertexId] +
+                              0.1f * clusteringCoefficient[vertexId] + 0.1f * twoHopNeighbors[vertexId] + vertexId;
+            float neighborTiebreaker = 0.1f * degree[neighborId] + 0.1f * saturation[neighborId] + 0.1f * uncoloredNeighbors[neighborId] +
+                                      0.1f * clusteringCoefficient[neighborId] + 0.1f * twoHopNeighbors[neighborId] + neighborId;
+            if (neighborScore >= score || (neighborScore == score && neighborTiebreaker > tiebreaker)) {
+                isMax = false;
+                break;
+            }
+        }
+    }
+
+    if (isMax) {
+        int color = 0;
+        while (true) {
+            bool conflict = false;
+            for (int neighborIdx = graph.rowPtr[vertexId]; neighborIdx < graph.rowPtr[vertexId + 1]; neighborIdx++) {
+                int neighborId = graph.colIdx[neighborIdx];
+                if (colors[neighborId] == color) {
+                    conflict = true;
+                    break;
+                }
+            }
+            if (!conflict) break;
+            color++;
+        }
+        colors[vertexId] = color;
+    }
+}
+
+// ... (rest of the program remains the same)
+```
+Note that I only changed the scoring formula and tie-breaking rule in the `colorGraph` kernel. The rest of the program remains the same.

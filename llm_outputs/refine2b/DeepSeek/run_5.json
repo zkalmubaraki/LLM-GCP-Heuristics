@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702912-rQay625TMpNQgkXX9i0a",
+ "object": "chat.completion",
+ "created": 1795702912,
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "provider": "SiliconFlow",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Here are two refined variants designed to address the failures while maintaining strengths:\n\n---\n\n**Variant A:**  \n- **Intuition:** The heuristic struggles most with high-degree, low-clustering ER graphs where DSATUR excels. To counter this, we increase the weight of saturation (DSATUR's core strength) while reducing reliance on degree and uncolored neighbors. The local clustering coefficient remains important but is slightly downweighted to avoid overfitting to BA/WS graphs.  \n- **Formula:**  \n  `score(v) = 0.3 * degree(v) + 4 * saturation(v) - 0.3 * number_of_uncolored_neighbors(v) + 1.5 * local_clustering_coefficient(v)`  \n- **Tie-breaking:** Original degree (highest first).  \n\n**Variant B:**  \n- **Intuition:** The worst cases involve dense ER graphs with low clustering and high degree variation. Here, two-hop neighbors may help prioritize vertices that constrain more distant parts of the graph, while saturation is further emphasized. The negative weight for uncolored neighbors is removed to avoid penalizing sparse regions prematurely.  \n- **Formula:**  \n  `score(v) = 0.2 * degree(v) + 5 * saturation(v) + 0.5 * two_hop_neighbors(v) + 1 * local_clustering_coefficient(v)`  \n- **Tie-breaking:** Saturation (highest first), then degree.  \n\n--- \n\n**Key Adjustments:**  \n- **Variant A** reduces degree/uncolored weights and boosts saturation to better handle ER graphs while preserving clustering for BA/WS.  \n- **Variant B** introduces two-hop neighbors to indirectly address global constraints (critical in dense ER graphs) and removes the uncolored-neighbor penalty, which sometimes backfires in high-degree regions.  \n\nBoth variants retain the original’s success on BA/WS graphs but should improve on ER cases where DSATUR previously won.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1135,
+  "completion_tokens": 412,
+  "total_tokens": 1547,
+  "cost": 0.00069575,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00069575,
+   "upstream_inference_prompt_cost": 0.00028375,
+   "upstream_inference_completions_cost": 0.000412
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "deepseek/deepseek-chat-v3-0324",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/DeepSeek.txt",
+  "utc": "2026-11-26T14:22:08Z"
+ }
+}

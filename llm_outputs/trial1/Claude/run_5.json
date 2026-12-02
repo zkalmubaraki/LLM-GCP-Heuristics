@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526646-Bhn0O29wDUPbsF89UrUF",
+ "object": "chat.completion",
+ "created": 1795526646,
+ "model": "anthropic/claude-sonnet-4.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "Heuristic #1:\n- Intuition: Prioritize vertices in dense local regions that will soon become constrained, balancing current saturation with future conflict potential.\n- Formula: score(v) = 3 * saturation(v) + 2 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v)\n- Tie-breaking: First by saturation(v) descending, then by local_clustering_coefficient(v) descending, then by vertex ID ascending.\n\nHeuristic #2:\n- Intuition: Target vertices that bridge dense clusters by combining uncolored neighborhood size with two-hop reach while penalizing already-constrained vertices.\n- Formula: score(v) = 5 * number_of_uncolored_neighbors(v) + 2 * two_hop_neighbors(v) - 3 * saturation(v)\n- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by degree(v) descending, then by vertex ID ascending.\n\nHeuristic #3:\n- Intuition: Focus on vertices with high future constraint potential by emphasizing two-hop neighborhoods and clustering while keeping saturation as a secondary factor.\n- Formula: score(v) = 4 * two_hop_neighbors(v) + 3 * local_clustering_coefficient(v) + 1 * saturation(v)\n- Tie-breaking: First by two_hop_neighbors(v) descending, then by saturation(v) descending, then by vertex ID ascending.\n\nHeuristic #4:\n- Intuition: Balance immediate constraints with structural importance by combining degree and saturation while downweighting clustering to favor bridge vertices.\n- Formula: score(v) = 4 * saturation(v) + 3 * degree(v) - 2 * local_clustering_coefficient(v)\n- Tie-breaking: First by saturation(v) descending, then by degree(v) descending, then by vertex ID ascending.\n\nHeuristic #5:\n- Intuition: Prioritize vertices in sparse local structures with many uncolored neighbors to delay coloring of tightly-clustered regions.\n- Formula: score(v) = 6 * number_of_uncolored_neighbors(v) - 4 * local_clustering_coefficient(v) + 1 * degree(v)\n- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by local_clustering_coefficient(v) ascending, then by vertex ID ascending.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 523,
+  "completion_tokens": 607,
+  "total_tokens": 1130,
+  "cost": 0.010674,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.010674,
+   "upstream_inference_prompt_cost": 0.001569,
+   "upstream_inference_completions_cost": 0.009105
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "anthropic/claude-sonnet-4.5",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:24:16Z"
+ }
+}

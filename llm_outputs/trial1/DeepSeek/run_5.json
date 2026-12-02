@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526757-QOu8g46xKfs6yWFmWKnh",
+ "object": "chat.completion",
+ "created": 1795526757,
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "provider": "SiliconFlow",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Here are five distinct vertex-ordering heuristics for graph coloring, adhering strictly to your constraints:  \n\n---\n\n### **Heuristic #1:**  \n- **Intuition:** Prioritize vertices with high local clustering (likely in dense neighborhoods) and many two-hop neighbors (potential conflicts).  \n- **Formula:** `score(v) = 2 * local_clustering_coefficient(v) + two_hop_neighbors(v)`  \n- **Tie-breaking:** Break ties by `saturation(v)`, then `degree(v)`, then vertex ID.  \n\n---\n\n### **Heuristic #2:**  \n- **Intuition:** Balance between high-degree vertices and uncolored neighbors to address both immediate and future constraints.  \n- **Formula:** `score(v) = degree(v) + 0.5 * number_of_uncolored_neighbors(v)`  \n- **Tie-breaking:** Break ties by `saturation(v)`, then `local_clustering_coefficient(v)`, then vertex ID.  \n\n---\n\n### **Heuristic #3:**  \n- **Intuition:** Favor vertices with high saturation (constrained coloring choices) and many two-hop neighbors (spreading color impact).  \n- **Formula:** `score(v) = 3 * saturation(v) + two_hop_neighbors(v)`  \n- **Tie-breaking:** Break ties by `degree(v)`, then `number_of_uncolored_neighbors(v)`, then vertex ID.  \n\n---\n\n### **Heuristic #4:**  \n- **Intuition:** Prefer vertices with many uncolored neighbors (future constraints) and low local clustering (sparse neighborhoods may propagate constraints).  \n- **Formula:** `score(v) = 2 * number_of_uncolored_neighbors(v) - local_clustering_coefficient(v)`  \n- **Tie-breaking:** Break ties by `saturation(v)`, then `degree(v)`, then vertex ID.  \n\n---\n\n### **Heuristic #5:**  \n- **Intuition:** Combine degree and two-hop neighbors to prioritize central vertices with wide influence.  \n- **Formula:** `score(v) = 1.5 * degree(v) + 0.5 * two_hop_neighbors(v)`  \n- **Tie-breaking:** Break ties by `saturation(v)`, then `local_clustering_coefficient(v)`, then vertex ID.  \n\n---\n\nEach heuristic is distinct, uses only the allowed features in linear combinations, and includes a deterministic tie-breaking rule. None are direct replications of DSATUR/RLF.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 408,
+  "completion_tokens": 526,
+  "total_tokens": 934,
+  "cost": 0.000628,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000628,
+   "upstream_inference_prompt_cost": 0.000102,
+   "upstream_inference_completions_cost": 0.000526
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "deepseek/deepseek-chat-v3-0324",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:26:17Z"
+ }
+}

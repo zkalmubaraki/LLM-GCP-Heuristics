@@ -1,0 +1,19 @@
+Looking at the failure patterns, I notice:
+
+1. **BA large graphs (0/4 wins)**: The heuristic struggles with scale-free networks having high-degree hubs. The current formula may not prioritize hubs early enough.
+
+2. **WS medium/large gaps**: These regular, high-clustering graphs need different treatment. The negative clustering coefficient may be counterproductive here.
+
+3. **ER medium gaps**: Dense random graphs with moderate degree variation need better saturation/degree balance.
+
+The current formula works well on small graphs and some medium graphs, suggesting the coefficients need adjustment for scale and graph structure characteristics.
+
+**Variant A:**
+- Intuition: Increase the weight on saturation (the core DSATUR principle) and reduce the penalty on clustering. For BA graphs with hubs, boost the degree term to ensure high-degree vertices are prioritized earlier. Add two_hop_neighbors to better handle dense graphs where local structure matters. The key insight is that saturation should dominate more strongly, especially as graphs scale up.
+- Formula: score(v) = 40 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 2 * local_clustering_coefficient(v) + 3 * degree(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: In case of equal scores, prioritize by degree(v) descending, then by vertex ID ascending.
+
+**Variant B:**
+- Intuition: The failures suggest that the clustering penalty is too aggressive for WS graphs and that degree needs more emphasis for BA hubs. This variant nearly eliminates the clustering penalty (keeping just a tiny negative weight to break ties favorably) and significantly boosts degree relative to the original. It also adds two_hop_neighbors with a small positive weight to help with dense ER graphs where second-order connectivity matters. The saturation term remains dominant but is balanced better with structural features.
+- Formula: score(v) = 35 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 0.5 * local_clustering_coefficient(v) + 4 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: In case of equal scores, prioritize by number_of_uncolored_neighbors(v) descending, then by vertex ID ascending.

@@ -1,0 +1,17 @@
+
+
+After analyzing the failures of the original heuristic, I propose two refined variants that address the weaknesses while maintaining its strengths.
+
+**Variant A:**
+
+- Intuition: This variant aims to reduce the number of colors used by focusing more on vertices with high degree and high local clustering coefficient. This is because high-degree vertices with many clustered neighbors are more likely to require additional colors.
+- Formula: score(v) = 0.6 * saturation(v) + 0.2 * number_of_uncolored_neighbors(v) + 0.1 * degree(v) + 0.1 * local_clustering_coefficient(v)
+- Tie-breaking: In case of a tie, the vertex with the highest degree is chosen.
+
+**Variant B:**
+
+- Intuition: This variant aims to reduce the number of colors used by considering the two-hop neighborhood of each vertex. By incorporating the number of two-hop neighbors, the heuristic can better anticipate potential color conflicts and prioritize vertices that may require additional colors.
+- Formula: score(v) = 0.7 * saturation(v) + 0.2 * number_of_uncolored_neighbors(v) + 0.05 * degree(v) + 0.05 * two_hop_neighbors(v)
+- Tie-breaking: In case of a tie, the vertex with the highest saturation is chosen.
+
+Both variants aim to maintain the strengths of the original heuristic while addressing its weaknesses. Variant A focuses on high-degree vertices with clustered neighbors, while Variant B considers the broader two-hop neighborhood to anticipate potential color conflicts.

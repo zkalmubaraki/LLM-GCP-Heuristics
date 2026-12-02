@@ -1,0 +1,40 @@
+Here are five distinct vertex-ordering heuristics for graph coloring, adhering strictly to your constraints:  
+
+---
+
+### **Heuristic #1:**  
+- **Intuition:** Prioritize vertices with high local clustering (likely in dense neighborhoods) and many two-hop neighbors (potential conflicts).  
+- **Formula:** `score(v) = 2 * local_clustering_coefficient(v) + two_hop_neighbors(v)`  
+- **Tie-breaking:** Break ties by `saturation(v)`, then `degree(v)`, then vertex ID.  
+
+---
+
+### **Heuristic #2:**  
+- **Intuition:** Balance between high-degree vertices and uncolored neighbors to address both immediate and future constraints.  
+- **Formula:** `score(v) = degree(v) + 0.5 * number_of_uncolored_neighbors(v)`  
+- **Tie-breaking:** Break ties by `saturation(v)`, then `local_clustering_coefficient(v)`, then vertex ID.  
+
+---
+
+### **Heuristic #3:**  
+- **Intuition:** Favor vertices with high saturation (constrained coloring choices) and many two-hop neighbors (spreading color impact).  
+- **Formula:** `score(v) = 3 * saturation(v) + two_hop_neighbors(v)`  
+- **Tie-breaking:** Break ties by `degree(v)`, then `number_of_uncolored_neighbors(v)`, then vertex ID.  
+
+---
+
+### **Heuristic #4:**  
+- **Intuition:** Prefer vertices with many uncolored neighbors (future constraints) and low local clustering (sparse neighborhoods may propagate constraints).  
+- **Formula:** `score(v) = 2 * number_of_uncolored_neighbors(v) - local_clustering_coefficient(v)`  
+- **Tie-breaking:** Break ties by `saturation(v)`, then `degree(v)`, then vertex ID.  
+
+---
+
+### **Heuristic #5:**  
+- **Intuition:** Combine degree and two-hop neighbors to prioritize central vertices with wide influence.  
+- **Formula:** `score(v) = 1.5 * degree(v) + 0.5 * two_hop_neighbors(v)`  
+- **Tie-breaking:** Break ties by `saturation(v)`, then `local_clustering_coefficient(v)`, then vertex ID.  
+
+---
+
+Each heuristic is distinct, uses only the allowed features in linear combinations, and includes a deterministic tie-breaking rule. None are direct replications of DSATUR/RLF.

@@ -1,0 +1,42 @@
+Variant A:
+- Intuition: Emphasize saturation more strongly (to better mimic DSATUR on the “hard” medium/large cases), slightly downweight degree, and add a mild penalty for picking vertices in highly clustered regions too early. The idea is: when saturation ties occur, prefer vertices that are structurally “spreading” (lower clustering) so colors are reused more globally, which should help on the dense ER/WS and high-degree BA instances where the original heuristic needed one extra color.
+
+- Formula:  
+  Let:
+  - sat(v) = saturation(v)  
+  - deg(v) = degree(v)  
+  - cc(v) = local_clustering_coefficient(v)  
+
+  Then:
+  ```text
+  score(v) = 5.0 * sat(v) + 0.25 * deg(v) - 0.5 * cc(v)
+  ```
+
+- Tie-breaking:  
+  1. Larger saturation(v)  
+  2. Larger degree(v)  
+  3. Smaller local_clustering_coefficient(v)  
+  4. Finally, break any remaining ties by vertex ID (or input order)
+
+
+Variant B:
+- Intuition: Keep high weight on saturation, but explicitly encode “future impact” via number_of_uncolored_neighbors and two_hop_neighbors. This aims to choose vertices whose coloring constrains the graph most (locally and at distance 2), pushing the coloring to handle dense cores earlier and reduce late color blow-ups, especially on medium ER/WS and large BA graphs where the original heuristic lagged DSATUR.
+
+- Formula:  
+  Let:
+  - sat(v)  = saturation(v)  
+  - deg(v)  = degree(v)  
+  - uncol(v) = number_of_uncolored_neighbors(v)  
+  - two2(v) = two_hop_neighbors(v)  
+
+  Then:
+  ```text
+  score(v) = 4.5 * sat(v) + 0.15 * deg(v) + 0.6 * uncol(v) + 0.01 * two2(v)
+  ```
+
+- Tie-breaking:  
+  1. Larger saturation(v)  
+  2. Larger number_of_uncolored_neighbors(v)  
+  3. Larger degree(v)  
+  4. Larger two_hop_neighbors(v)  
+  5. Finally, break any remaining ties by vertex ID (or input order)

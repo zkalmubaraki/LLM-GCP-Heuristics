@@ -1,0 +1,65 @@
+You are designing vertex-ordering heuristics for the graph coloring problem.
+
+Your task is to produce exactly 5 heuristics. Each heuristic must compute a score
+for each vertex v, and the vertex with the highest score is colored next.
+
+You are allowed to use ONLY the following features:
+
+1. degree(v)
+2. saturation(v) -- the number of distinct colors in the neighbors of v
+3. number_of_uncolored_neighbors(v)
+4. local_clustering_coefficient(v) ∈ [0,1]
+5. two_hop_neighbors(v) -- the number of vertices at distance exactly 2 from v
+
+For each heuristic:
+
+• Give a one-sentence intuition.
+
+• Provide a numeric score formula of the form:
+
+score(v) = a1 * feature1 + a2 * feature2 + ...
+
+where a1, a2, ... are numeric constants.
+
+(No max/min, no if-statements — just linear combinations.)
+
+• Provide a deterministic tie-breaking rule using ONLY:
+
+- saturation(v)
+- degree(v)
+- number_of_uncolored_neighbors(v)
+- local_clustering_coefficient(v)
+- vertex ID
+
+Constraints:
+
+• Do NOT copy DSATUR, First-Fit, RLF, or simple reweightings of them.
+• All 5 heuristics must be meaningfully different.
+• Keep formulas simple and implementable.
+
+Output Format (strict):
+
+Heuristic #1:
+- Intuition: ...
+- Formula: score(v) = ...
+- Tie-breaking: ...
+
+Heuristic #2:
+- Intuition: ...
+- Formula: score(v) = ...
+- Tie-breaking: ...
+
+Heuristic #3:
+- Intuition: ...
+- Formula: score(v) = ...
+- Tie-breaking: ...
+
+Heuristic #4:
+- Intuition: ...
+- Formula: score(v) = ...
+- Tie-breaking: ...
+
+Heuristic #5:
+- Intuition: ...
+- Formula: score(v) = ...
+- Tie-breaking: ...

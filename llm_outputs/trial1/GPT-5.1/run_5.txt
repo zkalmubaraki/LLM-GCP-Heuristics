@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that are both highly saturated and highly connected, so we quickly handle hard-to-color dense regions.
+- Formula: score(v) = 3 * saturation(v) + 1 * degree(v)
+- Tie-breaking: Higher saturation(v), then higher degree(v), then smaller vertex ID.
+
+Heuristic #2:
+- Intuition: Focus on vertices that still influence many uncolored neighbors, emphasizing active constraint propagation from already-colored surroundings.
+- Formula: score(v) = 2 * saturation(v) + 2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Higher number_of_uncolored_neighbors(v), then higher saturation(v), then smaller vertex ID.
+
+Heuristic #3:
+- Intuition: Target vertices that sit in dense local clusters, as coloring them early can simplify tightly-knit subgraphs.
+- Formula: score(v) = 2 * local_clustering_coefficient(v) + 0.01 * degree(v)
+- Tie-breaking: Higher local_clustering_coefficient(v), then higher degree(v), then smaller vertex ID.
+
+Heuristic #4:
+- Intuition: Aim at vertices with wide two-hop reach and many uncolored neighbors, to quickly reduce future conflicts over a larger neighborhood.
+- Formula: score(v) = 0.5 * two_hop_neighbors(v) + 1 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Higher number_of_uncolored_neighbors(v), then higher two_hop_neighbors(v), then smaller vertex ID.
+
+Heuristic #5:
+- Intuition: Prefer vertices that are simultaneously central in the local structure (high degree) and sit in less clustered regions (to break bridges between communities early).
+- Formula: score(v) = 1 * degree(v) - 1 * local_clustering_coefficient(v)
+- Tie-breaking: Higher degree(v), then lower local_clustering_coefficient(v), then smaller vertex ID.

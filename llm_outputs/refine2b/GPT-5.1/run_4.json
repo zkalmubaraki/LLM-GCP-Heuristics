@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702770-s9FFy2cat64SrHZ6eaRz",
+ "object": "chat.completion",
+ "created": 1795702770,
+ "model": "openai/gpt-5.1",
+ "provider": "OpenAI",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "completed",
+   "message": {
+    "role": "assistant",
+    "content": "Variant A:\n- Intuition: Put substantially more weight on saturation (to reduce extra colors on dense ER/WS cases), give a bit more importance to raw degree (to better handle high-degree hubs in BA), and downweight two-hop neighbors which likely over-emphasized extended structure where DSATUR already performs well. Keep clustering, but reduce its relative influence so it doesn’t cause us to defer critical high-saturation / high-degree vertices in well-clustered WS graphs.\n\n- Formula:  \n  score(v) = 8.0 * saturation(v)  \n      + 0.75 * degree(v)  \n      + 0.5 * number_of_uncolored_neighbors(v)  \n      + 0.5 * local_clustering_coefficient(v)  \n      + 0.001 * two_hop_neighbors(v)\n\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger degree(v)  \n  3) Larger number_of_uncolored_neighbors(v)  \n  4) Larger local_clustering_coefficient(v)  \n  5) Larger two_hop_neighbors(v)  \n  6) Finally, break any remaining ties by vertex id (e.g., smaller id first).\n\n\nVariant B:\n- Intuition: Make the selection rule even closer in spirit to DSATUR while preserving the beneficial structural bias: saturation dominates strongly; then we focus on vertices that “block” the future search most (many uncolored neighbors and large degree). Use clustering only as a weak secondary preference and drop the two-hop term entirely, since it appears less crucial on graphs where DSATUR is already near-optimal and our heuristic slipped by 1 color.\n\n- Formula:  \n  score(v) = 10.0 * saturation(v)  \n      + 1.0 * number_of_uncolored_neighbors(v)  \n      + 0.5 * degree(v)  \n      + 0.25 * local_clustering_coefficient(v)\n\n- Tie-breaking:  \n  1) Larger saturation(v)  \n  2) Larger number_of_uncolored_neighbors(v)  \n  3) Larger degree(v)  \n  4) Larger local_clustering_coefficient(v)  \n  5) Finally, break any remaining ties by vertex id (e.g., smaller id first).",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 779,
+  "completion_tokens": 517,
+  "total_tokens": 1296,
+  "cost": 0.00614375,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00614375,
+   "upstream_inference_prompt_cost": 0.00097375,
+   "upstream_inference_completions_cost": 0.00517
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "openai/gpt-5.1",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/GPT-5.1.txt",
+  "utc": "2026-11-26T14:19:37Z"
+ }
+}

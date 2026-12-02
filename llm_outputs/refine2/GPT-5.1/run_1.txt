@@ -1,0 +1,30 @@
+Variant A:
+- Intuition: Emphasize DSATUR behavior even more, and slightly “trust” clustering less so that in highly clustered, almost-regular WS graphs the heuristic behaves closer to pure saturation/degree. This aims to reduce the occasional over-penalization of clustered vertices that led to using extra colors on WS and dense ER, while leaving the strong performance on BA and ER mostly intact.
+
+- Formula:  
+  score(v) = 6.0 * saturation(v) + 0.30 * degree(v) - 0.25 * local_clustering_coefficient(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger degree(v)  
+  3) Larger number_of_uncolored_neighbors(v)  
+  4) Larger two_hop_neighbors(v)  
+  5) Arbitrary but deterministic (e.g., lowest vertex ID)
+
+
+Variant B:
+- Intuition: Add an explicit lookahead–like pressure via two-hop reach and uncolored neighborhood, to better identify vertices whose coloring decisions constrain many others, especially in dense ER and structured WS graphs. Reduce the direct penalty from clustering so that high-clustering vertices that are also central (large two-hop neighborhood) are not postponed too aggressively.
+
+- Formula:  
+  score(v) = 5.5 * saturation(v)  
+             + 0.25 * degree(v)  
+             + 0.010 * number_of_uncolored_neighbors(v)  
+             + 0.005 * two_hop_neighbors(v)  
+             - 0.20 * local_clustering_coefficient(v)
+
+- Tie-breaking:  
+  1) Larger saturation(v)  
+  2) Larger number_of_uncolored_neighbors(v)  
+  3) Larger two_hop_neighbors(v)  
+  4) Larger degree(v)  
+  5) Arbitrary but deterministic (e.g., lowest vertex ID)

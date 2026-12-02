@@ -1,120 +1,63 @@
-# LLM-GCP-Heuristics
+# LLM-Aided Heuristics for the Graph Coloring Problem
 
-Code, benchmark instances, and generated heuristic formulas for
-**"Sequential and GPU Parallel Heuristics for the Graph Coloring
-Problem"** (AlMubaraki & Ahmad, 2026).
+Data and code for the article *LLM-Aided Heuristics for the Graph Coloring Problem*
+(Z. K. AlMubaraki, I. Ahmad, A. Salman; *Computation*, MDPI).
 
-This repository implements the LLM-generated vertex-ordering heuristics
-described in the paper, the dual CPU/GPU benchmarking pipeline, and the
-statistical significance testing (Friedman test with Nemenyi post-hoc
-correction) used throughout Section 4.
+The study asks whether general-purpose large language models (LLMs), given only a natural-language
+prompt and no training data, example heuristic or seed program, can generate correct and competitive
+graph coloring heuristics, both as vertex-ordering formulas for a sequential (CPU) greedy algorithm
+and as complete CUDA programs for parallel (GPU) coloring. Every model output is used exactly as
+written, without human correction.
 
-## Repository structure
+## Contents
 
-```
-.
-├── analysis/
-│   └── statistical_analysis.py   # Friedman + Nemenyi, CD diagrams (Section 3.9)
-├── data/
-│   └── generate_graphs.py        # 140-instance ER/BA/WS benchmark suite (Table 4)
-├── src/
-│   ├── heuristics/
-│   │   └── sequential_heuristics.py  # All formulas from the paper's formulas table
-│   ├── cuda/
-│   │   └── parallel_coloring.cu      # CUDA local-maxima parallel coloring kernel
-│   └── run_benchmark.py          # End-to-end sequential benchmark runner
-├── results/                      # Output CSVs / CD diagrams land here (gitignored)
-├── requirements.txt
-└── LICENSE
-```
+| Folder | Content |
+|---|---|
+| `prompts/` | The parallel CUDA prompt, the universal (sequential) prompt, and every automatically generated refinement prompt (sequential: `refine1`, `refine2`, `refine2b`; CUDA: `cuda_refine1`, `cuda_refine2`) |
+| `llm_outputs/` | Every raw model answer (`run_*.json`, as returned by OpenRouter, with model identifier and time stamp; `run_*.txt`, the plain text). Stages: `trial1`, `refine1`, `refine2b` (sequential), `cuda`, `cuda_ref1`, `cuda_ref2` (GPU). `refine2` holds the first round-2 run, of which the DeepSeek, GPT-4o and LLaMA answers are reused byte-identically as `refine2b` run 1 |
+| `cuda_programs/` | The CUDA program extracted from each answer by `src/extract_cuda.py` (last code block containing `main(`, unedited), and the GPU baselines (Jones–Plassmann, Luby MIS, cuSPARSE `csrcolor`) |
+| `data/` | All 266 graphs as edge lists (`n m` on the first line, then one `u v` edge per line): 60 validation and 150 test synthetic graphs, and 56 DIMACS/COLOR graphs; `graphs_manifest.csv` (family, scale, size, split) and `dimacs_chi.csv` (known chromatic numbers) |
+| `gpu_runs/` | Raw results of the four Google Colab (NVIDIA T4) sessions: one row per program and graph with status, number of colors, conflicting edges, uncolored vertices and kernel time; compile logs |
+| `src/` | All code (see below) |
+| `results/` | Outputs of `reproduce.sh` |
 
-## Quick start
+## Reproducing the results
+
+Requirements: Python 3.10+ and the packages in `requirements.txt` (`pip install -r requirements.txt`).
 
 ```bash
-pip install -r requirements.txt
-
-# 1. Generate the 140-instance synthetic benchmark suite
-python data/generate_graphs.py --out-dir data/graphs --seed 42
-
-# 2. Run all sequential heuristics on one scale
-cd src
-python run_benchmark.py --graphs-dir ../data/graphs --scale medium \
-    --out ../results/seq_medium.csv
-cd ..
-
-# 3. Statistical significance testing (Friedman + Nemenyi)
-python analysis/statistical_analysis.py \
-    --input results/seq_medium.csv --alpha 0.05 --baseline DSATUR \
-    --cd-plot results/seq_medium_cd.png
+bash reproduce.sh            # all tables and figure values of the Results section
+bash reproduce.sh --timing   # additionally the Python runtime measurements (machine-dependent)
 ```
 
-This reproduces the methodology of Section 4.1.4 / 4.2.3 of the paper.
-Note that `--seed` controls the random graph generation; exact color
-counts and rank values will differ slightly instance-by-instance from
-the paper's reported numbers (which were generated with the paper's
-own seed and, for the parallel results, executed on an NVIDIA T4 GPU),
-but the qualitative pattern (DSATUR/LLaMA/Claude/GPT-4o/DeepSeek
-clustering near the top, GPT-5.1/RLF/First-Fit forming a weaker tier)
-should reproduce, and the Nemenyi critical difference for a given
-(*k* algorithms, *N* instances) pair is deterministic and will match
-the paper's reported CD exactly regardless of the specific graphs
-generated.
+Every analysis is deterministic (fixed seeds), so the numbers in `results/reproduce_log.txt` are the
+numbers reported in the paper, except runtimes, which depend on the machine. No LLM call and no GPU
+are needed: the model answers are in `llm_outputs/` and the GPU runs in `gpu_runs/`.
 
-## What's implemented vs. illustrative
+## Code (`src/`)
 
-- **`analysis/statistical_analysis.py`** — fully implemented and
-  tested. Verified to reproduce the paper's exact Nemenyi CD values
-  (e.g. CD=1.485 for k=8 algorithms, N=50 instances, matching the
-  paper's small-scale sequential test) since CD depends only on *k*
-  and *N*, not on the specific data.
-- **`data/generate_graphs.py`** — fully implemented and tested;
-  generates exactly 140 instances matching the paper's Table 4
-  parameters (ER/BA/WS × small/medium/large).
-- **`src/heuristics/sequential_heuristics.py`** — fully implemented
-  and tested; every formula is transcribed directly from the paper's
-  formulas table and verified to produce valid colorings.
-- **`src/run_benchmark.py`** — fully implemented and tested end-to-end
-  against the two files above.
-- **`src/cuda/parallel_coloring.cu`** — implements the local-maxima
-  parallel coloring methodology described in Section 3.6 (Score
-  Kernel → parallel reduction → simultaneous color assignment via
-  CSR representation, `cudaEvent_t` timing). The default kernel
-  computes the DSATUR-equivalent (saturation-only) score; comments in
-  the file show exactly where to substitute the LLM-generated
-  formulas (GPT-5.1, Claude, DeepSeek) from the paper's Table 4.7.
-  **This file could not be compiled or run in the environment used to
-  prepare this repository (no CUDA toolkit / GPU available)** — please
-  compile with `nvcc -O3 parallel_coloring.cu -o parallel_coloring` on
-  a CUDA-capable machine and verify before relying on it.
+| File | Purpose (paper section) |
+|---|---|
+| `engine.py` | Graph loading, the five features, the score-based greedy engine (Algorithm 1), DSATUR, RLF, Welsh–Powell, First-Fit (3.4, 3.6) |
+| `reader.py`, `prepare_formulas.py` | Uniform formula reader and symbolic linearity check; format violations (3.4, Table 5) |
+| `evalf.py` | Evaluates a list of linear formulas on all synthetic graphs |
+| `select_heuristics.py` | Selection on validation graphs and the two refinement rounds (3.5, Tables 6 and 10) |
+| `tables_sequential.py` | Tables 6, 7, 9, 10; bootstrap CIs, Friedman–Nemenyi, TOST; generalization of feedback (4.2, 4.3) |
+| `controls.py`, `tables_controls.py` | 300 random controls, 7 hand-designed weightings, local-optimality probe (3.6, 4.4, Table 11) |
+| `chi.py`, `table8.py` | Exact chromatic numbers (clique bound and CP-SAT) and gaps to the optimum (3.3, Table 8) |
+| `dominance.py` | Saturation dominance (5.2) |
+| `parallel_rounds.py` | Number of rounds of the parallel local-maximum rule (Algorithm 2; 4.5) |
+| `gpu_tables.py` | GPU outcomes, quality, statistics and kernel times (Tables 5, 12, 13, 14; Figure 7) |
+| `timing.py`, `timing_summary.py` | Pure-Python runtime measurements (4.2) |
+| `extract_cuda.py` | Program extraction rule (3.4) |
+| `generate.py` | Script used to query the models through OpenRouter (temperature 0.7, no system prompt, fresh conversation; requires an API key in `OPENROUTER_API_KEY`) |
 
-## Statistical analysis usage
+## Models
 
-`analysis/statistical_analysis.py` accepts either:
-
-- **Wide CSV**: one row per graph instance, one column per algorithm,
-  values = color count (or any other per-instance metric).
-- **Long CSV**: columns `instance_id, algorithm, value`.
-
-```python
-from analysis.statistical_analysis import run_friedman_nemenyi, load_results
-
-df = load_results("results/seq_medium.csv")
-report = run_friedman_nemenyi(df, alpha=0.05, baseline="DSATUR")
-print(report.summary())
-```
-
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@article{almubaraki2026llmgcp,
-  title   = {Sequential and GPU Parallel Heuristics for the Graph Coloring Problem},
-  author  = {AlMubaraki, Zenah Khaled and Ahmad, Imtiaz},
-  year    = {2026}
-}
-```
+`openai/gpt-4o`, `openai/gpt-5.1`, `anthropic/claude-sonnet-4.5`, `deepseek/deepseek-chat-v3-0324`,
+`meta-llama/llama-3.1-70b-instruct` (OpenRouter identifiers), five answers per prompt and model.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Code: MIT License (see `LICENSE`). Data and model outputs: CC BY 4.0. DIMACS/COLOR instances are redistributed from
+https://mat.tepper.cmu.edu/COLOR/instances.html for convenience; please cite the original sources.

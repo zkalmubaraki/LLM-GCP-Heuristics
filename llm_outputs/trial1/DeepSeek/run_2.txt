@@ -1,0 +1,40 @@
+Here are 5 distinct vertex-ordering heuristics for graph coloring, adhering to your constraints:
+
+---
+
+**Heuristic #1:**  
+- **Intuition:** Prioritize vertices with many uncolored neighbors and high local clustering, as they may restrict future choices.  
+- **Formula:** `score(v) = 2 * number_of_uncolored_neighbors(v) + local_clustering_coefficient(v)`  
+- **Tie-breaking:** Higher saturation(v), then higher degree(v), then smaller vertex ID.  
+
+---
+
+**Heuristic #2:**  
+- **Intuition:** Focus on vertices with high saturation and many two-hop neighbors, as they propagate constraints widely.  
+- **Formula:** `score(v) = 3 * saturation(v) + two_hop_neighbors(v)`  
+- **Tie-breaking:** Higher degree(v), then lower local_clustering_coefficient(v), then smaller vertex ID.  
+
+---
+
+**Heuristic #3:**  
+- **Intuition:** Balance immediate constraints (saturation) and future constraints (uncolored neighbors).  
+- **Formula:** `score(v) = saturation(v) + number_of_uncolored_neighbors(v)`  
+- **Tie-breaking:** Higher local_clustering_coefficient(v), then higher degree(v), then smaller vertex ID.  
+
+---
+
+**Heuristic #4:**  
+- **Intuition:** Prefer vertices with sparse local neighborhoods (low clustering) but high degree, as they are harder to color later.  
+- **Formula:** `score(v) = degree(v) - local_clustering_coefficient(v)`  
+- **Tie-breaking:** Higher saturation(v), then more uncolored neighbors, then smaller vertex ID.  
+
+---
+
+**Heuristic #5:**  
+- **Intuition:** Prioritize vertices with many two-hop neighbors and high saturation, amplifying global constraints.  
+- **Formula:** `score(v) = two_hop_neighbors(v) + 2 * saturation(v)`  
+- **Tie-breaking:** Higher degree(v), then lower number_of_uncolored_neighbors(v), then smaller vertex ID.  
+
+--- 
+
+All heuristics are linear, deterministic, and use only the allowed features. Tie-breaking rules rely solely on the permitted attributes. None are direct copies of DSATUR/RLF.

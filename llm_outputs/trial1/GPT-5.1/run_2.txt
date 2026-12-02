@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prefer vertices that are both highly saturated and still have many uncolored neighbors, so we quickly constrain the most “active” parts of the graph.
+- Formula: score(v) = 5 * saturation(v) + 1 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Higher saturation(v), then higher degree(v), then higher number_of_uncolored_neighbors(v), then lower vertex ID.
+
+Heuristic #2:
+- Intuition: Focus on vertices that sit in dense, tightly clustered regions while still having many uncolored neighbors, to resolve hard local substructures early.
+- Formula: score(v) = 10 * local_clustering_coefficient(v) + 1 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Higher local_clustering_coefficient(v), then higher saturation(v), then higher degree(v), then lower vertex ID.
+
+Heuristic #3:
+- Intuition: Target vertices that influence a large two-hop neighborhood and are already somewhat constrained, capturing global impact beyond immediate neighbors.
+- Formula: score(v) = 2 * saturation(v) + 0.01 * two_hop_neighbors(v)
+- Tie-breaking: Higher saturation(v), then higher two_hop_neighbors(v), then higher degree(v), then lower vertex ID.
+
+Heuristic #4:
+- Intuition: Color vertices in sparse, low-clustering zones that still have many uncolored neighbors, to spread colors across the graph backbone before tackling dense clusters.
+- Formula: score(v) = 1 * number_of_uncolored_neighbors(v) - 5 * local_clustering_coefficient(v)
+- Tie-breaking: Lower local_clustering_coefficient(v), then higher number_of_uncolored_neighbors(v), then higher degree(v), then lower vertex ID.
+
+Heuristic #5:
+- Intuition: Combine local difficulty (saturation), structural importance (degree), and extended reach (two-hop neighbors) into one “influence under pressure” measure.
+- Formula: score(v) = 3 * saturation(v) + 0.5 * degree(v) + 0.01 * two_hop_neighbors(v)
+- Tie-breaking: Higher saturation(v), then higher degree(v), then higher two_hop_neighbors(v), then lower vertex ID.

@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that are highly constrained now (high saturation) but also have many two-hop neighbors that will be constrained soon, spreading constraint satisfaction early.
+- Formula: score(v) = 10 * saturation(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: First by saturation(v) descending, then by two_hop_neighbors(v) descending, then by vertex ID ascending.
+
+Heuristic #2:
+- Intuition: Target vertices in dense local regions (high clustering) with many uncolored neighbors to resolve tightly-knit cliques early where color conflicts are most severe.
+- Formula: score(v) = 5 * local_clustering_coefficient(v) + 2 * number_of_uncolored_neighbors(v)
+- Tie-breaking: First by local_clustering_coefficient(v) descending, then by number_of_uncolored_neighbors(v) descending, then by vertex ID ascending.
+
+Heuristic #3:
+- Intuition: Balance immediate constraint (saturation) with future impact (uncolored neighbors), while penalizing low-degree vertices to defer simple cases.
+- Formula: score(v) = 8 * saturation(v) + 3 * number_of_uncolored_neighbors(v) + 1 * degree(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by saturation(v) descending, then by vertex ID ascending.
+
+Heuristic #4:
+- Intuition: Focus on vertices with many two-hop neighbors and low clustering, targeting bridge-like vertices that connect different graph regions to propagate coloring constraints broadly.
+- Formula: score(v) = 2 * two_hop_neighbors(v) - 5 * local_clustering_coefficient(v) + 1 * number_of_uncolored_neighbors(v)
+- Tie-breaking: First by two_hop_neighbors(v) descending, then by local_clustering_coefficient(v) ascending, then by vertex ID ascending.
+
+Heuristic #5:
+- Intuition: Prioritize vertices with high total degree and high saturation while accounting for two-hop reach, aiming to color high-influence vertices when they're most constrained.
+- Formula: score(v) = 6 * saturation(v) + 1 * degree(v) + 0.3 * two_hop_neighbors(v)
+- Tie-breaking: First by degree(v) descending, then by saturation(v) descending, then by vertex ID ascending.

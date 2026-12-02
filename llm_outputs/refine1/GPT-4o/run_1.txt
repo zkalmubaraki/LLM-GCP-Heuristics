@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to enhance performance on graphs where the local clustering coefficient has a significant impact, such as Watts–Strogatz (WS) graphs, by giving more weight to the local clustering coefficient. Additionally, it considers the degree of the vertex to better handle graphs with high degree variance, such as Barabási–Albert (BA) graphs, where nodes can have significantly different degrees.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * local_clustering_coefficient(v) + 0.5 * degree(v)
+- Tie-breaking: In case of a tie, choose the vertex with the highest degree. If still tied, select the vertex with the highest number of uncolored neighbors.
+
+Variant B:
+- Intuition: This variant focuses on improving results for Erdős–Rényi (ER) graphs, where high connectivity and moderate clustering can lead to complex coloring scenarios. It incorporates two-hop neighbors to account for potential conflicts beyond immediate neighbors, which often arise in denser graphs, while still weighing saturation heavily.
+- Formula: score(v) = 3 * saturation(v) + 0.5 * two_hop_neighbors(v) + 0.5 * local_clustering_coefficient(v)
+- Tie-breaking: In case of a tie, choose the vertex with the highest number of uncolored neighbors. If still tied, select the vertex with the highest degree.

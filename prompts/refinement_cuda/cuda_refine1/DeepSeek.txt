@@ -1,0 +1,257 @@
+You previously wrote the following CUDA program for parallel graph coloring:
+
+```cuda
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+#include <algorithm>
+#include <cuda_runtime.h>
+#include <thrust/device_vector.h>
+#include <thrust/scan.h>
+
+#define CUDA_CHECK(call) { \
+    cudaError_t err = call; \
+    if (err != cudaSuccess) { \
+        fprintf(stderr, "CUDA error at %s:%d - %s\n", __FILE__, __LINE__, cudaGetErrorString(err)); \
+        exit(1); \
+    } \
+}
+
+struct CSRGraph {
+    int n, m;
+    thrust::device_vector<int> offsets, edges;
+};
+
+CSRGraph read_graph(const char* filename) {
+    FILE* file = fopen(filename, "r");
+    if (!file) {
+        fprintf(stderr, "Failed to open input file\n");
+        exit(1);
+    }
+
+    int n, m;
+    fscanf(file, "%d %d", &n, &m);
+    std::vector<std::pair<int, int>> edge_list(m);
+    for (int i = 0; i < m; ++i) {
+        int u, v;
+        fscanf(file, "%d %d", &u, &v);
+        edge_list[i] = {u, v};
+    }
+    fclose(file);
+
+    // Build CSR
+    std::vector<int> offsets(n+1, 0), edges(2*m);
+    for (const auto& e : edge_list) {
+        offsets[e.first+1]++;
+        offsets[e.second+1]++;
+    }
+    for (int i = 1; i <= n; ++i) {
+        offsets[i] += offsets[i-1];
+    }
+    std::vector<int> pos = offsets;
+    for (const auto& e : edge_list) {
+        edges[pos[e.first]++] = e.second;
+        edges[pos[e.second]++] = e.first;
+    }
+
+    CSRGraph graph;
+    graph.n = n;
+    graph.m = m;
+    graph.offsets = thrust::device_vector<int>(offsets.begin(), offsets.end());
+    graph.edges = thrust::device_vector<int>(edges.begin(), edges.end());
+    return graph;
+}
+
+__global__ void compute_colors(
+    const int* offsets, const int* edges, int n, 
+    int* colors, int* saturation, int* uncolored,
+    bool* active, bool* changed, int round
+) {
+    int v = blockIdx.x * blockDim.x + threadIdx.x;
+    if (v >= n || !active[v]) return;
+
+    // Compute saturation and uncolored counts
+    int sat = 0, uncol = 0;
+    int start = offsets[v], end = offsets[v+1];
+    bool used[64] = {false}; // Assumes <= 64 colors
+    
+    for (int i = start; i < end; ++i) {
+        int u = edges[i];
+        if (colors[u] != -1) {
+            if (!used[colors[u]]) {
+                used[colors[u]] = true;
+                sat++;
+            }
+        } else {
+            uncol++;
+        }
+    }
+
+    saturation[v] = sat;
+    uncolored[v] = uncol;
+
+    // Compute priority score (DDS heuristic)
+    float score = 2.0f * sat + 1.5f * (end - start);
+
+    // Check if local maximum
+    bool is_max = true;
+    for (int i = start; i < end && is_max; ++i) {
+        int u = edges[i];
+        if (active[u] && u != v) {
+            int u_start = offsets[u], u_end = offsets[u+1];
+            float u_score = 2.0f * saturation[u] + 1.5f * (u_end - u_start);
+            
+            // Tie-breaking: saturation -> degree -> uncolored -> vertex_id
+            if (u_score > score || 
+                (u_score == score && (
+                    saturation[u] > sat || 
+                    (saturation[u] == sat && (u_end - u_start) > (end - start)) ||
+                    ((u_end - u_start) == (end - start) && uncolored[u] > uncol) ||
+                    (uncolored[u] == uncol && u > v)
+                ))
+            ) {
+                is_max = false;
+            }
+        }
+    }
+
+    if (is_max) {
+        // Find smallest available color
+        int color = 0;
+        while (used[color]) color++;
+        colors[v] = color;
+        active[v] = false;
+        *changed = true;
+    }
+}
+
+void write_output(const char* filename, const thrust::device_vector<int>& colors) {
+    FILE* file = fopen(filename, "w");
+    if (!file) {
+        fprintf(stderr, "Failed to open output file\n");
+        exit(1);
+    }
+    for (int i = 0; i < colors.size(); ++i) {
+        fprintf(file, "%d\n", colors[i]);
+    }
+    fclose(file);
+}
+
+int main(int argc, char** argv) {
+    if (argc != 3) {
+        fprintf(stderr, "Usage: %s <input_file> <output_file>\n", argv[0]);
+        return 1;
+    }
+
+    CSRGraph graph = read_graph(argv[1]);
+    thrust::device_vector<int> colors(graph.n, -1);
+    thrust::device_vector<int> saturation(graph.n, 0);
+    thrust::device_vector<int> uncolored(graph.n, 0);
+    thrust::device_vector<bool> active(graph.n, true);
+    
+    bool changed;
+    bool* d_changed;
+    CUDA_CHECK(cudaMalloc(&d_changed, sizeof(bool)));
+
+    const int block_size = 256;
+    int grid_size = (graph.n + block_size - 1) / block_size;
+
+    cudaEvent_t start, stop;
+    CUDA_CHECK(cudaEventCreate(&start));
+    CUDA_CHECK(cudaEventCreate(&stop));
+    CUDA_CHECK(cudaEventRecord(start));
+
+    int round = 0;
+    do {
+        changed = false;
+        CUDA_CHECK(cudaMemcpy(d_changed, &changed, sizeof(bool), cudaMemcpyHostToDevice));
+        
+        compute_colors<<<grid_size, block_size>>>(
+            thrust::raw_pointer_cast(graph.offsets.data()),
+            thrust::raw_pointer_cast(graph.edges.data()),
+            graph.n,
+            thrust::raw_pointer_cast(colors.data()),
+            thrust::raw_pointer_cast(saturation.data()),
+            thrust::raw_pointer_cast(uncolored.data()),
+            thrust::raw_pointer_cast(active.data()),
+            d_changed,
+            round++
+        );
+        CUDA_CHECK(cudaGetLastError());
+        
+        CUDA_CHECK(cudaMemcpy(&changed, d_changed, sizeof(bool), cudaMemcpyDeviceToHost));
+    } while (changed);
+
+    CUDA_CHECK(cudaEventRecord(stop));
+    CUDA_CHECK(cudaEventSynchronize(stop));
+    float ms;
+    CUDA_CHECK(cudaEventElapsedTime(&ms, start, stop));
+    printf("TIME_MS %.3f\n", ms);
+
+    write_output(argv[2], colors);
+
+    CUDA_CHECK(cudaFree(d_changed));
+    CUDA_CHECK(cudaEventDestroy(start));
+    CUDA_CHECK(cudaEventDestroy(stop));
+    return 0;
+}
+```
+
+It was compiled with `nvcc -O3 program.cu -o program` on an NVIDIA T4 GPU and evaluated automatically. Fewer colors is better, but only valid colorings count.
+
+It compiled. It was run on 60 validation graphs from three families (Erdős–Rényi = ER, Barabási–Albert = BA, Watts–Strogatz = WS) at three scales (small: 30–120 vertices, medium: 500–1000, large: 2000–5000).
+
+Valid colorings per graph group:
+- BA large: 2 of 4 graphs
+- BA medium: 5 of 8 graphs
+- BA small: 5 of 8 graphs
+- ER large: 2 of 4 graphs
+- ER medium: 2 of 8 graphs
+- ER small: 4 of 8 graphs
+- WS large: 3 of 4 graphs
+- WS medium: 7 of 8 graphs
+- WS small: 6 of 8 graphs
+
+Failures by type:
+- 24 graphs: some vertices left without a color
+
+Examples (up to 10, smallest graphs first):
+- WS graph (small), n=31, m=124, average degree 8.0, max degree 10: 31 vertices were left without a color (negative value in the output).
+- WS graph (small), n=42, m=168, average degree 8.0, max degree 10: 42 vertices were left without a color (negative value in the output).
+- BA graph (small), n=47, m=172, average degree 7.3, max degree 23: 47 vertices were left without a color (negative value in the output).
+- BA graph (small), n=49, m=94, average degree 3.8, max degree 14: 49 vertices were left without a color (negative value in the output).
+- ER graph (small), n=58, m=331, average degree 11.4, max degree 18: 58 vertices were left without a color (negative value in the output).
+- BA graph (small), n=74, m=280, average degree 7.6, max degree 24: 74 vertices were left without a color (negative value in the output).
+- ER graph (small), n=90, m=407, average degree 9.0, max degree 16: 90 vertices were left without a color (negative value in the output).
+- ER graph (small), n=103, m=493, average degree 9.6, max degree 16: 103 vertices were left without a color (negative value in the output).
+- ER graph (small), n=105, m=1035, average degree 19.7, max degree 30: 105 vertices were left without a color (negative value in the output).
+- WS graph (medium), n=529, m=5290, average degree 20.0, max degree 24: 529 vertices were left without a color (negative value in the output).
+
+Compared with the Jones–Plassmann baseline on the 36 graphs where your coloring was valid: fewer colors on 0, the same on 0, more on 36.
+- WS graph (large), n=4445, m=44450, average degree 20.0, max degree 26, average clustering 0.524: your program used 4445 colors, Jones–Plassmann used 15.
+- BA graph (large), n=4276, m=17088, average degree 8.0, max degree 272, average clustering 0.011: your program used 4276 colors, Jones–Plassmann used 10.
+- ER graph (large), n=3297, m=109030, average degree 66.1, max degree 101, average clustering 0.020: your program used 3297 colors, Jones–Plassmann used 24.
+- BA graph (large), n=2642, m=10552, average degree 8.0, max degree 188, average clustering 0.017: your program used 2642 colors, Jones–Plassmann used 10.
+- WS graph (large), n=2512, m=25120, average degree 20.0, max degree 26, average clustering 0.525: your program used 2512 colors, Jones–Plassmann used 14.
+- WS graph (large), n=2484, m=24840, average degree 20.0, max degree 25, average clustering 0.527: your program used 2484 colors, Jones–Plassmann used 15.
+- ER graph (large), n=2263, m=51485, average degree 45.5, max degree 69, average clustering 0.020: your program used 2263 colors, Jones–Plassmann used 19.
+- BA graph (medium), n=902, m=3592, average degree 8.0, max degree 109, average clustering 0.035: your program used 902 colors, Jones–Plassmann used 10.
+- WS graph (medium), n=869, m=8690, average degree 20.0, max degree 25, average clustering 0.525: your program used 869 colors, Jones–Plassmann used 14.
+- WS graph (medium), n=851, m=8510, average degree 20.0, max degree 26, average clustering 0.511: your program used 851 colors, Jones–Plassmann used 15.
+
+Task: write ONE corrected and improved version of this program. In order of priority it must (1) compile, (2) produce a valid, conflict-free coloring with a non-negative color for every vertex on every graph, within the time limit, and (3) use as few colors as possible.
+
+Provide:
+1. The scoring formula with explicit numeric coefficients.
+2. A one-sentence description of the design intuition and of what you changed.
+3. The deterministic tie-breaking rule.
+4. The complete program.
+
+Rules (unchanged from the original task):
+* At each round, ALL uncolored vertices compute a priority score simultaneously. A vertex is colored if its score is strictly greater than all its uncolored neighbours (local maximum). Each colored vertex receives the smallest valid color.
+* Scores must be linear combinations of the following five features only: `degree(v)`, `saturation(v)` (distinct colors in neighbourhood), `uncolored_neighbors(v)`, `clustering_coefficient(v)` (local clustering in [0,1]), `two_hop_neighbors(v)` (vertices at distance 2).
+* No conditional statements, max/min operations, or non-linear transformations are permitted in the score.
+* The tie-breaking rule uses the same feature vocabulary, with the vertex identifier as the final tiebreaker.
+* The kernel must use the CSR graph representation stored in device memory, use `cudaEvent_t` for timing, and produce a valid conflict-free coloring.
+
+Program interface (unchanged): provide ONE complete, self-contained .cu file in a single ```cuda code block. It is compiled with `nvcc -O3 program.cu -o program` and run as `./program <input_file> <output_file>`. The input file is a plain-text edge list: the first line is "n m" (number of vertices, number of edges); each of the next m lines is "u v" with 0-based vertex ids (undirected, each edge listed once). The program must write the output file with n lines, line i holding the color (a non-negative integer) of vertex i, and print the kernel time in milliseconds to stdout as "TIME_MS <value>".

@@ -1,0 +1,53 @@
+You previously proposed the following vertex-ordering heuristic for greedy graph coloring:
+
+score(v) = 0.5 * degree(v) + 3 * saturation(v) - 0.5 * number_of_uncolored_neighbors(v) + 2 * local_clustering_coefficient(v)
+
+It was evaluated against the DSATUR heuristic on 60 benchmark graphs from three families (Erdős–Rényi = ER, Barabási–Albert = BA, Watts–Strogatz = WS) at three scales (small: 30–120 vertices, medium: 500–1000, large: 2000–5000). Fewer colors is better.
+
+Where it matched or beat DSATUR:
+- BA large: matched or beat DSATUR on 4 of 4 graphs
+- BA medium: matched or beat DSATUR on 8 of 8 graphs
+- BA small: matched or beat DSATUR on 7 of 8 graphs
+- ER large: matched or beat DSATUR on 1 of 4 graphs
+- ER medium: matched or beat DSATUR on 2 of 8 graphs
+- ER small: matched or beat DSATUR on 8 of 8 graphs
+- WS large: matched or beat DSATUR on 4 of 4 graphs
+- WS medium: matched or beat DSATUR on 6 of 8 graphs
+- WS small: matched or beat DSATUR on 7 of 8 graphs
+
+It used more colors than DSATUR on 13 of 60 graphs; the 10 graphs with the largest gaps are:
+- WS graph (medium), n=851, m=8510, average degree 20.0, max degree 26, degree coefficient of variation 0.07, average clustering 0.511: your heuristic used 13 colors, DSATUR used 11.
+- WS graph (medium), n=529, m=5290, average degree 20.0, max degree 24, degree coefficient of variation 0.07, average clustering 0.534: your heuristic used 13 colors, DSATUR used 11.
+- ER graph (large), n=3684, m=67300, average degree 36.5, max degree 60, degree coefficient of variation 0.16, average clustering 0.010: your heuristic used 14 colors, DSATUR used 13.
+- ER graph (large), n=3297, m=109030, average degree 66.1, max degree 101, degree coefficient of variation 0.12, average clustering 0.020: your heuristic used 20 colors, DSATUR used 19.
+- ER graph (large), n=3015, m=45528, average degree 30.2, max degree 50, degree coefficient of variation 0.18, average clustering 0.010: your heuristic used 12 colors, DSATUR used 11.
+- ER graph (medium), n=952, m=22667, average degree 47.6, max degree 69, degree coefficient of variation 0.14, average clustering 0.050: your heuristic used 16 colors, DSATUR used 15.
+- ER graph (medium), n=925, m=21315, average degree 46.1, max degree 69, degree coefficient of variation 0.14, average clustering 0.050: your heuristic used 16 colors, DSATUR used 15.
+- ER graph (medium), n=845, m=17743, average degree 42.0, max degree 65, degree coefficient of variation 0.15, average clustering 0.050: your heuristic used 14 colors, DSATUR used 13.
+- ER graph (medium), n=785, m=15383, average degree 39.2, max degree 62, degree coefficient of variation 0.16, average clustering 0.050: your heuristic used 14 colors, DSATUR used 13.
+- ER graph (medium), n=684, m=11747, average degree 34.3, max degree 48, degree coefficient of variation 0.16, average clustering 0.050: your heuristic used 13 colors, DSATUR used 12.
+
+Task: propose exactly two refined variants (A and B) of this heuristic that address these failures while keeping its strengths.
+
+Rules (unchanged from the original task):
+You may use ONLY these features:
+1. degree(v)
+2. saturation(v) -- the number of distinct colors in the neighbors of v
+3. number_of_uncolored_neighbors(v)
+4. local_clustering_coefficient(v) ∈ [0,1]
+5. two_hop_neighbors(v) -- the number of vertices at distance exactly 2 from v
+Each score must be a linear combination: score(v) = a1 * feature1 + a2 * feature2 + ...
+with numeric constants (no max/min, no if-statements, no products or other non-linear terms).
+The vertex with the highest score is colored next with the smallest available color.
+
+Output Format (strict):
+
+Variant A:
+- Intuition: ...
+- Formula: score(v) = ...
+- Tie-breaking: ...
+
+Variant B:
+- Intuition: ...
+- Formula: score(v) = ...
+- Tie-breaking: ...

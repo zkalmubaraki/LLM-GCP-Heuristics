@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795529319-XUc25gtnUFcJbqIwbFLm",
+ "object": "chat.completion",
+ "created": 1795529319,
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "provider": "SiliconFlow",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Here are two refined variants that aim to address the failures while preserving the strengths of the original heuristic:\n\n---\n\n### Variant A:\n- **Intuition**: The original heuristic struggles on high-density ER graphs, likely because the local clustering coefficient is very low (near 0) and thus contributes little. To counter this, we increase the weight of `saturation` (critical for high-degree graphs) and introduce `two_hop_neighbors` to better capture the \"pressure\" on vertices in dense graphs. We also reduce the penalty for uncolored neighbors to avoid overly greedy decisions.\n- **Formula**:  \n  `score(v) = 0.3 * degree(v) + 4 * saturation(v) - 0.3 * number_of_uncolored_neighbors(v) + 1 * local_clustering_coefficient(v) + 0.5 * two_hop_neighbors(v)`  \n- **Tie-breaking**: Prefer the vertex with the higher degree (if still tied, higher ID).\n\n---\n\n### Variant B:\n- **Intuition**: The WS/ER failures suggest that the original heuristic may undervalue saturation in clustered graphs (WS) and overvalue uncolored neighbors in dense graphs (ER). This variant amplifies saturation further and replaces the local clustering term with `two_hop_neighbors` to balance local and global structure. The degree term is halved to reduce over-reliance on high-degree vertices.\n- **Formula**:  \n  `score(v) = 0.2 * degree(v) + 5 * saturation(v) - 0.1 * number_of_uncolored_neighbors(v) + 1 * two_hop_neighbors(v)`  \n- **Tie-breaking**: Prefer the vertex with higher saturation (if still tied, higher ID).\n\n---\n\n**Key Adjustments**:  \n1. **For ER graphs**: Both variants boost `saturation` (dominates in dense graphs) and introduce `two_hop_neighbors` (better captures density than local clustering). Variant A keeps a small clustering term for WS graphs.  \n2. **For WS graphs**: Variant A preserves clustering, while Variant B replaces it with two-hop neighbors (still useful for clustered graphs).  \n3. **General**: Reduced weights for `degree` and `uncolored_neighbors` to avoid overfitting to BA graphs (where they worked well).  \n\nBoth variants should perform better on ER/WS failures while maintaining strong performance on BA graphs.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1135,
+  "completion_tokens": 512,
+  "total_tokens": 1647,
+  "cost": 0.00079575,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00079575,
+   "upstream_inference_prompt_cost": 0.00028375,
+   "upstream_inference_completions_cost": 0.000512
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "deepseek/deepseek-chat-v3-0324",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2/DeepSeek.txt",
+  "utc": "2026-11-24T14:09:00Z"
+ }
+}

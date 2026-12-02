@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795526797-VwWBarwilAIX5Vko0sYL",
+ "object": "chat.completion",
+ "created": 1795526797,
+ "model": "meta-llama/llama-3.1-70b-instruct",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": null,
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "\n\nHere are five vertex-ordering heuristics for the graph coloring problem, each with a unique intuition, formula, and tie-breaking rule:\n\nHeuristic #1:\n- Intuition: Prioritize vertices with high degree and high local clustering coefficient to reduce the number of colors needed in dense regions.\n- Formula: score(v) = 2 * degree(v) + local_clustering_coefficient(v)\n- Tie-breaking: higher saturation(v)\n\nHeuristic #2:\n- Intuition: Focus on vertices with many uncolored neighbors to increase the chances of using the same color for multiple neighbors.\n- Formula: score(v) = 3 * number_of_uncolored_neighbors(v) + degree(v)\n- Tie-breaking: higher local_clustering_coefficient(v)\n\nHeuristic #3:\n- Intuition: Balance between coloring vertices with high degree and those with high saturation to avoid using too many colors.\n- Formula: score(v) = degree(v) + 2 * saturation(v)\n- Tie-breaking: higher number_of_uncolored_neighbors(v)\n\nHeuristic #4:\n- Intuition: Prioritize vertices with many two-hop neighbors to reduce the number of colors needed in the larger neighborhood.\n- Formula: score(v) = 2 * two_hop_neighbors(v) + degree(v)\n- Tie-breaking: higher saturation(v)\n\nHeuristic #5:\n- Intuition: Combine the benefits of high degree, high saturation, and low local clustering coefficient to find a good balance.\n- Formula: score(v) = degree(v) + saturation(v) - local_clustering_coefficient(v)\n- Tie-breaking: higher number_of_uncolored_neighbors(v)\n\nEach heuristic is designed to be meaningfully different from the others, and the formulas are simple and implementable. The tie-breaking rules use only the allowed features to ensure deterministic behavior.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 412,
+  "completion_tokens": 370,
+  "total_tokens": 782,
+  "cost": 0.00056304,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00056304,
+   "upstream_inference_prompt_cost": 0.00029664,
+   "upstream_inference_completions_cost": 0.0002664
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "meta-llama/llama-3.1-70b-instruct",
+  "temperature": 0.7,
+  "prompt_file": "prompts/universal_prompt.txt",
+  "utc": "2026-11-24T13:26:40Z"
+ }
+}

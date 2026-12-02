@@ -1,0 +1,17 @@
+
+
+After analyzing the failures, I propose two refined variants of the original heuristic.
+
+**Variant A: Emphasizing Clustering and Two-Hop Neighborhood**
+
+- Intuition: The original heuristic's failures often occurred in graphs with high clustering coefficients (WS graphs) or large degree variation (BA graphs). By incorporating two-hop neighbors and increasing the weight on local clustering coefficient, Variant A aims to better capture the graph's structure and reduce the number of colors used.
+- Formula: score(v) = 0.8 * saturation(v) + 0.1 * number_of_uncolored_neighbors(v) + 0.1 * local_clustering_coefficient(v)
+- Tie-breaking: In case of a tie, choose the vertex with the higher degree.
+
+**Variant B: Balancing Saturation and Neighborhood Size**
+
+- Intuition: Variant B focuses on balancing the importance of saturation and neighborhood size. By increasing the weight on the number of uncolored neighbors and introducing the degree as a feature, this variant aims to reduce the number of colors used in graphs with high degree variation (BA graphs) and high clustering coefficients (WS graphs).
+- Formula: score(v) = 0.7 * saturation(v) + 0.2 * number_of_uncolored_neighbors(v) + 0.05 * local_clustering_coefficient(v) + 0.05 * degree(v)
+- Tie-breaking: In case of a tie, choose the vertex with the higher saturation.
+
+Both variants maintain the strengths of the original heuristic while addressing its weaknesses. Variant A emphasizes clustering and two-hop neighborhood, while Variant B balances saturation and neighborhood size.

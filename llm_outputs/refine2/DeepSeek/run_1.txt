@@ -1,0 +1,26 @@
+Here are two refined variants that aim to address the failures while preserving the strengths of the original heuristic:
+
+---
+
+### Variant A:
+- **Intuition**: The original heuristic struggles on high-density ER graphs, likely because the local clustering coefficient is very low (near 0) and thus contributes little. To counter this, we increase the weight of `saturation` (critical for high-degree graphs) and introduce `two_hop_neighbors` to better capture the "pressure" on vertices in dense graphs. We also reduce the penalty for uncolored neighbors to avoid overly greedy decisions.
+- **Formula**:  
+  `score(v) = 0.3 * degree(v) + 4 * saturation(v) - 0.3 * number_of_uncolored_neighbors(v) + 1 * local_clustering_coefficient(v) + 0.5 * two_hop_neighbors(v)`  
+- **Tie-breaking**: Prefer the vertex with the higher degree (if still tied, higher ID).
+
+---
+
+### Variant B:
+- **Intuition**: The WS/ER failures suggest that the original heuristic may undervalue saturation in clustered graphs (WS) and overvalue uncolored neighbors in dense graphs (ER). This variant amplifies saturation further and replaces the local clustering term with `two_hop_neighbors` to balance local and global structure. The degree term is halved to reduce over-reliance on high-degree vertices.
+- **Formula**:  
+  `score(v) = 0.2 * degree(v) + 5 * saturation(v) - 0.1 * number_of_uncolored_neighbors(v) + 1 * two_hop_neighbors(v)`  
+- **Tie-breaking**: Prefer the vertex with higher saturation (if still tied, higher ID).
+
+---
+
+**Key Adjustments**:  
+1. **For ER graphs**: Both variants boost `saturation` (dominates in dense graphs) and introduce `two_hop_neighbors` (better captures density than local clustering). Variant A keeps a small clustering term for WS graphs.  
+2. **For WS graphs**: Variant A preserves clustering, while Variant B replaces it with two-hop neighbors (still useful for clustered graphs).  
+3. **General**: Reduced weights for `degree` and `uncolored_neighbors` to avoid overfitting to BA graphs (where they worked well).  
+
+Both variants should perform better on ER/WS failures while maintaining strong performance on BA graphs.

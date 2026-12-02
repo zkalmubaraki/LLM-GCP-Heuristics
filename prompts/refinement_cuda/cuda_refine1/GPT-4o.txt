@@ -1,0 +1,203 @@
+You previously wrote the following CUDA program for parallel graph coloring:
+
+```cuda
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <algorithm>
+#include <cuda.h>
+
+#define MAX_DEGREE 1000
+#define MAX_COLOR 1000
+
+// Graph representation in CSR format
+struct CSRGraph {
+    int n; // number of vertices
+    int m; // number of edges
+    int* rowPtr;
+    int* colIdx;
+};
+
+// Utility function to read graph from an edge list file
+CSRGraph readGraph(const char* filename) {
+    std::ifstream infile(filename);
+    int n, m;
+    infile >> n >> m;
+
+    std::vector<std::vector<int>> adjList(n);
+
+    int u, v;
+    while (infile >> u >> v) {
+        adjList[u].push_back(v);
+        adjList[v].push_back(u);
+    }
+
+    int* rowPtr = new int[n + 1];
+    int* colIdx = new int[2 * m];
+
+    int edgeIdx = 0;
+    rowPtr[0] = 0;
+    for (int i = 0; i < n; ++i) {
+        for (int neighbor : adjList[i]) {
+            colIdx[edgeIdx++] = neighbor;
+        }
+        rowPtr[i + 1] = edgeIdx;
+    }
+
+    CSRGraph graph = {n, m, rowPtr, colIdx};
+    return graph;
+}
+
+// Kernel for heuristic 1: Degree-based priority
+__global__ void colorGraphHeuristic1(int n, int* rowPtr, int* colIdx, int* colors, bool* finished) {
+    int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx < n && colors[idx] == -1) {
+        int start = rowPtr[idx];
+        int end = rowPtr[idx + 1];
+        int degree = end - start;
+
+        int maxDegree = -1;
+        int maxVertex = -1;
+        for (int i = start; i < end; ++i) {
+            int neighbor = colIdx[i];
+            if (colors[neighbor] == -1 && degree > maxDegree) {
+                maxDegree = degree;
+                maxVertex = neighbor;
+            }
+        }
+
+        if (maxVertex == idx) {
+            // Determine the smallest available color
+            bool available[MAX_COLOR];
+            for (int i = 0; i < MAX_COLOR; ++i) available[i] = true;
+
+            for (int i = start; i < end; ++i) {
+                int neighbor = colIdx[i];
+                if (colors[neighbor] != -1) {
+                    available[colors[neighbor]] = false;
+                }
+            }
+
+            for (int c = 0; c < MAX_COLOR; ++c) {
+                if (available[c]) {
+                    colors[idx] = c;
+                    break;
+                }
+            }
+
+            *finished = false;
+        }
+    }
+}
+
+// Main function
+int main(int argc, char** argv) {
+    if (argc != 3) {
+        std::cerr << "Usage: ./program <input_file> <output_file>" << std::endl;
+        return 1;
+    }
+
+    CSRGraph graph = readGraph(argv[1]);
+
+    int* d_rowPtr;
+    int* d_colIdx;
+    int* d_colors;
+    bool* d_finished;
+
+    cudaMalloc(&d_rowPtr, (graph.n + 1) * sizeof(int));
+    cudaMalloc(&d_colIdx, 2 * graph.m * sizeof(int));
+    cudaMalloc(&d_colors, graph.n * sizeof(int));
+    cudaMalloc(&d_finished, sizeof(bool));
+
+    cudaMemcpy(d_rowPtr, graph.rowPtr, (graph.n + 1) * sizeof(int), cudaMemcpyHostToDevice);
+    cudaMemcpy(d_colIdx, graph.colIdx, 2 * graph.m * sizeof(int), cudaMemcpyHostToDevice);
+
+    int* colors = new int[graph.n];
+    std::fill_n(colors, graph.n, -1);
+    cudaMemcpy(d_colors, colors, graph.n * sizeof(int), cudaMemcpyHostToDevice);
+
+    bool finished;
+    cudaMemcpy(d_finished, &finished, sizeof(bool), cudaMemcpyHostToDevice);
+
+    cudaEvent_t start, stop;
+    cudaEventCreate(&start);
+    cudaEventCreate(&stop);
+    cudaEventRecord(start);
+
+    do {
+        finished = true;
+        cudaMemcpy(d_finished, &finished, sizeof(bool), cudaMemcpyHostToDevice);
+
+        int blockSize = 256;
+        int numBlocks = (graph.n + blockSize - 1) / blockSize;
+        colorGraphHeuristic1<<<numBlocks, blockSize>>>(graph.n, d_rowPtr, d_colIdx, d_colors, d_finished);
+
+        cudaMemcpy(&finished, d_finished, sizeof(bool), cudaMemcpyDeviceToHost);
+    } while (!finished);
+
+    cudaEventRecord(stop);
+    cudaEventSynchronize(stop);
+
+    float milliseconds = 0;
+    cudaEventElapsedTime(&milliseconds, start, stop);
+    std::cout << "TIME_MS " << milliseconds << std::endl;
+
+    cudaMemcpy(colors, d_colors, graph.n * sizeof(int), cudaMemcpyDeviceToHost);
+
+    std::ofstream outfile(argv[2]);
+    for (int i = 0; i < graph.n; ++i) {
+        outfile << colors[i] << std::endl;
+    }
+
+    delete[] colors;
+    cudaFree(d_rowPtr);
+    cudaFree(d_colIdx);
+    cudaFree(d_colors);
+    cudaFree(d_finished);
+
+    return 0;
+}
+```
+
+It was compiled with `nvcc -O3 program.cu -o program` on an NVIDIA T4 GPU and evaluated automatically. Fewer colors is better, but only valid colorings count.
+
+It compiled. It was run on 60 validation graphs from three families (Erdős–Rényi = ER, Barabási–Albert = BA, Watts–Strogatz = WS) at three scales (small: 30–120 vertices, medium: 500–1000, large: 2000–5000).
+It produced no valid coloring on any of the first 10 (smallest) graphs, so it was not run on the remaining 50.
+
+Valid colorings per graph group:
+- BA small: 0 of 3 graphs
+- ER small: 0 of 1 graphs
+- WS small: 0 of 6 graphs
+
+Failures by type:
+- 10 graphs: some vertices left without a color
+
+Examples (up to 10, smallest graphs first):
+- WS graph (small), n=31, m=124, average degree 8.0, max degree 10: 31 vertices were left without a color (negative value in the output).
+- WS graph (small), n=31, m=124, average degree 8.0, max degree 10: 31 vertices were left without a color (negative value in the output).
+- WS graph (small), n=32, m=128, average degree 8.0, max degree 10: 32 vertices were left without a color (negative value in the output).
+- BA graph (small), n=40, m=144, average degree 7.2, max degree 20: 40 vertices were left without a color (negative value in the output).
+- ER graph (small), n=41, m=188, average degree 9.2, max degree 13: 41 vertices were left without a color (negative value in the output).
+- WS graph (small), n=42, m=168, average degree 8.0, max degree 10: 42 vertices were left without a color (negative value in the output).
+- WS graph (small), n=42, m=168, average degree 8.0, max degree 10: 42 vertices were left without a color (negative value in the output).
+- BA graph (small), n=47, m=172, average degree 7.3, max degree 23: 47 vertices were left without a color (negative value in the output).
+- BA graph (small), n=49, m=94, average degree 3.8, max degree 14: 49 vertices were left without a color (negative value in the output).
+- WS graph (small), n=51, m=204, average degree 8.0, max degree 10: 51 vertices were left without a color (negative value in the output).
+
+Task: write ONE corrected and improved version of this program. In order of priority it must (1) compile, (2) produce a valid, conflict-free coloring with a non-negative color for every vertex on every graph, within the time limit, and (3) use as few colors as possible.
+
+Provide:
+1. The scoring formula with explicit numeric coefficients.
+2. A one-sentence description of the design intuition and of what you changed.
+3. The deterministic tie-breaking rule.
+4. The complete program.
+
+Rules (unchanged from the original task):
+* At each round, ALL uncolored vertices compute a priority score simultaneously. A vertex is colored if its score is strictly greater than all its uncolored neighbours (local maximum). Each colored vertex receives the smallest valid color.
+* Scores must be linear combinations of the following five features only: `degree(v)`, `saturation(v)` (distinct colors in neighbourhood), `uncolored_neighbors(v)`, `clustering_coefficient(v)` (local clustering in [0,1]), `two_hop_neighbors(v)` (vertices at distance 2).
+* No conditional statements, max/min operations, or non-linear transformations are permitted in the score.
+* The tie-breaking rule uses the same feature vocabulary, with the vertex identifier as the final tiebreaker.
+* The kernel must use the CSR graph representation stored in device memory, use `cudaEvent_t` for timing, and produce a valid conflict-free coloring.
+
+Program interface (unchanged): provide ONE complete, self-contained .cu file in a single ```cuda code block. It is compiled with `nvcc -O3 program.cu -o program` and run as `./program <input_file> <output_file>`. The input file is a plain-text edge list: the first line is "n m" (number of vertices, number of edges); each of the next m lines is "u v" with 0-based vertex ids (undirected, each edge listed once). The program must write the output file with n lines, line i holding the color (a non-negative integer) of vertex i, and print the kernel time in milliseconds to stdout as "TIME_MS <value>".

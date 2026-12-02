@@ -1,0 +1,40 @@
+Variant A:
+- Intuition: Emphasize DSATUR’s core strength more strongly (saturation), and slightly downweight clustering so it doesn’t over‑prioritize “dense but easy” regions in medium ER/WS graphs. Keep a mild preference for high degree to preserve performance on BA/ER/WS small/medium, and add a small term for two‑hop reach to help identify vertices whose coloring decisions constrain many others (particularly useful in higher‑average‑degree ER/WS where long‑range conflicts matter).
+
+- Formula:  
+  Use features in this order:  
+  saturation(v), local_clustering_coefficient(v), degree(v), two_hop_neighbors(v)
+
+  score(v) = 6.0 * saturation(v)  
+       + 1.0 * local_clustering_coefficient(v)  
+       + 0.25 * degree(v)  
+       + 0.002 * two_hop_neighbors(v)
+
+- Tie-breaking:  
+  1) Higher saturation(v)  
+  2) Higher degree(v)  
+  3) Higher local_clustering_coefficient(v)  
+  4) Higher two_hop_neighbors(v)  
+  5) Finally, by lowest vertex ID (or input order) for deterministic behavior
+
+
+Variant B:
+- Intuition: Target the specific failure modes: large BA graphs (heavy‑tailed degree) and medium, relatively dense ER/WS graphs. In these, hubs and vertices embedded in big two‑hop neighborhoods are especially critical. This variant still leans heavily on saturation, but shifts emphasis away from clustering and towards two‑hop reach and uncolored neighborhood size, so that vertices whose color choices propagate far through the network are processed earlier. This helps avoid the extra color observed on the few problematic BA/ER/WS instances while keeping the good behavior elsewhere.
+
+- Formula:  
+  Use features in this order:  
+  saturation(v), number_of_uncolored_neighbors(v), two_hop_neighbors(v), degree(v), local_clustering_coefficient(v)
+
+  score(v) = 5.0 * saturation(v)  
+       + 0.6 * number_of_uncolored_neighbors(v)  
+       + 0.004 * two_hop_neighbors(v)  
+       + 0.15 * degree(v)  
+       + 0.5 * local_clustering_coefficient(v)
+
+- Tie-breaking:  
+  1) Higher saturation(v)  
+  2) Higher number_of_uncolored_neighbors(v)  
+  3) Higher two_hop_neighbors(v)  
+  4) Higher degree(v)  
+  5) Higher local_clustering_coefficient(v)  
+  6) Finally, by lowest vertex ID (or input order) for deterministic behavior

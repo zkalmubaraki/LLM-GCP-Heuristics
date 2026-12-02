@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to improve performance on graphs where local clustering and degree variability play a significant role, such as the Watts–Strogatz model. By giving more weight to the degree and number of uncolored neighbors, the heuristic should better handle cases where saturation alone is not sufficient to guide coloring effectively.
+- Formula: score(v) = 2 * saturation(v) + 0.5 * local_clustering_coefficient(v) + 1.5 * degree(v) + 1.5 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Prefer the vertex with the higher degree.
+
+Variant B:
+- Intuition: This variant is tailored to improve the heuristic's performance on scale-free networks like Barabási–Albert graphs, where high degree variance often leads to the need for considering two-hop neighbors. By factoring in the number of two-hop neighbors, this variant aims to minimize conflicts further down the graph.
+- Formula: score(v) = 2 * saturation(v) + 1 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v) + 0.5 * degree(v)
+- Tie-breaking: Prefer the vertex with the higher number of two-hop neighbors.

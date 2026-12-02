@@ -1,0 +1,9 @@
+Variant A:
+- Intuition: This variant aims to enhance the heuristic's performance on graphs with high average degrees and clustering coefficients by giving more weight to the degree and saturation, which are crucial for managing densely connected areas. Additionally, it considers the number of uncolored neighbors to prioritize vertices that may influence a larger subgraph, preventing future conflicts.
+- Formula: score(v) = 3 * saturation(v) + 2 * degree(v) + 1 * number_of_uncolored_neighbors(v)
+- Tie-breaking: Use the vertex with the highest local_clustering_coefficient(v) in case of ties.
+
+Variant B:
+- Intuition: This variant seeks to improve the heuristic's effectiveness on graphs with significant degree variation by emphasizing the degree and two-hop neighbors. It focuses on vertices that can impact a broader network in two steps, which might be influential in graphs with hub-like structures, such as Barabási–Albert graphs.
+- Formula: score(v) = 2 * saturation(v) + 1 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: Use the vertex with the lowest local_clustering_coefficient(v) in case of ties.

@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that have many two-hop neighbors but low clustering, as they bridge different graph regions and benefit from early color assignment.
+- Formula: score(v) = 3 * two_hop_neighbors(v) - 10 * local_clustering_coefficient(v) + 1 * saturation(v)
+- Tie-breaking: First by saturation(v) descending, then by two_hop_neighbors(v) descending, then by vertex ID ascending.
+
+Heuristic #2:
+- Intuition: Target vertices with high saturation and many uncolored neighbors to aggressively constrain the coloring frontier and reduce future conflicts.
+- Formula: score(v) = 5 * saturation(v) + 2 * number_of_uncolored_neighbors(v) + 0.5 * degree(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by degree(v) descending, then by vertex ID ascending.
+
+Heuristic #3:
+- Intuition: Focus on vertices in dense local neighborhoods (high clustering and degree) to color tightly-knit cliques early and minimize chromatic number.
+- Formula: score(v) = 4 * degree(v) + 15 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: First by local_clustering_coefficient(v) descending, then by degree(v) descending, then by vertex ID ascending.
+
+Heuristic #4:
+- Intuition: Balance between uncolored neighborhood size and two-hop reach to handle vertices that influence both immediate and extended neighborhoods.
+- Formula: score(v) = 6 * number_of_uncolored_neighbors(v) + 2 * two_hop_neighbors(v) - 3 * saturation(v)
+- Tie-breaking: First by number_of_uncolored_neighbors(v) descending, then by saturation(v) ascending, then by vertex ID ascending.
+
+Heuristic #5:
+- Intuition: Prioritize vertices with low clustering but high degree, targeting hubs that connect disparate parts of the graph and create bottlenecks.
+- Formula: score(v) = 5 * degree(v) - 20 * local_clustering_coefficient(v) + 3 * number_of_uncolored_neighbors(v)
+- Tie-breaking: First by degree(v) descending, then by local_clustering_coefficient(v) ascending, then by vertex ID ascending.

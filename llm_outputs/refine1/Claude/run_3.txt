@@ -1,0 +1,19 @@
+Looking at the failure cases, I notice:
+
+1. **BA large graphs**: All 4 failures are on large BA graphs with high degree variation (CV 1.16-1.28) and very low clustering (0.011-0.012). The current heuristic uses 6 colors vs DSATUR's 5.
+
+2. **ER medium/large graphs**: 5 failures on dense ER graphs with moderate-to-high average degree (34-66), low clustering (0.020-0.050), and relatively uniform degree distribution (CV 0.12-0.16).
+
+3. **WS medium**: 1 failure on a high-clustering graph (0.511).
+
+The current formula penalizes clustering heavily (-20 coefficient), which may hurt on low-clustering graphs where this feature provides little differentiation. For large BA graphs, we need better handling of hub structures. For dense ER graphs, we need stronger saturation emphasis.
+
+**Variant A:**
+- Intuition: Reduce the clustering penalty to make it less dominant, especially on graphs where clustering is uniformly low and provides little signal. Increase saturation weight to better handle dense graphs. Add two_hop_neighbors to better capture the "reach" of high-degree vertices in scale-free networks, helping to prioritize hubs earlier in BA graphs.
+- Formula: score(v) = 20 * saturation(v) - 10 * local_clustering_coefficient(v) + 4 * degree(v) + 0.5 * two_hop_neighbors(v)
+- Tie-breaking: lexicographic by vertex ID
+
+**Variant B:**
+- Intuition: Make saturation even more dominant (matching DSATUR's philosophy more closely) while keeping structural features as secondary tie-breakers. Use number_of_uncolored_neighbors instead of degree to focus on the current state of the coloring process rather than static structure. Reduce clustering penalty further and add two_hop_neighbors to help distinguish hubs in BA graphs where local clustering is uniformly low.
+- Formula: score(v) = 25 * saturation(v) + 5 * number_of_uncolored_neighbors(v) - 5 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: lexicographic by vertex ID

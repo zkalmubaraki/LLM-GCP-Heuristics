@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795528951-queNZoxiIOQ6Dr5bQrMZ",
+ "object": "chat.completion",
+ "created": 1795528951,
+ "model": "anthropic/claude-sonnet-4.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "Looking at the performance data, the heuristic struggles mainly with:\n1. **Large BA graphs** (4 failures): High degree variation (CV 1.16-1.28), very low clustering (0.011-0.017), hub-dominated structure\n2. **Medium ER graphs** (5 failures): Moderate-high density, uniform degree distribution (low CV 0.14-0.16), low clustering (0.05)\n\nThe current formula over-penalizes clustering, which hurts on medium ER graphs where clustering is uniformly low and uninformative. It also doesn't adapt well to the scale-free structure of large BA graphs where hubs need earlier coloring.\n\n**Variant A:**\n- Intuition: Reduce the clustering penalty to make it less dominant on dense ER graphs where clustering is uniformly low and uninformative. Increase the degree component to better prioritize high-degree vertices (hubs) in BA graphs. Keep saturation as the primary driver since it works well overall. The two-hop neighborhood size helps identify vertices in dense local regions that constrain future choices.\n- Formula: score(v) = 15 * saturation(v) - 8 * local_clustering_coefficient(v) + 5 * degree(v) + 1 * two_hop_neighbors(v)\n- Tie-breaking: If scores are equal, prioritize the vertex with higher degree, then higher saturation.\n\n**Variant B:**\n- Intuition: Address BA large graphs by strongly weighting degree to ensure hubs are colored early in scale-free networks. Use uncolored neighbors instead of total degree to be more dynamic during the coloring process. Drastically reduce clustering coefficient weight since it's causing problems on both ER (uniformly low, uninformative) and large BA graphs (very low throughout). The two-hop feature helps capture constraint propagation in dense graphs.\n- Formula: score(v) = 18 * saturation(v) - 4 * local_clustering_coefficient(v) + 7 * degree(v) + 2 * number_of_uncolored_neighbors(v)\n- Tie-breaking: If scores are equal, prioritize the vertex with more uncolored neighbors, then higher degree.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1267,
+  "completion_tokens": 510,
+  "total_tokens": 1777,
+  "cost": 0.011451,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.011451,
+   "upstream_inference_prompt_cost": 0.003801,
+   "upstream_inference_completions_cost": 0.00765
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "anthropic/claude-sonnet-4.5",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine1/Claude.txt",
+  "utc": "2026-11-24T14:02:45Z"
+ }
+}

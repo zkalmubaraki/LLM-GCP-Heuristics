@@ -1,0 +1,52 @@
+{
+ "id": "gen-1795702827-4OpcXX1IhuNfMUGCER9N",
+ "object": "chat.completion",
+ "created": 1795702827,
+ "model": "anthropic/claude-sonnet-4.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "Looking at the failures, I notice:\n\n1. **BA large graphs (0/4 wins)**: High degree variation (CV 1.16-1.28), very sparse (avg degree 8), low clustering. The heuristic consistently uses 6 colors vs DSATUR's 5.\n\n2. **WS medium/large graphs (several losses)**: Regular structure (CV 0.07), high clustering (0.51-0.53), moderate degree (20). Off by 1 color.\n\n3. **ER medium graphs (4/8 wins)**: Dense, moderate clustering, the losses are by 1 color.\n\nThe current heuristic over-penalizes clustering (coefficient -5), which may hurt on WS graphs where clustering is structural. For BA graphs, it may not be aggressive enough in prioritizing high-degree hubs early. The saturation weight (30) is very dominant, but DSATUR uses saturation as the primary criterion too, so the difference must be in tie-breaking.\n\n**Variant A:**\n- Intuition: Reduce the clustering penalty significantly since it seems to hurt performance on WS graphs. Increase the weight on two_hop_neighbors to better handle the neighborhood structure in BA graphs where hubs have large 2-hop neighborhoods. Keep saturation dominant but adjust secondary priorities to favor vertices that constrain the graph more globally.\n- Formula: score(v) = 30 * saturation(v) + 6 * number_of_uncolored_neighbors(v) - 1 * local_clustering_coefficient(v) + 2 * degree(v) + 1 * two_hop_neighbors(v)\n- Tie-breaking: degree(v) descending, then vertex index ascending\n\n**Variant B:**\n- Intuition: For BA graphs, we need to color high-degree hubs earlier when saturation is tied. For WS graphs, the clustering penalty is counterproductive since high clustering is the norm. Boost the degree coefficient to break ties more aggressively in favor of hubs, eliminate the clustering penalty entirely, and slightly increase uncolored neighbors weight to be more locally greedy.\n- Formula: score(v) = 30 * saturation(v) + 7 * number_of_uncolored_neighbors(v) + 4 * degree(v) + 0.5 * two_hop_neighbors(v)\n- Tie-breaking: degree(v) descending, then vertex index ascending",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1283,
+  "completion_tokens": 562,
+  "total_tokens": 1845,
+  "cost": 0.012279,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.012279,
+   "upstream_inference_prompt_cost": 0.003849,
+   "upstream_inference_completions_cost": 0.00843
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "_request": {
+  "requested_model": "anthropic/claude-sonnet-4.5",
+  "temperature": 0.7,
+  "prompt_file": "prompts/refine2b/Claude.txt",
+  "utc": "2026-11-26T14:20:42Z"
+ }
+}

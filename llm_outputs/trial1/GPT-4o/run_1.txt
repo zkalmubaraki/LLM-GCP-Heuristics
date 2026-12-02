@@ -1,0 +1,24 @@
+Heuristic #1:
+- Intuition: Prioritize vertices that have a high degree and influence over their immediate neighborhood, as they are likely to be more critical in the coloring process.
+- Formula: score(v) = 2 * degree(v) + 1 * saturation(v)
+- Tie-breaking: If scores are tied, prioritize by saturation(v), then by degree(v), then by vertex ID.
+
+Heuristic #2:
+- Intuition: Focus on vertices with a high number of uncolored neighbors and a broad reach within two hops, as coloring these can help propagate constraints further.
+- Formula: score(v) = 1 * number_of_uncolored_neighbors(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: If scores are tied, prioritize by number_of_uncolored_neighbors(v), then by two_hop_neighbors(v), then by vertex ID.
+
+Heuristic #3:
+- Intuition: Target vertices with high saturation and clustering coefficient to reduce potential conflicts in dense subgraphs.
+- Formula: score(v) = 2 * saturation(v) + 1 * local_clustering_coefficient(v)
+- Tie-breaking: If scores are tied, prioritize by saturation(v), then by local_clustering_coefficient(v), then by vertex ID.
+
+Heuristic #4:
+- Intuition: Choose vertices that are central in terms of local connectivity and influence over two-hop neighborhoods to maximize coloring impact.
+- Formula: score(v) = 1 * local_clustering_coefficient(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: If scores are tied, prioritize by local_clustering_coefficient(v), then by two_hop_neighbors(v), then by vertex ID.
+
+Heuristic #5:
+- Intuition: Balance between the immediate neighborhood influence and the broader two-hop influence to stabilize the coloring progression.
+- Formula: score(v) = 1 * degree(v) + 1 * two_hop_neighbors(v)
+- Tie-breaking: If scores are tied, prioritize by degree(v), then by two_hop_neighbors(v), then by vertex ID.

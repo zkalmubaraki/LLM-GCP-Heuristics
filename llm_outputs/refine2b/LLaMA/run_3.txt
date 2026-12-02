@@ -1,0 +1,13 @@
+
+
+Variant A:
+- Intuition: We will adjust the weights of the features to give more importance to saturation and two-hop neighbors, which are crucial for avoiding conflicts and reducing the number of colors used. We will also introduce a new feature, degree(v), to capture the vertex's connectivity.
+- Formula: score(v) = 0.5 * saturation(v) + 0.2 * two_hop_neighbors(v) + 0.15 * number_of_uncolored_neighbors(v) + 0.1 * local_clustering_coefficient(v) + 0.05 * degree(v)
+- Tie-breaking: In case of a tie, we break it by choosing the vertex with the highest degree(v).
+
+Variant B:
+- Intuition: We will focus on reducing the number of colors used by prioritizing vertices with high saturation and a large number of uncolored neighbors. We will also consider the local clustering coefficient to capture the vertex's neighborhood structure.
+- Formula: score(v) = 0.6 * saturation(v) + 0.25 * number_of_uncolored_neighbors(v) + 0.1 * local_clustering_coefficient(v) + 0.05 * two_hop_neighbors(v)
+- Tie-breaking: In case of a tie, we break it by choosing the vertex with the highest local_clustering_coefficient(v).
+
+These refined variants aim to address the failures of the original heuristic by adjusting the weights of the features and introducing new features to capture more information about the graph structure. Variant A focuses on avoiding conflicts and reducing the number of colors used, while Variant B prioritizes reducing the number of colors used by focusing on high-saturation vertices.
